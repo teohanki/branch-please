@@ -39,8 +39,10 @@ function celebrateFinish(card){
    {transform:f(x*.72+wobble*.5,-y*.31,tilt+spin*.64,.91,213),opacity:.90,offset:.58},
    {transform:f(x*.91-wobble,fallout*.41,tilt+spin*.88,.8,278),opacity:.72,offset:.79},
    {transform:f(x+wobble,fallout,tilt+spin,.72,371),opacity:0,offset:1}
-  ],{duration:1060+unit()*500,delay:(i<Math.ceil(pieces*.62)?0:145)+unit()*168,easing:'linear'})
-  a.id='versions-ui';animations.push(a.finished)
+  ],{duration:1060+unit()*500,delay:(i<Math.ceil(pieces*.62)?0:145)+unit()*168,easing:'linear',fill:'both'})
+  a.id='versions-ui'
+  const remove=()=>shape.remove()
+  animations.push(a.finished.then(remove,remove))
  }
  Promise.allSettled(animations).then(()=>layer.remove())
 }

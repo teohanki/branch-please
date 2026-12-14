@@ -69,7 +69,7 @@
 #root#root .lab .lesson-finish .finish-heading>:not(.finish-confetti){position:relative;z-index:2}
 #root#root .lab .lesson-finish .fieldnotes,#root#root .lab .lesson-finish .finish-footer{position:relative;z-index:2}
 #root#root .lab .finish-confetti{position:absolute;inset:calc(-1 * var(--splash-up,90px)) -10px auto;height:calc(var(--splash-up,90px) + var(--splash-down,146px) + 35px);overflow:hidden;pointer-events:none;z-index:1}
-#root#root .lab .finish-confetti i{position:absolute;left:calc(10px + var(--paper-origin));top:calc(var(--splash-up,90px) + 24px);width:var(--size);height:calc(var(--size) * .66);background:linear-gradient(145deg,color-mix(in srgb,var(--piece) 72%,#fff),var(--piece) 56%,color-mix(in srgb,var(--piece) 88%,#171616));border-radius:1px;backface-visibility:visible}
+#root#root .lab .finish-confetti i{position:absolute;left:calc(10px + var(--paper-origin));top:calc(var(--splash-up,90px) + 24px);width:var(--size);height:calc(var(--size) * .66);opacity:0;background:linear-gradient(145deg,color-mix(in srgb,var(--piece) 72%,#fff),var(--piece) 56%,color-mix(in srgb,var(--piece) 88%,#171616));border-radius:1px;backface-visibility:visible}
 #root#root .lab .finish-confetti .round{border-radius:50%;height:calc(var(--size) * .68)}
 #root#root .lab .finish-confetti .thread{height:2px}
 #root#root .lab .finish-confetti .ticket{clip-path:polygon(0 0,100% 10%,87% 51%,100% 95%,0 100%,12% 52%)}
