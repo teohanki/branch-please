@@ -1,0 +1,52 @@
+#root#root .lab.paper-desk {
+ --mission-accent:light-dark(#a93a1a,#ffad88);
+ --mission-wash:light-dark(#fbefe1,#332922);
+ --mission-rule:light-dark(#dfcbbb,#625046);
+ grid-template-columns:minmax(235px,29%) minmax(0,1fr);
+ gap:clamp(12px,2vw,24px) clamp(17px,3vw,40px);
+ padding-top:clamp(20px,3vw,36px);
+}
+#root#root .lab.paper-desk .desk-heading{padding-bottom:clamp(10px,1.7vw,23px)}
+#root#root .lab.paper-desk .lesson-head h1{font-size:clamp(30px,4.2vw,54px);max-width:23ch;margin-bottom:0}
+#root#root .lab.paper-desk .desk-flight{width:min(20%,216px);opacity:.52}
+#root#root .lab.paper-desk .mission-card{padding:clamp(12px,1.8vw,20px);margin:0 0 12px;border:1px solid var(--mission-rule);border-top:3px solid var(--mission-accent);background:var(--sheet);border-radius:5px}
+#root#root .lab.paper-desk .mission-card h2{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:var(--mission-accent);font:800 clamp(16px,1.6vw,23px)/1.2 Manrope}
+#root#root .lab.paper-desk .mission-card h2 svg{width:17px;height:17px}
+#root#root .lab.paper-desk .mission-card .lesson-goal{max-width:none;margin:0}
+#root#root .lab.paper-desk .mission-card .lesson-goal p{font:670 clamp(15px,1.3vw,18px)/1.44 Manrope;color:var(--ink)}
+#root#root .lab.paper-desk .mission-next{border-top:1px solid var(--mission-rule);padding-top:12px;margin-top:12px}
+#root#root .lab.paper-desk .mission-next h3{margin:0 0 4px;color:var(--ink);font:800 14px/1.35 Manrope}
+#root#root .lab.paper-desk .mission-next p{margin:0;color:var(--muted);font:580 14px/1.5 Manrope}
+#root#root .lab.paper-desk .mission-locate{margin-top:9px;min-height:44px;width:100%;justify-content:space-between;padding:8px 11px;background:var(--mission-wash);color:var(--mission-accent);border:1px solid var(--mission-rule);border-radius:4px;font-size:13px;font-weight:800;text-align:left}
+#root#root .lab.paper-desk .mission-locate svg{width:15px;height:15px}
+#root#root .lab.paper-desk .mission-success{display:grid;gap:4px;margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+#root#root .lab.paper-desk .mission-success strong{color:var(--ink);font-size:13px}
+#root#root .lab.paper-desk :is(.mission-target,.mission-target:focus){outline:2px solid var(--mission-accent);outline-offset:3px;scroll-margin:20px}
+#root#root .lab.paper-desk .merge-track{margin:10px clamp(10px,2vw,24px) 0}
+#root#root .lab.paper-desk.first-run .explorer-file:has(.tile-stamp){display:grid;grid-template-rows:auto minmax(2.2em,auto) auto;align-content:start;justify-items:center;gap:4px;min-width:0}
+#root#root .lab.paper-desk.first-run .tile-stamp{display:block;color:var(--ink);background:var(--book);font:800 12px/1.25 var(--mono);letter-spacing:.025em;padding:3px 6px;border-radius:3px;border:1px solid var(--sheet-line)}
+#root#root .lab.paper-desk.first-run .explorer-file[aria-pressed=true] .tile-stamp{color:var(--mission-accent);border-color:var(--mission-rule);background:var(--mission-wash)}
+#root#root .lab.paper-desk.first-run .paper-reader .extra-result{margin:0 0 10px}
+#root#root .lab.paper-desk.first-run .intro-entry label{font-weight:800;color:var(--ink)}
+@media(max-width:880px){
+ #root#root .lab.paper-desk{grid-template-columns:minmax(0,1fr);gap:10px}
+ #root#root .lab.paper-desk .mission-card{margin:0 0 7px}
+ #root#root .lab.paper-desk .mission-next{margin-top:8px;padding-top:8px}
+ #root#root .lab.paper-desk .desk-heading{padding-bottom:10px}
+ #root#root .lab.paper-desk .desk-flight{display:none}
+}
+@media(max-width:510px){
+ #root#root .lab.paper-desk .mission-card .lesson-goal p{font-size:15px}
+ #root#root .lab.paper-desk .mission-locate{width:auto;min-width:165px}
+ #root#root .lab.paper-desk .mission-next p{font-size:13px}
+ #root#root .lab.paper-desk .arrival-track{display:none}
+ #root#root .lab.paper-desk.first-run .explorer-file:has(.tile-stamp){grid-template-rows:auto auto;grid-template-columns:auto minmax(0,1fr);padding:5px 6px;column-gap:5px;align-items:center}
+ #root#root .lab.paper-desk.first-run .explorer-file:has(.tile-stamp) .file-glyph{grid-row:1/3}
+ #root#root .lab.paper-desk.first-run .explorer-file:has(.tile-stamp) code{font-size:10px;justify-self:start}
+ #root#root .lab.paper-desk.first-run .tile-stamp{justify-self:start;font-size:11px}
+}
+#root#root .lab.paper-desk.first-run .copy-retry{border:1px solid var(--mission-rule);border-inline-start:3px solid var(--mission-accent);background:var(--mission-wash);color:var(--ink);padding:9px 10px;margin-bottom:8px;font-size:14px}
+@media(max-width:510px){
+ #root#root .lab.paper-desk .mission-success{margin-top:8px;display:block;font-size:12px}
+ #root#root .lab.paper-desk .mission-success strong{font-size:12px;margin-right:5px}
+}

@@ -113,6 +113,7 @@ function paint(focus){
  const beforeMotion=motionSnapshot
  const oldPage=motionView,wasWon=motionDone,oldFile=motionFile
  const animate=uiMotion(),samePage=oldPage===page
+ const previousStep=$('.mission-next-text p')?.textContent
  if(motionEnabled&&!animate)stopUiMotion()
  motionEnabled=animate
  const prev=$('#output'),pos=prev&&prev.scrollTop,lock=prev&&prev.scrollHeight-prev.clientHeight-pos>4&&prev.dataset.count===(log?.length+'')
@@ -158,6 +159,8 @@ function paint(focus){
   else if(won&&!wasWon)playUiMotion($('.won'),[{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],180)
   else if(focusFile&&oldFile!==focusFile)playUiMotion($('.explorer-preview')||$('.branch-editor'),[{opacity:.68},{opacity:1}],145)
  }
+ const nextStep=$('.mission-next-text p')
+ if(samePage&&previousStep&&nextStep&&previousStep!==nextStep.textContent)playUiMotion(nextStep.closest('.mission-next'),[{opacity:.62,transform:'translateY(3px)'},{opacity:1,transform:'none'}],210)
  dispatchMotion(beforeMotion)
  motionView=page;motionFile=focusFile;motionDone=won
  if(focus)$(focus)?.focus({preventScroll:true})

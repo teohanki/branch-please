@@ -36,6 +36,7 @@ function openIntroFile(n){
  if(!Object.hasOwn(introLab.files,n))return
  if(introLab.files[n]===null)return
  const same=introLab.open===n;introLab.open=n
+ if(page===25&&!done&&!same)introLab.info=''
  if(same){$('#intro-line')?.focus();return}
  paint('[data-intro-file][aria-pressed=true]')
 }
@@ -56,7 +57,7 @@ async function introOperation(x,source,replaying){
   changed=true
   if(page===24){await repo.fs.promises.unlink(repo.dir+'/'+introForm);q.files[introForm]=null;done=!(await repo.fs.promises.readdir(repo.dir)).includes(introForm);out='Строка записалась. Затем игра удалила учебный form.txt. Другой копии здесь нет.'}
   else if(q.files[introLast].startsWith(introHeader)&&q.files[introLast]!==introHeader){done=true;out='Строка в последней копии. Слово final не гарантирует, что файл самый свежий.'}
-  else out='Строка осталась в '+name+'. Есть более поздняя копия. Сравни время правки.'
+  else {q.retryLine=line;q.retryFile=name;out='Строка записана, но не в нужную копию. Нажми на карточку с самым поздним временем.'}
   actions.line=source
  }else if((page===26||page===27)&&/^git init(?: -b main)?$/.test(x)){
   await git.init({...repo,defaultBranch:'main'})
@@ -147,15 +148,16 @@ function introPanel(){
  const q=introLab
  const act=(label,cmd)=>B(label,'send('+JSON.stringify(cmd)+')','main')
  const writeLine=(file,label)=>'<form class="intro-entry" onsubmit="event.preventDefault();send(\'intro-line:'+file+':\'+this.elements.line.value)"><label for="intro-line">'+label+'</label>'+
-  '<input id="intro-line" data-intro-line name="line" maxlength="100" required autocomplete="off"'+(page===24||page===25?' placeholder="Например: возвращать прошлые версии" aria-describedby="no-personal-data"':'')+'><button class="main">Записать строку</button>'+(page===24||page===25?'<small id="no-personal-data">Подойдёт любая фраза. Личные данные не нужны.</small>':'')+'</form>'
+  '<input id="intro-line" data-intro-line name="line" maxlength="100" required autocomplete="off"'+(page===25&&q.retryLine&&q.retryFile!==file?' value="'+esc(q.retryLine)+'"':'')+(page===24||page===25?' placeholder="Например: возвращать прошлые версии" aria-describedby="no-personal-data"':'')+'><button class="main">Записать строку</button>'+(page===24||page===25?'<small id="no-personal-data">Подойдёт любая фраза. Личные данные не нужны.</small>':'')+'</form>'
  let content=''
  if(page<=25){
   const files=Object.keys(q.files)
   const missing=q.files[q.open]===null
   const editTimes={'form.txt':'13:40','form2.txt':'13:55','form2_final.txt':'14:05',[introLast]:'14:20'}
   const stamp=page===25&&!missing?'<p class="copy-stamp"><span>Время правки в примере</span> <time>'+editTimes[q.open]+'</time></p>':''
-  const reader=missing?missingIntro():stamp+filePreview(q.open,q.files[q.open])+(!done?writeLine(q.open,page===24?'Добавь свою строку к анкете':'Добавь строку в выбранную копию'):'')
-  content=fileDeck(files,f=>fileTile(f,'openIntroFile('+JSON.stringify(f)+')',!missing&&q.open===f,'data-intro-file',missing),reader,missing)
+  const retry=page===25&&!done&&q.info?'<p role="status" class="extra-result copy-retry">'+esc(q.info)+'</p>':''
+  const reader=missing?missingIntro():retry+stamp+filePreview(q.open,q.files[q.open])+(!done?writeLine(q.open,page===24?'Добавь свою строку к анкете':'Добавь строку в выбранную копию'):'')
+  content=fileDeck(files,f=>fileTile(f,'openIntroFile('+JSON.stringify(f)+')',!missing&&q.open===f,'data-intro-file'+(page===25?' aria-description="'+editTimes[f]+'"':''),missing,page===25?editTimes[f]:''),reader,missing)
  }else if(page===26||page===27){
   content='<div class="intro-empty"><strong>'+(q.ready?'Репозиторий готов':'Папка без истории')+'</strong><p>'+(q.ready?'В папке появилась .git. Самих снимков пока нет.':'Пока Git не следит за этой папкой.')+'</p></div>'+
    (!done?(page===26?act('Включить Git','git init'):'<p>Введи команду из прошлого урока и нажми Enter. Если пропустил урок, загляни в справку «Первый репозиторий».</p>'):'')
@@ -173,7 +175,7 @@ function introPanel(){
    (done?'':!q.pulled?act('Получить список преподавателя','git pull teacher main'):headOid!==q.teacherTip?act('Отправить список','git push teacher main'):
     writeLine(introStudents,'Имя в списке (можно вымышленное)')+((f?.dirty||f?.staged)?act('Сохранить список','intro-save'):''))
  }
- return '<section class="extra-lab intro-lab">'+content+(!done&&q.info?'<p role="status" class="extra-result">'+esc(q.info)+'</p>':'')+
+ return '<section class="extra-lab intro-lab">'+content+(!done&&page!==25&&q.info?'<p role="status" class="extra-result">'+esc(q.info)+'</p>':'')+
   '<p class="restore-credit"><a href="https://github.com/git-learning-game/oh-my-git/blob/main/levels/intro/'+introSlugs[page-24]+'" target="_blank" rel="noreferrer">Уровень Oh My Git!</a> · <a href="https://blueoakcouncil.org/license/1.0.0" target="_blank" rel="noreferrer">Blue Oak 1.0.0</a></p></section>'
 }
 function introHelp(){

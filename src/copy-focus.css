@@ -1,0 +1,31 @@
+/* Last copy · colour and surface only. Load after paper-desk.css. */
+#root#root .lab.paper-desk[data-lesson="25"] .paper-workspace {
+  --tab-wash: color-mix(in srgb, var(--paint) 13%, var(--sheet));
+}
+#root#root .paper-desk[data-lesson="25"] .paper-shelf {
+  border-color: transparent;
+}
+#root#root .paper-desk[data-lesson="25"] .explorer-file[aria-pressed="false"] .file-glyph {
+  filter: grayscale(1);
+  opacity: .64;
+}
+#root#root .lab.paper-desk[data-lesson="25"] .explorer-file[aria-pressed="true"] {
+  background: var(--tab-wash);
+  border-color: transparent;
+  box-shadow: inset 3px 0 var(--pine);
+}
+#root#root .lab.paper-desk[data-lesson="25"] .explorer-preview {
+  border-color: transparent;
+  background: var(--book);
+  box-shadow: none;
+}
+#root#root .lab.paper-desk[data-lesson="25"] .explorer-preview-head {
+  background: var(--tab-wash);
+  border-color: transparent;
+  box-shadow: inset 3px 0 var(--pine);
+}
+#root#root .lab.paper-desk[data-lesson="25"] .intro-entry input {
+  background: light-dark(#fff, #18181a);
+  border-color: var(--pine);
+  caret-color: var(--pine);
+}

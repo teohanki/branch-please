@@ -338,10 +338,10 @@ function examWorkspace(){
   +(exam.notice?'<p role="status" class="merge-result">'+esc(exam.notice)+'</p>':'')
   +(!done&&mode==='play'?(staged().length?commitForm:'')+'<details class="exam-tools"><summary>Команды проекта</summary><div>'+controls+'</div></details>':'')
 }
-function fileTile(name,action,active,attrs='',missing=false){
+function fileTile(name,action,active,attrs='',missing=false,stamp=''){
  const ext=/\.([a-z0-9]{1,6})$/i.exec(name)?.[1]?.toUpperCase()||'TXT'
  const paper='<svg viewBox="0 0 60 68" aria-hidden="true" focusable="false"><path class="file-shadow" d="M14 7h20l15 15v36a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z"/><path class="file-paper" d="M12 4h21l15 15v36a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/><path class="file-flap" d="M33 5v10a4 4 0 0 0 4 4h10Z"/><path class="file-fold" d="M15 30h24M15 36h20M15 42h24M15 48h14"/></svg>'
- return B('<span class="file-glyph">'+paper+'<span class="file-extension" aria-hidden="true">'+esc(ext)+'</span></span><code>'+esc(name).replaceAll('_','_<wbr>')+'</code>',action,'explorer-file'+(missing?' is-missing':''),'aria-pressed="'+active+'" aria-label="'+esc(name+(missing?' · удалён в уроке':''))+'" title="'+esc(name)+'" '+(missing?'disabled ':'')+attrs)
+ return B('<span class="file-glyph">'+paper+'<span class="file-extension" aria-hidden="true">'+esc(ext)+'</span></span><code>'+esc(name).replaceAll('_','_<wbr>')+'</code>'+(stamp?'<time class="tile-stamp">'+esc(stamp)+'</time>':''),action,'explorer-file'+(missing?' is-missing':''),'aria-pressed="'+active+'" aria-label="'+esc(name+(missing?' · удалён в уроке':''))+'" title="'+esc(name)+'" '+(missing?'disabled ':'')+attrs)
 }
 function filePreview(name,copy){
  return '<div class="explorer-preview"><div class="explorer-preview-head">'+ic('file')+'<code>'+esc(name)+'</code><span class="file-preview-status">Открыт</span></div><pre class="intro-preview">'+esc(copy)+'</pre></div>'
@@ -439,11 +439,12 @@ function brief(leadOnly=false){
  const task=learningStep()
  const heading=`<div class="lesson-head"><h1 tabindex="-1">${lessons[page-1]}</h1><div class="lesson-goal${done?' goal-done':''}"><span class="goal-label">${ic(done?'ok':'file')}${page===19?'Практика':done?'Результат':'Задание'}</span>${missionCopy(intro,!done&&page!==19)}</div></div>`
  const lead=routeCrumb(page)+heading
- if(leadOnly)return '<div class="desk-heading">'+lead+paperFlight+'</div>'
+ if(leadOnly)return '<div class="desk-heading">'+routeCrumb(page)+'<div class="lesson-head"><h1 tabindex="-1">'+esc(lessons[page-1])+'</h1></div>'+paperFlight+'</div>'
+ const mission=paperDesk()?'<section class="mission-card" aria-labelledby="mission-heading"><h2 id="mission-heading">'+ic(done?'ok':'file')+(done?'Задание пройдено':page>=63&&page<=65?'Свободная практика':'Твое задание')+'</h2><div class="lesson-goal">'+missionCopy(intro,!done)+ '</div>'+missionNext()+missionSuccess()+'</section>':''
  return `<aside><div class="brief">${paperDesk()?'':lead}
+ ${mission}
  ${starterTrack()}
- ${paperDesk()?deskStart():''}
- ${page===24||page===25?'':routeTeachingCue()}
+ ${paperDesk()||page===24||page===25?'':routeTeachingCue()}
  ${page===24||page===25?'':coachMarkup()}
  ${learningStepView(task)}
  ${!task&&!done&&page>=19&&page<66&&page!==24&&page!==25?B(ic('book')+'<span>Разбор задачи</span>',page===19?'openLessonHelp()':page>=63?'routeFreeHelp()':page>=59?'routeTagHelp()':page>=54?'routeStashHelp()':page===53?'routeSearchHelp()':page===52?'routeWorkflowHelp()':page>=49?'routeRepairHelp()':page>=47?'routeRewriteHelp()':page>=45?'routeRemoteHelp()':page>=40?'routeIndexHelp()':page>=38?'routeMergeHelp()':page>=32?'branchRouteHelp()':page>=30?'roomHelp()':page>=24?'introHelp()':page>=22?'restoreHelp()':'extraHelp()','coach-help','data-lesson-help aria-label="Как выполнить"'):''}
@@ -457,7 +458,7 @@ function work(){
  return `<main class="space lab learning-player ${mode}${paperDesk()?' paper-desk':''}${page===24||page===25?' first-run':''}" data-lesson="${page}" data-guide-focus="${learningStep()?.focus||''}" data-desk-view="${deskView}">${progress}${paperDesk()?brief(true):''}${brief()}<section class="work">
  ${done?'<div class="won"><div><strong role="status"><span aria-hidden="true">'+('★'.repeat(score()))+' </span><span>Задание пройдено</span>'+'</strong><small>'+['','Игровые действия','Смешанное решение','Через терминал'][score()]+' · '+formatUi('Лучший результат: {score} из 3',{score:s.best[page]})+'</small>'+(fieldnotesMarkup()||routeTakeaway())+'</div><div class="won-actions">'+(routeAwardEligible(s)?B('Получить сертификат',"nameCertificate('route')",'main certificate-link'):'')+B('Повторить урок','replayLesson('+page+')','soft','data-replay-won')+main(page===3?'К части файла':page===13?'К карте':page===15?'К первому репозиторию':page===16?'К веткам':page===4?'К слиянию':page===5?'К конфликтам':page===6?'К отмене':page===7?'К переносу':page===8?'К карте':page===9?'К перебазированию':page===10?'К командной работе':page===11?'К запросу на проверку':page===17?'К карте':page===14?'К уточнению коммита':page===18?'К итоговому проекту':page===22?'К старой версии':page===24?'К уроку с копиями':page>=23&&routeNext(page)?'Следующий уровень':'К карте',workshopIds.includes(page)?'go(0)':page>=23?'go('+routeNext(page)+')':page===22?'go(23)':courseOrder[courseOrder.indexOf(page)+1]?'go('+courseOrder[courseOrder.indexOf(page)+1]+')':'go(0)')+'</div></div>':''}
  ${problem?'<div role="alert" class="repair"><span><strong>Коммит создан.</strong> '+esc(problem)+'</span>'+B('Разобрать ошибку','explainRepair()','soft')+'</div>':''}
- ${paperDesk()?deskTabs()+deskError():''}<div class="rail"><span class="work-context">${ic('stack')} <strong>Рабочее пространство</strong></span>
+ ${paperDesk()?deskTabs()+deskError()+(page===39&&routeMergeLab.pending&&!done?routeTeachingCue():''):''}<div class="rail"><span class="work-context">${ic('stack')} <strong>Рабочее пространство</strong></span>
  <span class="current-branch"><small>${current?'Ветка':headOid?'Выбранный коммит':'Git'}</small><code>${esc(current||(headOid?short(headOid):'нет репозитория'))}</code></span></div>
  ${page===24||page===25?'':'<nav class="lesson-jumps" aria-label="К рабочей области">'+(nodes.length?B(ic('hist')+'Граф','jumpToGraph()'):'')+B(ic('term')+'Терминал','focusTerminal()','jump-to-terminal')+'</nav>'}
  <div class="surface">${toolsView()}${diagram()}</div>
