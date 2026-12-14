@@ -144,7 +144,8 @@ function focusMission(){
  $('.mission-target')?.classList.remove('mission-target')
  target.classList.add('mission-target')
  target.focus({preventScroll:true})
- target.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'instant':'smooth'})
+ const area=target.closest('.intro-entry')||target
+ area.scrollIntoView({block:area===target?'nearest':'center',behavior:uiMotion()?'smooth':'instant'})
  playUiMotion(target,[{outlineOffset:'7px'},{outlineOffset:'3px'}],260)
 }
 function missionNext(){
@@ -162,6 +163,6 @@ function missionSuccess(){
  27:'Зачет, когда в папке появился репозиторий. Коммит пока не нужен.',
  28:'Зачет, когда в истории два разных снимка: до правки и после.',
  39:'Зачет, когда в main один коммит слияния, а в файле остались завтрак и строка о работе.'
- }[page]||(page>=63&&page<=65?'В песочнице нет условий зачета. Можно пробовать в любом порядке.':'Игра проверит условия выше и покажет, что задание пройдено.')
- return copy?'<p class="mission-success"><strong>Как понять, что готово</strong><span>'+esc(copy)+'</span></p>':''
+ }[page]||(page>=63&&page<=65?'В песочнице нет условий зачета. Можно пробовать в любом порядке.':'')
+ return copy?'<details class="mission-success"><summary>Как понять, что готово</summary><p>'+esc(copy)+'</p></details>':''
 }

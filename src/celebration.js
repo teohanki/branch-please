@@ -41,8 +41,9 @@ function celebrateFinish(card){
    {transform:f(x+wobble,fallout,tilt+spin,.72,371),opacity:0,offset:1}
   ],{duration:1060+unit()*500,delay:(i<Math.ceil(pieces*.62)?0:145)+unit()*168,easing:'linear',fill:'both'})
   a.id='versions-ui'
-  const remove=()=>shape.remove()
-  animations.push(a.finished.then(remove,remove))
+  // Cancelled or finished pieces must not wait at the origin for the last flight.
+  const discard=()=>shape.remove()
+  animations.push(a.finished.then(discard,discard))
  }
  Promise.allSettled(animations).then(()=>layer.remove())
 }

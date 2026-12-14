@@ -1,6 +1,6 @@
 /* Signal: a hand-painted junction as the opening scene, then a miniature working demonstration. */
+:root{--signal-art:url(data:image/webp;base64,@@signal_art@@)}
 .course-hub .signal-hero{
- --signal-art:url(data:image/webp;base64,@@signal_art@@);
  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
  border-radius:18px;border-color:#51628c;min-height:clamp(470px,48vw,620px);
  background:#0b1120;padding:clamp(26px,5.6vw,78px);

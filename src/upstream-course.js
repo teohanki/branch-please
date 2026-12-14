@@ -61,6 +61,27 @@ function routeCrumb(n){
  const i=routeGroupFor(n),list=routeLessonsFor(i)
  return i<0?'':'<div class="lesson-context"><span>'+esc(upstreamTitles[i])+'</span><span>'+esc(formatUi('Урок {number} из {total}',{number:list.indexOf(n)+1,total:list.length}))+'</span></div>'
 }
+// Header brand goes home. The course control returns to the lesson or filtered list.
+function showCoursePlan(){
+ const title=$('#course-plan-title')
+ if(!title)return
+ title.focus({preventScroll:true})
+ title.scrollIntoView({block:'start',behavior:uiMotion()?'smooth':'instant'})
+}
+async function returnToCourse(){
+ if(busy)return
+ const previous=page
+ await go(0)
+ if(page!==0)return
+ const filtered=catalogueFold(courseQuery)
+ const button=filtered ? $('[data-catalogue-match="'+previous+'"]')||$('#catalogue-query')
+   : $('[data-upstream-lesson="'+previous+'"]')
+ if(!button){showCoursePlan();return}
+ const chapter=button.closest('details')
+ if(chapter)chapter.open=true
+ button.focus({preventScroll:true})
+ button.scrollIntoView({block:'center',behavior:'instant'})
+}
 function upstreamCourse(){
  const ids=upstreamOrder.flatMap((_,i)=>routeLessonsFor(i))
  const graduated=routeAwardEligible(s),resume=ids.includes(s.routeAt)&&s.attempts[s.routeAt]?.length&&!s.done[s.routeAt-1],next=resume?s.routeAt:ids.find(n=>!s.done[n-1]), active=routeGroupFor(next), count=ids.filter(n=>s.done[n-1]).length
@@ -78,17 +99,18 @@ function upstreamCourse(){
  }).join('')
  return '<main class="upstream-course"><section class="upstream-hero signal-hero"><div class="signal-art" aria-hidden="true"></div><div class="hero-copy"><h1 lang="en">Branch,<br><span>Please!</span></h1>'+
   '<p>Научись сохранять версии файлов и исправлять ошибки. Начни с одного файла и обычной кнопки: команды появятся позже.</p>'+
-  '<div class="upstream-start">'+(graduated?main('Получить сертификат',"nameCertificate('route')"):next?main(count||resume?'Продолжить':'Начать обучение','go('+next+')'):main('К первому уроку','go('+ids[0]+')'))+B('Песочница','go(63)','hero-sandbox','title="Практика без оценки"')+'</div>'+
+  '<div class="upstream-start">'+(graduated?main('Получить сертификат',"nameCertificate('route')"):next?main(count||resume?'Продолжить':'Начать обучение','go('+next+')'):main('К первому уроку','go('+ids[0]+')'))+B('Карта курса'+ic('next'),'showCoursePlan()','plan-link','aria-controls="course-plan"')+'</div>'+
+  '<div class="cover-links">'+B('Песочница','go(63)','hero-sandbox','title="Практика без оценки"')+'</div>'+
   '<div class="signal-preview-row">'+B('<span aria-hidden="true">▸</span> Посмотреть, как работает Git','signalTrailer()','signal-preview','data-signal-demo')+'</div>'+
   (graduated?'<small class="hero-next">Все обязательные задания пройдены. Проверь себя на проекте ниже.</small>':next&&(count||resume)?'<small class="hero-next">'+esc(formatUi('Дальше · {lesson}',{lesson:localizeValue(upstreamTitle(next))}))+'</small>':'')+
   '<small class="launch-note">'+ic('ok')+'<span>Без установки и регистрации</span></small></div><div class="hero-diagram" aria-hidden="true"><div class="diagram-label">GIT / BRANCH MAP</div>'+courseHeroGraph+'<div class="night-legend"><span><i></i>Ветка</span><span><i></i>Коммит</span><span><i></i>Слияние</span></div></div></section>'+
-  '<section class="upstream-plan"><div class="plan-heading"><h2>Карта курса</h2><span>'+esc(formatUi('{count} глав',{count:upstreamOrder.length}))+'</span></div>'+
+  '<section class="upstream-plan" id="course-plan"><div class="plan-heading"><h2 id="course-plan-title" tabindex="-1">Карта курса</h2><span>'+esc(formatUi('{count} глав',{count:upstreamOrder.length}))+'</span></div>'+
   '<div class="hero-progress"><span>Зачётные уроки</span><strong>'+passed+' / '+assessed.length+'</strong><progress aria-label="Зачётные уроки" value="'+passed+'" max="'+assessed.length+'"></progress></div>'+
   catalogueMarkup()+
   '<div class="chapter-rail"'+(catalogueFold(courseQuery)?' hidden':'')+'>'+
   upstreamOrder.map((_,i)=>{
    const rows=routeLessonsFor(i),done=rows.filter(n=>s.done[n-1]).length
    const info='<span class="chapter-id" aria-hidden="true">'+(rows.length&&done===rows.length?ic('ok'):String(i+1).padStart(2,'0'))+'</span><span class="chapter-copy"><strong>'+upstreamTitles[i]+'</strong><small>'+chapterSummaries[i]+'</small></span><span class="chapter-state">'+(rows.length?done+' / '+rows.length+' <span class="chapter-chevron" aria-hidden="true">›</span>':'В работе')+'</span>'
-   return rows.length?'<details name="chapters" class="course-chapter '+(i===active?'active':'')+'" '+(i===active||(!count&&i===0)?'open':'')+'><summary>'+info+'</summary><ol>'+entries(rows)+'</ol></details>':'<div class="course-chapter pending"><div class="chapter-locked">'+info+'</div></div>'
+   return rows.length?'<details name="chapters" class="course-chapter '+(i===active?'active':'')+'" '+(i===active||(!count&&i===0)?'open':'')+'><summary>'+info+'</summary><ol aria-label="'+esc(localizeValue(upstreamTitles[i]))+'">'+entries(rows)+'</ol></details>':'<div class="course-chapter pending"><div class="chapter-locked">'+info+'</div></div>'
   }).join('')+'</div></section>'+rehearsalCard()+workshopHub()+supportRibbon()+'<section><footer class="course-legal">'+B('Об игре и лицензиях','about()','soft')+'</footer></section></main>'
 }

@@ -164,7 +164,7 @@ function zoomGraph(step){
 
 function bindGraph(){
  const scene=$('.gitScene')
- if(!scene)return
+ if(!scene||!scene.clientWidth)return // Defer camera setup until History has a layout.
  const camera=graphCamera
  if(camera.repo!==repo){const canvas=scene.querySelector('.gitCanvas');Object.assign(camera,{repo,scale:1,x:canvas.offsetLeft,y:canvas.offsetTop,selected:null})}
  zoomGraph(null)
