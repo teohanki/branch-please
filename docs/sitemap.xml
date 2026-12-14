@@ -2,5 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://teohanki.github.io/branch-please/</loc></url>
   <url><loc>https://teohanki.github.io/branch-please/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/zh-hans/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/es/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/fr/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/pt-br/learn-git/</loc></url>
   <url><loc>https://teohanki.github.io/branch-please/ru/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/id/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/de/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/ja/learn-git/</loc></url>
+  <url><loc>https://teohanki.github.io/branch-please/tr/learn-git/</loc></url>
 </urlset>

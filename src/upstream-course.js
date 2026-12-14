@@ -112,5 +112,12 @@ function upstreamCourse(){
    const rows=routeLessonsFor(i),done=rows.filter(n=>s.done[n-1]).length
    const info='<span class="chapter-id" aria-hidden="true">'+(rows.length&&done===rows.length?ic('ok'):String(i+1).padStart(2,'0'))+'</span><span class="chapter-copy"><strong>'+upstreamTitles[i]+'</strong><small>'+chapterSummaries[i]+'</small></span><span class="chapter-state">'+(rows.length?done+' / '+rows.length+' <span class="chapter-chevron" aria-hidden="true">›</span>':'В работе')+'</span>'
    return rows.length?'<details name="chapters" class="course-chapter '+(i===active?'active':'')+'" '+(i===active||(!count&&i===0)?'open':'')+'><summary>'+info+'</summary><ol aria-label="'+esc(localizeValue(upstreamTitles[i]))+'">'+entries(rows)+'</ol></details>':'<div class="course-chapter pending"><div class="chapter-locked">'+info+'</div></div>'
-  }).join('')+'</div></section>'+rehearsalCard()+workshopHub()+supportRibbon()+'<section><footer class="course-legal">'+B('Об игре и лицензиях','about()','soft')+'</footer></section></main>'
+  }).join('')+'</div></section>'+rehearsalCard()+workshopHub()+supportRibbon()+'<section><footer class="course-legal">'+courseGuideLink()+B('Об игре и лицензиях','about()','soft')+'</footer></section></main>'
+}
+
+function courseGuideLink(){
+ const guides={"en":["Git practice guide","https://teohanki.github.io/branch-please/learn-git/"],"es":["Guía práctica de Git","https://teohanki.github.io/branch-please/es/learn-git/"],"fr":["Guide de pratique Git","https://teohanki.github.io/branch-please/fr/learn-git/"],"pt-BR":["Guia prático de Git","https://teohanki.github.io/branch-please/pt-br/learn-git/"],"ru":["Памятка по практике Git","https://teohanki.github.io/branch-please/ru/learn-git/"],"de":["Git-Übungsleitfaden","https://teohanki.github.io/branch-please/de/learn-git/"]}
+ const key=Object.hasOwn(guides,uiLanguage)?uiLanguage:"en"
+ const [label,url]=guides[key]
+ return '<a class="course-guide-link" href="'+url+'" lang="'+key+'">'+label+'</a>'
 }

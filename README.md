@@ -4,21 +4,23 @@
 
 A browser game for learning Git. Pick your language to read about the project:
 
-🇬🇧 [English](#english) · 🇨🇳 [简体中文](#zh-hans) · 🇪🇸 [Español](#es) · 🇫🇷 [Français](#fr) · 🇧🇷 [Português (Brasil)](#pt-br) · 🇷🇺 [Русский](#ru) · 🇮🇩 [Bahasa Indonesia](#id) · 🇩🇪 [Deutsch](#de) · 🇯🇵 [日本語](#ja) · 🇹🇷 [Türkçe](#tr)
+[English](#english) · [简体中文](#zh-hans) · [Español](#es) · [Français](#fr) · [Português (Brasil)](#pt-br) · [Русский](#ru) · [Bahasa Indonesia](#id) · [Deutsch](#de) · [日本語](#ja) · [Türkçe](#tr)
 
 **[▶ Play / 开始游戏 / Jugar / Jouer / Jogar / Играть / Mainkan / Spielen / プレイ / Oyna](https://teohanki.github.io/branch-please/)**
+
+**First Git practice:** [English](https://teohanki.github.io/branch-please/learn-git/) · [简体中文](https://teohanki.github.io/branch-please/zh-hans/learn-git/) · [Español](https://teohanki.github.io/branch-please/es/learn-git/) · [Français](https://teohanki.github.io/branch-please/fr/learn-git/) · [Português (Brasil)](https://teohanki.github.io/branch-please/pt-br/learn-git/) · [Русский](https://teohanki.github.io/branch-please/ru/learn-git/) · [Bahasa Indonesia](https://teohanki.github.io/branch-please/id/learn-git/) · [Deutsch](https://teohanki.github.io/branch-please/de/learn-git/) · [日本語](https://teohanki.github.io/branch-please/ja/learn-git/) · [Türkçe](https://teohanki.github.io/branch-please/tr/learn-git/)
 
 ---
 
 <a name="english"></a>
 
-## 🇬🇧 English
+## English
 
 **Learn Git one change at a time.** Start by editing a file. Then make a commit, work with branches, resolve a conflict, and recover a lost change. Use buttons, type commands, or switch between the two. The course has 41 assessed lessons, three sandboxes, five optional workshops, and a final project.
 
-**Play:** open the [game](https://teohanki.github.io/branch-please/). No account or Git installation is needed. Progress stays in your browser and can be exported from Settings. The game has several interface languages, but only Russian currently covers every lesson and hint.
+**Play:** open the [game](https://teohanki.github.io/branch-please/). No account or Git installation is needed. Progress stays in your browser and can be exported from Settings. The interface is available in English. Some lessons and hints are not translated yet.
 
-New to Git? Read the [beginner practice guide](https://teohanki.github.io/branch-please/learn-git/) before opening the game.
+[Read the beginner practice guide](https://teohanki.github.io/branch-please/learn-git/).
 
 **Support the project:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). All lessons are available without a donation.
 
@@ -32,11 +34,13 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="zh-hans"></a>
 
-## 🇨🇳 简体中文
+## 简体中文
 
 **从一次文件修改开始学 Git。** 试着创建提交、使用分支、解决合并冲突，再找回丢失的修改。你可以点击界面按钮，也可以自己输入命令。游戏包含 41 个有考核的关卡、3 个沙盒、5 项选做练习和一个综合项目。
 
-**开始游戏：** [直接在浏览器中打开](https://teohanki.github.io/branch-please/)，无需注册，也不用安装 Git。进度保存在浏览器里，可在设置中导出。此处是简体中文项目介绍，游戏内暂未提供简体中文界面；目前只有俄语覆盖所有关卡和提示。
+**开始游戏：** [直接在浏览器中打开](https://teohanki.github.io/branch-please/)，无需注册，也不用安装 Git。进度保存在浏览器里，可在设置中导出。本页提供简体中文指南；游戏界面尚未提供简体中文选项。
+
+[阅读 Git 入门练习指南](https://teohanki.github.io/branch-please/zh-hans/learn-git/).
 
 **支持项目：** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki)。不捐助也能游玩全部关卡。
 
@@ -50,11 +54,13 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="es"></a>
 
-## 🇪🇸 Español
+## Español
 
 **Aprende Git cambio a cambio.** Empieza con un archivo. Después crea un commit, trabaja con ramas, resuelve un conflicto y recupera un cambio perdido. Puedes usar los botones del juego o escribir los comandos. Hay 41 lecciones evaluadas, 3 espacios de práctica libre, 5 talleres opcionales y un proyecto final.
 
-**Cómo jugar:** [abre el juego en el navegador](https://teohanki.github.io/branch-please/). No necesitas cuenta ni instalar Git. Tu progreso se guarda en el navegador y puedes exportarlo desde Ajustes. La interfaz está disponible en español; algunas lecciones y pistas aún están en ruso.
+**Cómo jugar:** [abre el juego en el navegador](https://teohanki.github.io/branch-please/). No necesitas cuenta ni instalar Git. Tu progreso se guarda en el navegador y puedes exportarlo desde Ajustes. Elegir idioma
+
+[Lee la guía para empezar a practicar Git](https://teohanki.github.io/branch-please/es/learn-git/).
 
 **Apoya el proyecto:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). No hace falta donar para jugar todas las lecciones.
 
@@ -68,11 +74,13 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="fr"></a>
 
-## 🇫🇷 Français
+## Français
 
 **Apprenez Git une modification à la fois.** Modifiez un fichier, créez un commit, travaillez avec des branches, résolvez un conflit et retrouvez une modification perdue. Utilisez les boutons du jeu ou saisissez les commandes. Le parcours comprend 41 leçons évaluées, 3 bacs à sable, 5 ateliers facultatifs et un projet final.
 
-**Pour jouer :** [ouvrez le jeu dans votre navigateur](https://teohanki.github.io/branch-please/). Aucun compte ni installation de Git n’est nécessaire. Votre progression reste dans votre navigateur et peut être exportée depuis les paramètres. L’interface est disponible en français ; certaines leçons et certains indices restent en russe.
+**Pour jouer :** [ouvrez le jeu dans votre navigateur](https://teohanki.github.io/branch-please/). Aucun compte ni installation de Git n’est nécessaire. Votre progression reste dans votre navigateur et peut être exportée depuis les paramètres. Choisir la langue
+
+[Lis le guide pour tes premiers exercices Git](https://teohanki.github.io/branch-please/fr/learn-git/).
 
 **Soutenir le projet :** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Toutes les leçons sont accessibles sans don.
 
@@ -86,11 +94,13 @@ Un bug ou une consigne peu claire ? Signalez-le dans les [Issues](https://github
 
 <a name="pt-br"></a>
 
-## 🇧🇷 Português (Brasil)
+## Português (Brasil)
 
 **Aprenda Git uma mudança de cada vez.** Comece editando um arquivo. Depois faça um commit, trabalhe com branches, resolva um conflito e recupere uma alteração perdida. Use os botões do jogo ou digite os comandos. São 41 lições avaliadas, 3 ambientes de prática livre, 5 oficinas opcionais e um projeto final.
 
-**Como jogar:** [abra o jogo no navegador](https://teohanki.github.io/branch-please/). Não precisa criar conta nem instalar o Git. O progresso fica no navegador e pode ser exportado nas configurações. A interface tem português do Brasil, mas algumas lições e dicas ainda estão em russo.
+**Como jogar:** [abra o jogo no navegador](https://teohanki.github.io/branch-please/). Não precisa criar conta nem instalar o Git. O progresso fica no navegador e pode ser exportado nas configurações. Escolher idioma
+
+[Leia o guia para começar a praticar Git](https://teohanki.github.io/branch-please/pt-br/learn-git/).
 
 **Apoie o projeto:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Todas as lições estão disponíveis sem doação.
 
@@ -104,13 +114,13 @@ Achou um erro ou uma instrução pouco clara? Abra uma [issue](https://github.co
 
 <a name="ru"></a>
 
-## 🇷🇺 Русский
+## Русский
 
 **Разберись в Git на практике.** Начни с одного файла. Затем сделай коммит, поработай с ветками, разреши конфликт и верни потерянную правку. Можно работать кнопками или вводить команды самому. В курсе 41 зачетное задание, 3 песочницы, 5 дополнительных практик и итоговый проект.
 
-**Как играть:** [открой игру в браузере](https://teohanki.github.io/branch-please/). Регистрация и установка Git не нужны. Прогресс хранится в браузере, копию можно выгрузить из настроек. На русском доступны все уроки и подсказки.
+**Как играть:** [открой игру в браузере](https://teohanki.github.io/branch-please/). Регистрация и установка Git не нужны. Прогресс хранится в браузере, копию можно выгрузить из настроек. Интерфейс и весь учебный маршрут доступны на русском.
 
-Если только начинаешь, открой [памятку по первой практике Git](https://teohanki.github.io/branch-please/ru/learn-git/).
+[Памятка по первой практике Git](https://teohanki.github.io/branch-please/ru/learn-git/).
 
 **Поддержать проект:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Все уроки доступны и без доната.
 
@@ -124,11 +134,13 @@ Achou um erro ou uma instrução pouco clara? Abra uma [issue](https://github.co
 
 <a name="id"></a>
 
-## 🇮🇩 Bahasa Indonesia
+## Bahasa Indonesia
 
 **Belajar Git satu perubahan demi satu.** Mulailah dengan mengedit satu berkas. Lalu buat commit, gunakan branch, selesaikan konflik, dan pulihkan perubahan yang hilang. Kamu bisa memakai tombol atau mengetik perintah. Ada 41 pelajaran dengan penilaian, 3 ruang latihan bebas, 5 latihan tambahan, dan satu proyek akhir.
 
-**Cara bermain:** [buka gim di browser](https://teohanki.github.io/branch-please/). Kamu tidak perlu akun atau memasang Git. Progres tersimpan di browser dan bisa diekspor lewat pengaturan. Ini adalah pengantar dalam bahasa Indonesia; antarmuka gim belum tersedia dalam bahasa Indonesia. Saat ini hanya bahasa Rusia yang mencakup semua pelajaran dan petunjuk.
+**Cara bermain:** [buka gim di browser](https://teohanki.github.io/branch-please/). Kamu tidak perlu akun atau memasang Git. Progres tersimpan di browser dan bisa diekspor lewat pengaturan. Panduan tersedia dalam bahasa Indonesia. Antarmuka gim belum mendukung bahasa Indonesia.
+
+[Baca panduan latihan pertama Git](https://teohanki.github.io/branch-please/id/learn-git/).
 
 **Dukung proyek:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Semua pelajaran bisa dimainkan tanpa donasi.
 
@@ -142,11 +154,13 @@ Menemukan bug atau petunjuk yang membingungkan? Laporkan di [Issues](https://git
 
 <a name="de"></a>
 
-## 🇩🇪 Deutsch
+## Deutsch
 
 **Lerne Git, eine Änderung nach der anderen.** Bearbeite zuerst eine Datei. Erstelle dann einen Commit, arbeite mit Branches, löse einen Merge-Konflikt und stelle eine verlorene Änderung wieder her. Du kannst Schaltflächen benutzen oder Befehle eingeben. Es gibt 41 bewertete Lektionen, 3 freie Übungsbereiche, 5 zusätzliche Workshops und ein Abschlussprojekt.
 
-**So spielst du:** [Öffne das Spiel im Browser](https://teohanki.github.io/branch-please/). Du brauchst weder ein Konto noch eine Git-Installation. Dein Fortschritt bleibt im Browser und lässt sich in den Einstellungen exportieren. Die Oberfläche gibt es auf Deutsch; einige Lektionen und Hinweise sind noch auf Russisch.
+**So spielst du:** [Öffne das Spiel im Browser](https://teohanki.github.io/branch-please/). Du brauchst weder ein Konto noch eine Git-Installation. Dein Fortschritt bleibt im Browser und lässt sich in den Einstellungen exportieren. Sprache auswählen
+
+[Lies den Leitfaden für deine ersten Git-Übungen](https://teohanki.github.io/branch-please/de/learn-git/).
 
 **Projekt unterstützen:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Alle Lektionen sind ohne Spende spielbar.
 
@@ -160,11 +174,13 @@ Ist dir ein Fehler oder eine unklare Anweisung aufgefallen? Erstelle ein [Issue]
 
 <a name="ja"></a>
 
-## 🇯🇵 日本語
+## 日本語
 
 **ファイルを一つ編集するところから Git を学ぼう。** コミットを作り、ブランチを操作し、マージの競合を解決して、失った変更を取り戻します。ボタンで操作しても、コマンドを入力しても構いません。判定付きレッスンが41個、自由練習が3個、任意の演習が5個あり、最後には総合課題があります。
 
-**遊び方：** [ブラウザーでゲームを開く](https://teohanki.github.io/branch-please/)だけです。アカウントの作成や Git のインストールは不要です。進み具合はブラウザーに保存され、設定から書き出せます。この紹介は日本語ですが、ゲームの日本語表示にはまだ対応していません。すべてのレッスンとヒントがそろっているのは現在ロシア語版のみです。
+**遊び方：** [ブラウザーでゲームを開く](https://teohanki.github.io/branch-please/)だけです。アカウントの作成や Git のインストールは不要です。進み具合はブラウザーに保存され、設定から書き出せます。日本語のガイドを用意しています。ゲームの画面はまだ日本語に対応していません。
+
+[はじめての Git 練習ガイドを読む](https://teohanki.github.io/branch-please/ja/learn-git/).
 
 **プロジェクトを支援する：** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki)。寄付をしなくても全レッスンを遊べます。
 
@@ -178,11 +194,13 @@ Ist dir ein Fehler oder eine unklare Anweisung aufgefallen? Erstelle ein [Issue]
 
 <a name="tr"></a>
 
-## 🇹🇷 Türkçe
+## Türkçe
 
 **Git’i adım adım, değişiklik yaparak öğren.** Önce bir dosyayı düzenle. Ardından commit oluştur, dallarla çalış, birleştirme çakışmasını çöz ve kayıp bir değişikliği geri getir. Oyunun düğmelerini kullanabilir veya komutları kendin yazabilirsin. 41 değerlendirmeli ders, 3 serbest çalışma alanı, 5 isteğe bağlı atölye ve bir bitirme projesi var.
 
-**Nasıl oynanır?** [Oyunu tarayıcıda aç](https://teohanki.github.io/branch-please/). Hesap açman ya da Git kurman gerekmiyor. İlerlemen tarayıcıda saklanır ve ayarlardan dışa aktarılabilir. Bu tanıtım Türkçe, ancak oyun arayüzü henüz Türkçe değil. Şimdilik tüm dersler ve ipuçları yalnızca Rusçada mevcut.
+**Nasıl oynanır?** [Oyunu tarayıcıda aç](https://teohanki.github.io/branch-please/). Hesap açman ya da Git kurman gerekmiyor. İlerlemen tarayıcıda saklanır ve ayarlardan dışa aktarılabilir. Başlangıç rehberi Türkçe. Oyun arayüzü henüz Türkçe değil.
+
+[Başlangıç için Git alıştırma rehberini oku](https://teohanki.github.io/branch-please/tr/learn-git/).
 
 **Projeyi destekle:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Bağış yapmadan da bütün dersleri oynayabilirsin.
 

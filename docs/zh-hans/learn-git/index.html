@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在浏览器里练习 Git | Branch, Please!</title>
+<meta name="description" content="适合初学者的免费 Git 练习游戏。直接在浏览器中体验提交、分支和合并冲突，无需注册或安装 Git。">
+<link rel="canonical" href="https://teohanki.github.io/branch-please/zh-hans/learn-git/">
+<link rel="alternate" hreflang="en" href="https://teohanki.github.io/branch-please/learn-git/">
+<link rel="alternate" hreflang="zh-Hans" href="https://teohanki.github.io/branch-please/zh-hans/learn-git/">
+<link rel="alternate" hreflang="es" href="https://teohanki.github.io/branch-please/es/learn-git/">
+<link rel="alternate" hreflang="fr" href="https://teohanki.github.io/branch-please/fr/learn-git/">
+<link rel="alternate" hreflang="pt-BR" href="https://teohanki.github.io/branch-please/pt-br/learn-git/">
+<link rel="alternate" hreflang="ru" href="https://teohanki.github.io/branch-please/ru/learn-git/">
+<link rel="alternate" hreflang="id" href="https://teohanki.github.io/branch-please/id/learn-git/">
+<link rel="alternate" hreflang="de" href="https://teohanki.github.io/branch-please/de/learn-git/">
+<link rel="alternate" hreflang="ja" href="https://teohanki.github.io/branch-please/ja/learn-git/">
+<link rel="alternate" hreflang="tr" href="https://teohanki.github.io/branch-please/tr/learn-git/">
+<link rel="alternate" hreflang="x-default" href="https://teohanki.github.io/branch-please/learn-git/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="在浏览器里练习 Git | Branch, Please!">
+<meta property="og:description" content="适合初学者的免费 Git 练习游戏。直接在浏览器中体验提交、分支和合并冲突，无需注册或安装 Git。">
+<meta property="og:url" content="https://teohanki.github.io/branch-please/zh-hans/learn-git/">
+<meta property="og:image" content="https://teohanki.github.io/branch-please/cover-en.png">
+<style>*{box-sizing:border-box}html{font:100%/1.55 system-ui,sans-serif;color:#14243a;background:#f6f2e7}body{margin:0}header,main,footer{max-width:51rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.4rem)}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;padding-block:1.1rem;border-bottom:1px solid #c5c6c0}header a:first-child{font-weight:750;color:#14243a}main{padding-block:clamp(1.7rem,5vw,4rem) 2rem}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:0 0 1rem;text-wrap:balance}h2{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.16;margin-top:2rem}h3{margin:0 0 .25rem;font-size:1.06rem}p,li{max-width:67ch;overflow-wrap:anywhere}p{margin:.5rem 0 1rem}.lead{font-size:1.15rem}.play{display:inline-block;background:#174493;color:#fff;padding:.67em 1em;text-decoration:none;font-weight:700;border-radius:.2em}a{color:#174493;text-underline-offset:.18em}a:focus-visible{outline:2px solid #174493;outline-offset:3px}ol{padding-left:1.5rem}li+li{margin-top:.7rem}.example{border-left:.25rem solid #315dac;background:#e7edf7;padding:.1rem clamp(.8rem,4vw,1.4rem);margin-top:1rem}.example h2{margin-top:1rem}code{background:#e5e3da;border-radius:.15em;padding:.1em .2em;color:#14243a}footer{border-top:1px solid #c5c6c0;padding-block:1rem 2rem}@media(prefers-color-scheme:dark){html{background:#181f2a;color:#edf1f8}header,footer{border-color:#556073}header a:first-child{color:#edf1f8}a{color:#a7c7ff}a:focus-visible{outline-color:#a7c7ff}.play{color:#152540;background:#a7c7ff}.example{background:#25354b;border-color:#a7c7ff}code{color:#eef2fa;background:#374357}}.langs{margin-block:0 .9rem}.langs ul{display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0;margin:.35rem 0}.langs li{margin:0}.langs [aria-current=page]{font-weight:750;color:inherit}.note{font-size:.92em;opacity:.9}.small{font-size:.91em}.site-id{font-weight:750}</style>
+</head>
+<body>
+<header><a href="https://teohanki.github.io/branch-please/" class="site-id" lang="en">Branch, Please!</a><a href="#languages">选择语言</a></header>
+<main>
+<h1>在浏览器里练习 Git</h1>
+<p class="lead">从一个文件开始：改一行，保存一个版本，再看看 Git 记住了什么。Branch, Please! 有 41 个可检验结果的关卡和 3 个沙盒。先用按钮也行，熟悉后再输入命令。</p>
+<p><a class="play" href="https://teohanki.github.io/branch-please/">打开练习游戏</a></p>
+<section><h2>第一次练习怎么做</h2><ol>
+<li><h3>编辑文件</h3><p>在第一关给示例表单加一行。保存文件，只会更新当前内容；它不会自动在 Git 中留下一个版本。</p></li>
+<li><h3>选出下一次提交的内容</h3><p>先暂存一个文件，再改一次。看看下次提交会保存哪个版本。</p></li>
+<li><h3>解决合并冲突</h3><p>对照编辑器里的两份内容，留下任务需要的部分。保存并暂存解决后的文件，再完成合并。</p></li>
+</ol></section>
+<section class="example"><h2><code>git add</code> 之后发生了什么？</h2><p>假设 <code>notes.txt</code> 里的时间原来是 18:00。你把它改为 19:00，运行 <code>git add notes.txt</code>，然后又改为 20:00。</p><p>现在运行普通的 <code>git commit</code>，提交里保存的是 19:00，工作区的文件仍是 20:00。暂存区里放的是你上次选中的版本。<code>git diff</code> 查看未暂存的改动；<code>git diff --staged</code> 查看已暂存、将被提交的内容。</p></section>
+<section><h2>开始前需要准备什么？</h2><p>只需要浏览器。练习仓库不会改动你的文件，进度保存在浏览器里。</p><p class="note">这份指南是简体中文，游戏界面尚未提供简体中文选项。</p></section>
+</main>
+<footer><nav id="languages" class="langs" aria-label="选择语言"><strong>选择语言</strong><ul><li><a href="https://teohanki.github.io/branch-please/learn-git/" lang="en" hreflang="en">English</a></li><li><a href="https://teohanki.github.io/branch-please/zh-hans/learn-git/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li><li><a href="https://teohanki.github.io/branch-please/es/learn-git/" lang="es" hreflang="es">Español</a></li><li><a href="https://teohanki.github.io/branch-please/fr/learn-git/" lang="fr" hreflang="fr">Français</a></li><li><a href="https://teohanki.github.io/branch-please/pt-br/learn-git/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="https://teohanki.github.io/branch-please/ru/learn-git/" lang="ru" hreflang="ru">Русский</a></li><li><a href="https://teohanki.github.io/branch-please/id/learn-git/" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="https://teohanki.github.io/branch-please/de/learn-git/" lang="de" hreflang="de">Deutsch</a></li><li><a href="https://teohanki.github.io/branch-please/ja/learn-git/" lang="ja" hreflang="ja">日本語</a></li><li><a href="https://teohanki.github.io/branch-please/tr/learn-git/" lang="tr" hreflang="tr">Türkçe</a></li></ul></nav>
+<a class="small" href="https://github.com/teohanki/branch-please">源代码和问题反馈</a></footer>
+</body>
+</html>

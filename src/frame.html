@@ -2,6 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Branch, Please! · Learn Git by doing</title><meta name="description" content="Learn Git in your browser. Edit files, make commits, work with branches, and resolve conflicts.">
 <meta name="theme-color" content="#f5f0e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#242326" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://teohanki.github.io/branch-please/">
+<meta property="og:url" content="https://teohanki.github.io/branch-please/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Branch, Please!">
 <meta property="og:description" content="A browser game for learning Git. Start with one file and work your way to branches, merges, and teamwork.">
@@ -10,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23262428%22%2F%3E%3Cpath%20d%3D%22M7%2021h18m-18%200c7%200%206-10%2014-10h4%22%20fill%3D%22none%22%20stroke%3D%22%23fff4e8%22%20stroke-width%3D%221.8%22%2F%3E%3Cg%20fill%3D%22%23ff754d%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2221%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2221%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2211%22%20r%3D%222.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>
+.fallback-guide{max-width:48rem;margin:2rem auto;padding:0 1rem}.fallback-guide ul{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;list-style:none;padding-inline-start:0}
 *{box-sizing:border-box}
 :root{--ink:#1c2a26;--muted:#58665f;--pine:#135747;--line:#d6dcd5;--paper:#f5f6ef;--green:#dbed89;--mint:#e1f3eb;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fdfdfa}
@@ -163,7 +166,7 @@ body:not(.lite) aside:before{left:0;right:0;background-position:12% top}
 }
 .lite .dock,.lite .hint button,.lite .hint p,.lite .course article{background:var(--surface)}
 @@css@@</style>
-<body><div id="root"></div><dialog aria-labelledby="pop"></dialog>@@locales@@<script>@@vendor@@</script><script>
+<body><noscript><main class="fallback-guide"><h1>Branch, Please! Learn Git in your browser</h1><p>Practice commits, branches and merge conflicts in a free browser game. The game needs JavaScript. These guides are readable without it:</p><ul><li><a href="https://teohanki.github.io/branch-please/learn-git/" lang="en" hreflang="en">English</a></li><li><a href="https://teohanki.github.io/branch-please/zh-hans/learn-git/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="https://teohanki.github.io/branch-please/es/learn-git/" lang="es" hreflang="es">Español</a></li><li><a href="https://teohanki.github.io/branch-please/fr/learn-git/" lang="fr" hreflang="fr">Français</a></li><li><a href="https://teohanki.github.io/branch-please/pt-br/learn-git/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="https://teohanki.github.io/branch-please/ru/learn-git/" lang="ru" hreflang="ru">Русский</a></li><li><a href="https://teohanki.github.io/branch-please/id/learn-git/" lang="id" hreflang="id">Bahasa Indonesia</a></li><li><a href="https://teohanki.github.io/branch-please/de/learn-git/" lang="de" hreflang="de">Deutsch</a></li><li><a href="https://teohanki.github.io/branch-please/ja/learn-git/" lang="ja" hreflang="ja">日本語</a></li><li><a href="https://teohanki.github.io/branch-please/tr/learn-git/" lang="tr" hreflang="tr">Türkçe</a></li></ul></main></noscript><div id="root"></div><dialog aria-labelledby="pop"></dialog>@@locales@@<script>@@vendor@@</script><script>
 const paths={logo:'M2 14L10 6M10 18L23 5M21 21L29 13',help:'M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4',gear:'M4 6h16M4 18h16M4 12h16M8 4v4M16 10v4M10 16v4',file:'M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4',term:'<path d="M12 19h8"/><path d="m4 17 6-6-6-6"/>',hist:'<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',next:'M3 12h18M14 5l7 7-7 7',close:'M5 5l14 14M5 19L19 5',ok:'M3 12l6 6L21 5',enter:'M20 5v10H4m5-5l-5 5 5 5'}
 Object.assign(paths,{back:'M19 12H5m7-7-7 7 7 7',plus:'M4 12h16M12 4v16',minus:'M4 12h16',stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',clock:'M12 3a9 9 0 100 18 9 9 0 100-18M12 7v5l4 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-5-2-10 1v14',down:'M5 8l7 7 7-7'})
 Object.assign(paths,{

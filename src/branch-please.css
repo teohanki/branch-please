@@ -148,3 +148,6 @@ body.lite :is(.upstream-plan,.learning-player .brief,.learning-player .work){box
  .course-hub .course-chapter ol,.course-hub .course-chapter.active ol{padding-inline:6px}
 }
 @media print{.award-picture:has(#award-paper){border:0;border-radius:0}}
+
+.course-hub .course-legal{flex-wrap:wrap;gap:.25rem .8rem}
+.course-guide-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.2em;font-size:.925rem}
