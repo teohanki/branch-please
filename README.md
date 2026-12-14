@@ -4,7 +4,7 @@
 
 A browser game for learning Git. Pick your language to read about the project:
 
-[English](#english) · [简体中文](#zh-hans) · [Español](#es) · [Français](#fr) · [Português (Brasil)](#pt-br) · [Русский](#ru) · [Bahasa Indonesia](#id) · [Deutsch](#de) · [日本語](#ja) · [Türkçe](#tr)
+[🇬🇧 English](#english) · [🇨🇳 简体中文](#zh-hans) · [🇪🇸 Español](#es) · [🇫🇷 Français](#fr) · [🇧🇷 Português (Brasil)](#pt-br) · [🇷🇺 Русский](#ru) · [🇮🇩 Bahasa Indonesia](#id) · [🇩🇪 Deutsch](#de) · [🇯🇵 日本語](#ja) · [🇹🇷 Türkçe](#tr)
 
 **[▶ Play / 开始游戏 / Jugar / Jouer / Jogar / Играть / Mainkan / Spielen / プレイ / Oyna](https://teohanki.github.io/branch-please/)**
 
@@ -14,7 +14,7 @@ A browser game for learning Git. Pick your language to read about the project:
 
 <a name="english"></a>
 
-## English
+## 🇬🇧 English
 
 **Learn Git one change at a time.** Start by editing a file. Then make a commit, work with branches, resolve a conflict, and recover a lost change. Use buttons, type commands, or switch between the two. The course has 41 assessed lessons, three sandboxes, five optional workshops, and a final project.
 
@@ -34,7 +34,7 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="zh-hans"></a>
 
-## 简体中文
+## 🇨🇳 简体中文
 
 **从一次文件修改开始学 Git。** 试着创建提交、使用分支、解决合并冲突，再找回丢失的修改。你可以点击界面按钮，也可以自己输入命令。游戏包含 41 个有考核的关卡、3 个沙盒、5 项选做练习和一个综合项目。
 
@@ -54,7 +54,7 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="es"></a>
 
-## Español
+## 🇪🇸 Español
 
 **Aprende Git cambio a cambio.** Empieza con un archivo. Después crea un commit, trabaja con ramas, resuelve un conflicto y recupera un cambio perdido. Puedes usar los botones del juego o escribir los comandos. Hay 41 lecciones evaluadas, 3 espacios de práctica libre, 5 talleres opcionales y un proyecto final.
 
@@ -74,7 +74,7 @@ Found a bug or a confusing instruction? [Open an issue](https://github.com/teoha
 
 <a name="fr"></a>
 
-## Français
+## 🇫🇷 Français
 
 **Apprenez Git une modification à la fois.** Modifiez un fichier, créez un commit, travaillez avec des branches, résolvez un conflit et retrouvez une modification perdue. Utilisez les boutons du jeu ou saisissez les commandes. Le parcours comprend 41 leçons évaluées, 3 bacs à sable, 5 ateliers facultatifs et un projet final.
 
@@ -94,7 +94,7 @@ Un bug ou une consigne peu claire ? Signalez-le dans les [Issues](https://github
 
 <a name="pt-br"></a>
 
-## Português (Brasil)
+## 🇧🇷 Português (Brasil)
 
 **Aprenda Git uma mudança de cada vez.** Comece editando um arquivo. Depois faça um commit, trabalhe com branches, resolva um conflito e recupere uma alteração perdida. Use os botões do jogo ou digite os comandos. São 41 lições avaliadas, 3 ambientes de prática livre, 5 oficinas opcionais e um projeto final.
 
@@ -114,7 +114,7 @@ Achou um erro ou uma instrução pouco clara? Abra uma [issue](https://github.co
 
 <a name="ru"></a>
 
-## Русский
+## 🇷🇺 Русский
 
 **Разберись в Git на практике.** Начни с одного файла. Затем сделай коммит, поработай с ветками, разреши конфликт и верни потерянную правку. Можно работать кнопками или вводить команды самому. В курсе 41 зачетное задание, 3 песочницы, 5 дополнительных практик и итоговый проект.
 
@@ -134,7 +134,7 @@ Achou um erro ou uma instrução pouco clara? Abra uma [issue](https://github.co
 
 <a name="id"></a>
 
-## Bahasa Indonesia
+## 🇮🇩 Bahasa Indonesia
 
 **Belajar Git satu perubahan demi satu.** Mulailah dengan mengedit satu berkas. Lalu buat commit, gunakan branch, selesaikan konflik, dan pulihkan perubahan yang hilang. Kamu bisa memakai tombol atau mengetik perintah. Ada 41 pelajaran dengan penilaian, 3 ruang latihan bebas, 5 latihan tambahan, dan satu proyek akhir.
 
@@ -154,7 +154,7 @@ Menemukan bug atau petunjuk yang membingungkan? Laporkan di [Issues](https://git
 
 <a name="de"></a>
 
-## Deutsch
+## 🇩🇪 Deutsch
 
 **Lerne Git, eine Änderung nach der anderen.** Bearbeite zuerst eine Datei. Erstelle dann einen Commit, arbeite mit Branches, löse einen Merge-Konflikt und stelle eine verlorene Änderung wieder her. Du kannst Schaltflächen benutzen oder Befehle eingeben. Es gibt 41 bewertete Lektionen, 3 freie Übungsbereiche, 5 zusätzliche Workshops und ein Abschlussprojekt.
 
@@ -174,7 +174,7 @@ Ist dir ein Fehler oder eine unklare Anweisung aufgefallen? Erstelle ein [Issue]
 
 <a name="ja"></a>
 
-## 日本語
+## 🇯🇵 日本語
 
 **ファイルを一つ編集するところから Git を学ぼう。** コミットを作り、ブランチを操作し、マージの競合を解決して、失った変更を取り戻します。ボタンで操作しても、コマンドを入力しても構いません。判定付きレッスンが41個、自由練習が3個、任意の演習が5個あり、最後には総合課題があります。
 
@@ -194,7 +194,7 @@ Ist dir ein Fehler oder eine unklare Anweisung aufgefallen? Erstelle ein [Issue]
 
 <a name="tr"></a>
 
-## Türkçe
+## 🇹🇷 Türkçe
 
 **Git’i adım adım, değişiklik yaparak öğren.** Önce bir dosyayı düzenle. Ardından commit oluştur, dallarla çalış, birleştirme çakışmasını çöz ve kayıp bir değişikliği geri getir. Oyunun düğmelerini kullanabilir veya komutları kendin yazabilirsin. 41 değerlendirmeli ders, 3 serbest çalışma alanı, 5 isteğe bağlı atölye ve bir bitirme projesi var.
 
