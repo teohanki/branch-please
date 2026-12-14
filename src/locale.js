@@ -97,6 +97,6 @@ function settingsLanguage(){
  if(list.length<2)return ''
  return '<label>'+localizeValue('Язык интерфейса')+
   '<select aria-label="'+esc(localizeValue('Язык интерфейса'))+'" onchange="setLanguage(this.value);settings()">'+
-  '<option value="auto" '+(chosenLocale==='auto'?'selected':'')+'>'+esc(localizeValue('По умолчанию: русский'))+'</option>'+
+  '<option value="auto" '+(chosenLocale==='auto'?'selected':'')+'>'+esc(localizeValue('Язык браузера'))+'</option>'+
   list.map(([code,v])=>'<option value="'+code+'" lang="'+code+'" '+(chosenLocale===code?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>'
 }

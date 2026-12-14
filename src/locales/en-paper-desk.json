@@ -120,7 +120,6 @@
   "Попадет в коммит": "Text in the next commit",
   "Дальше · {lesson}": "Up next · {lesson}",
   "{score} из 3 звёзд": "{score} of 3 stars",
-  "Без изображений, размытия и анимаций": "Disable images, blur and animation",
   "Согласованный текст уже подготовлен. Заверши слияние, чтобы сохранить обе истории.": "The agreed text is staged. Finish the merge to keep both histories.",
   "Текст записан. Подготовь исправление, чтобы Git взял его в коммит слияния.": "The text is saved. Stage it so Git includes it in the merge commit.",
   "Git остановился: вы изменили одну строку по-разному. Оставь в редакторе один согласованный вариант и запиши файл.": "Git stopped: you changed the same line differently. Keep one agreed version in the editor and save the file.",

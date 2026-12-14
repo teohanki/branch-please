@@ -28,7 +28,7 @@ dialog[data-kind="guide"] small{display:block;padding:12px 0 2px}
 .command-entry code{display:block;background:var(--paper);border-radius:6px;padding:5px 7px;font-size:13px;overflow-wrap:anywhere;white-space:normal}
 .command-entry p{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .settings-group{margin-top:13px;padding:12px 0;border-top:1px solid var(--line)}
-.settings-group p,.settings-group label{margin:8px 0}.settings-group select{max-width:100%;margin-inline-start:.5rem}.setting-check{display:flex;align-items:center;gap:.45rem}
+.settings-group p,.settings-group label{margin:8px 0}.settings-group select{max-width:100%;margin-inline-start:.5rem}
 .current-branch,.work-context{display:flex;align-items:center;gap:8px}
 .current-branch code{background:var(--active);border-radius:7px;padding:2px 6px}
 .work-context{color:var(--ink)}.work-context svg{color:var(--pine)}

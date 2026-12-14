@@ -187,7 +187,11 @@ function selectTheme(v){
 function cycleTheme(){selectTheme(({auto:'light',light:'dark',dark:'auto'})[theme]||'light')}
 
 const $=s=>document.querySelector(s),root=$('#root'),dlg=$('dialog')
-const ic=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'
+const ic=i=>{
+ const icon=paths[i]
+ if(typeof icon!=='string')return ''
+ return '<svg aria-hidden="true" viewBox="0 0 24 24">'+(icon.startsWith('<')?icon:'<path d="'+icon+'"/>')+'</svg>'
+}
 const B=(text,action,cl='',attrs='')=>'<button type="button" class="'+cl+'" onclick="'+esc(action)+'" '+attrs+'>'+text+'</button>'
 const main=(t,a)=>B(t+ic('next'),a,'main')
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')

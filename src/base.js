@@ -83,7 +83,7 @@ function outsideDialog(event){
 }
 dlg.addEventListener('pointerdown',event=>{pointerOnBackdrop=outsideDialog(event)})
 dlg.addEventListener('click',event=>{if(pointerOnBackdrop&&outsideDialog(event))dlg.close();pointerOnBackdrop=false})
-function settings(){pop('Настройки','<section class="settings-group"><h3>Интерфейс</h3>'+settingsLanguage()+'<p class="locale-course-note">Уроки на русском. Перевод остальных языков для нового курса неполный.</p><label class="setting-check"><input type="checkbox" '+(s.lite?'checked':'')+' onchange="s.lite=this.checked;save();paint()"> Без изображений, размытия и анимаций</label></section><section class="settings-group"><h3>Прогресс</h3><p>'+(staleProgress?'Сохранение в этой вкладке отключено. Обнови её, чтобы загрузить более свежий прогресс.':storage?'Прогресс хранится в этом браузере. Его можно перенести в другую сборку.':'Хранилище недоступно. После перезагрузки прогресс пропадёт.')+'</p>'+B('Копия прогресса','progressTools()','soft')+'</section>','settings')}
+function settings(){pop('Настройки','<section class="settings-group"><h3>Интерфейс</h3>'+settingsLanguage()+'</section><section class="settings-group"><h3>Прогресс</h3><p>'+(staleProgress?'Сохранение в этой вкладке отключено. Обнови её, чтобы загрузить более свежий прогресс.':storage?'Прогресс хранится в этом браузере. Его можно перенести в другую сборку.':'Хранилище недоступно. После перезагрузки прогресс пропадёт.')+'</p>'+B('Копия прогресса','progressTools()','soft')+'</section>','settings')}
 function confirmReset(){pop('Начать заново?','<p>Исчезнут отметки о прохождении и учебный коммит.</p>'+row(B('Отмена','dlg.close()'),B('Сбросить','reset()','main')))}
 let motionSnapshot=null
 function motionState(){

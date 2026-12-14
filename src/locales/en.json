@@ -1,4 +1,7 @@
 {
+  "Язык браузера": "Browser language",
+  "Научись сохранять версии файлов и исправлять ошибки. Начни с одного файла и обычной кнопки: команды появятся позже.": "Learn to save versions of your files and undo mistakes. Start with one file and a button. Git commands come later.",
+  "Посмотреть, как работает Git": "See how Git works",
   "Новая версия файла": "A new version of the file",
   "Что попадёт в коммит?": "What goes into the commit?",
   "Две правки, один коммит": "Two edits, one commit",

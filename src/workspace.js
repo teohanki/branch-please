@@ -16,7 +16,7 @@ function normalizeProgress(data){
   if(typeof copy==='string'&&copy.length<=2000)out.resolutions[id]=copy
  }
  if(routeAllowed(data.routeAt))out.routeAt=data.routeAt
- out.at=data.at;out.lite=data.lite===true
+ out.at=data.at
  out.done=data.done.concat(Array(lessons.length-data.done.length).fill(false))
  out.legacyConflictJournal=out.done[38]===true&&Array.isArray(data.attempts?.[39])&&data.attempts[39].length>0&&(data.conflictRules!==2||data.legacyConflictJournal===true)
  if(awardEligible(out)&&validFinish(data.finish))out.finish=data.finish
@@ -125,7 +125,7 @@ function replayLesson(n){
  go(n)
 }
 function complete(n){s.done[n-1]=true;save()}
-function reset(){if(busy||staleProgress)return;const lite=s.lite;s=fresh();s.lite=lite;dlg.close();go(0)}
+function reset(){if(busy||staleProgress)return;s=fresh();dlg.close();go(0)}
 function licenses(){pop('Лицензии','<pre>'+esc($('#licenses').content.textContent)+'</pre>')}
 function repeat(){
  if(busy)return
