@@ -74,7 +74,29 @@ function guideNow(){
   return [Object.values(q.tips).includes(headOid)?'Первая версия уже в main. Объедини ее со второй: Git покажет, где они пересеклись.':'Выбери любую из двух веток и начни слияние.','files','.merge-actions button']
  }
  if(page>=41&&page<=44)return indexMissionNow()
+ if(page===45||page===46)return remoteMissionNow()
+
  return missionGuide[page]
+}
+function remoteMissionNow(){
+ const q=routeRemoteLab,pending=q.pending
+ const pull='[data-action-title="Получить от друга"]',push='[data-action-title="Отправить другу"]'
+ const save='#rr-message',edit='#remote-route-file'
+ if(page===46){
+  if(pending){
+   if(pending.staged)return ['Согласованный текст уже подготовлен. Заверши слияние, чтобы сохранить обе истории.','files','[data-action-title="Завершить слияние"]']
+   if(pending.edited&&q.draft===null&&!marker.test(q.copy)&&rrCompromise(q.copy))return ['Текст записан. Подготовь исправление, чтобы Git взял его в коммит слияния.','files','[data-action-title="Подготовить правку"]']
+   return ['Git остановился: вы изменили одну строку по-разному. Оставь в редакторе один согласованный вариант и запиши файл.','files',edit]
+  }
+  if(!q.local)return ['Сначала сохрани свое предложение в коммите. Так у тебя останется своя версия перед объединением.','files',save]
+  if(headOid===q.local)return ['Твоя версия сохранена. Получи версию друга, чтобы начать объединение.','files',pull]
+  return ['Обе истории уже в твоем коммите. Отправь его другу: у него файл пока не изменился.','files',push]
+ }
+ if(headOid===q.first||headOid===q.third)return [q.third?'Друг дописал четвертую строку. Получи ее, прежде чем добавлять пятую.':'У друга две строки, у тебя одна. Нажми «Получить от друга».','files',pull]
+ if(headOid===q.second||headOid===q.fourth)return dirty().length||staged().length?
+  ['Строка есть в рабочем файле. Сохрани ее в коммите, иначе друг не получит правку.','files',save]:
+  ['Версия друга уже у тебя. Допиши одну строку в конце, не стирая предыдущие.','files',edit]
+ return ['Твоя строка в коммите, но пока только у тебя. Нажми «Отправить другу».','files',push]
 }
 function indexMissionNow(){
  const q=routeIndexLab,name=q.name,f=view.find(entry=>entry.file===name)
@@ -128,7 +150,7 @@ function focusMission(){
 function missionNext(){
  const step=guideNow()
  if(!step||done)return ''
- const label=['#intro-line','#merge-route-file','#ri-editor','#ri-message'].includes(step[2])?'К полю ответа':step[2]==='#cmd'?'Открыть терминал':step[1]==='history'?'Показать историю':page===25?'Показать карточки':step[2]?'Показать, где начать':'К рабочей области'
+ const label=['#intro-line','#merge-route-file','#ri-editor','#ri-message','#rr-message','#remote-route-file'].includes(step[2])?'К полю ответа':step[2]==='#cmd'?'Открыть терминал':step[1]==='history'?'Показать историю':page===25?'Показать карточки':step[2]?'Показать, где начать':'К рабочей области'
  return '<div class="mission-next"><div class="mission-next-text" role="status" aria-atomic="true"><h3>Следующий шаг</h3><p>'+esc(step[0])+'</p></div>'+
   B(label+' '+ic('next'),'focusMission()','mission-locate','data-mission-locate')+'</div>'
 }

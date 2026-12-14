@@ -183,7 +183,12 @@ function routeRemotePanel(){
   indexAction('Отменить слияние','Возвращает версию перед конфликтом.','git merge --abort','back'):
   indexAction('Получить от друга','Обновляет локальную копию.','git pull friend main','hist')+
   indexAction('Отправить другу','Отправляет уже сохраненные коммиты.','git push friend main','next')
- return '<section class="branch-lab">'+resolutionBackup(q)+editor+save+'<div class="index-actions">'+cards+'</div>'+
+ const count=rrLines(q.copy).length,friendCount=done?5:q.fourth?4:2
+ const lessonContext=page===45?'<div class="remote-counts" aria-label="Две учебные копии">'+
+  '<div><span>В твоем файле</span><strong>'+esc(count)+'</strong></div>'+
+  '<div><span>У друга в истории</span><strong>'+esc(friendCount)+'</strong></div>'+
+  '<small>Число строк в каждой копии. Сохранить коммит и отправить его другу — разные действия.</small></div>':''
+ return '<section class="branch-lab">'+lessonContext+resolutionBackup(q)+editor+save+'<div class="index-actions">'+cards+'</div>'+
   (q.notice&&!done?'<p role="status" class="branch-result">'+esc(q.notice)+'</p>':'')+'</section>'
 }
 function routeRemoteHelp(){

@@ -64,3 +64,12 @@
 }
 /* The first visible action must agree with the keyboard order. */
 #root#root .lab .won.lesson-finish .won-actions button.main {order:0}
+/* Decorative paper flecks stay near the result and never intercept a tap. */
+#root#root .lab .lesson-finish .finish-heading{position:relative;isolation:isolate}
+#root#root .lab .lesson-finish .finish-heading>strong{position:relative;z-index:1}
+#root#root .lab .finish-confetti{position:absolute;inset:-12px -10px -36px;overflow:hidden;pointer-events:none;z-index:0}
+#root#root .lab .finish-confetti i{position:absolute;inset-inline-start:24px;top:calc(12px + var(--burst-y,20px));display:block;width:var(--size);height:calc(var(--size) * .68);background:var(--piece);border-radius:1px}
+#root#root .lab .finish-confetti .round{border-radius:50%;height:var(--size)}
+#root#root .lab .finish-confetti .thread{height:2px}
+#root#root .lab .finish-confetti .ticket{clip-path:polygon(0 0,100% 10%,87% 51%,100% 95%,0 100%,12% 52%)}
+@media(prefers-reduced-motion:reduce){#root#root .lab .finish-confetti{display:none}}

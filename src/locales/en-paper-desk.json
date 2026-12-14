@@ -119,5 +119,21 @@
   "Сейчас в файле": "Working file now",
   "Попадет в коммит": "Text in the next commit",
   "Дальше · {lesson}": "Up next · {lesson}",
-  "{score} из 3 звёзд": "{score} of 3 stars"
+  "{score} из 3 звёзд": "{score} of 3 stars",
+  "Без изображений, размытия и анимаций": "Disable images, blur and animation",
+  "Согласованный текст уже подготовлен. Заверши слияние, чтобы сохранить обе истории.": "The agreed text is staged. Finish the merge to keep both histories.",
+  "Текст записан. Подготовь исправление, чтобы Git взял его в коммит слияния.": "The text is saved. Stage it so Git includes it in the merge commit.",
+  "Git остановился: вы изменили одну строку по-разному. Оставь в редакторе один согласованный вариант и запиши файл.": "Git stopped: you changed the same line differently. Keep one agreed version in the editor and save the file.",
+  "Сначала сохрани свое предложение в коммите. Так у тебя останется своя версия перед объединением.": "Commit your proposal first to keep a copy of your version before merging.",
+  "Твоя версия сохранена. Получи версию друга, чтобы начать объединение.": "Your version is committed. Get your friend’s version to start the merge.",
+  "Обе истории уже в твоем коммите. Отправь его другу: у него файл пока не изменился.": "Your commit contains both histories. Send it to your friend, whose file has not changed yet.",
+  "Друг дописал четвертую строку. Получи ее, прежде чем добавлять пятую.": "Your friend added line four. Get it before adding line five.",
+  "У друга две строки, у тебя одна. Нажми «Получить от друга».": "Your friend has two lines and you have one. Get their changes first.",
+  "Строка есть в рабочем файле. Сохрани ее в коммите, иначе друг не получит правку.": "The line is in your working file. Commit it before sending it to your friend.",
+  "Версия друга уже у тебя. Допиши одну строку в конце, не стирая предыдущие.": "You have your friend’s version. Add one line at the end and keep the existing lines.",
+  "Твоя строка в коммите, но пока только у тебя. Нажми «Отправить другу».": "Your line is committed, but only in your copy. Send it to your friend.",
+  "Две учебные копии": "Two practice copies",
+  "В твоем файле": "In your file",
+  "У друга в истории": "In your friend’s history",
+  "Число строк в каждой копии. Сохранить коммит и отправить его другу — разные действия.": "Number of lines in each copy. Making a commit and sending it to your friend are separate actions."
 }

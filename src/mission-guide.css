@@ -61,3 +61,8 @@
 #root#root .lab .index-versions h3{margin:0 0 5px;font:800 12px/1.4 Manrope;color:var(--muted)}
 #root#root .lab .index-versions pre{margin:0;padding:0;min-height:0;max-height:150px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 @media(max-width:420px){#root#root .lab .index-versions{grid-template-columns:minmax(0,1fr)}}
+#root#root .lab .remote-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 13px}
+#root#root .lab .remote-counts>div{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;background:var(--book);border:1px solid var(--sheet-line);border-radius:4px;padding:8px 10px}
+#root#root .lab .remote-counts>div>span{font:700 12px/1.35 Manrope;color:var(--muted)}
+#root#root .lab .remote-counts>div>strong{font:800 21px/1 var(--mono);color:var(--mission-accent)}
+#root#root .lab .remote-counts>small{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.42}
