@@ -119,7 +119,7 @@ function paint(focus){
  const prev=$('#output'),pos=prev&&prev.scrollTop,lock=prev&&prev.scrollHeight-prev.clientHeight-pos>4&&prev.dataset.count===(log?.length+'')
  document.body.className=(s.lite?'lite ':'')+(page?'learning course-session ':'course-hub ')+(page===4?'later':'')
  const oldHead=$('.gitHead'),oldPosition=animate&&samePage?oldHead?.getBoundingClientRect():null
- const previous=$('.lab'), openedTools=$('.onboarding-tools')?.open, openedMarkers=$('.conflict-markers')?.open, openedExam=$('.exam-tools')?.open, openedTeam=$('.team-extra')?.open,graphWasOpen=$('.graph-map')?.open, markup='<header>'+B(mark+'<span lang="en">'+projectName+'</span>','go(0)','brand')+'<span class="sep"></span>'+(page?B(ic('back')+'<span>Курс</span>','go(0)','course-back','aria-label="Курс"'):'<span class="sub">Практика Git</span>')+'<div class="push dock">'+B(ic('book')+'<span>Справка</span>','guide()','','aria-label="Справка"')+B(ic(theme),'cycleTheme()','','aria-label="'+esc(formatUi('Тема: {theme}',{theme:localizeValue(options[theme])}))+'" title="'+esc(localizeValue(options[theme]))+'" data-theme-toggle')+B(ic('gear'),'settings()','','aria-label="Настройки"')+B(ic('heart')+'<span>Поддержать</span>','support()','support-button','aria-label="Поддержать автора" data-support-project')+'</div></header>'+(page?work():course())
+ const previous=$('.lab'), openedTools=$('.onboarding-tools')?.open, openedMarkers=$('.conflict-markers')?.open, openedExam=$('.exam-tools')?.open, openedTeam=$('.team-extra')?.open,graphWasOpen=$('.graph-map')?.open,terminalExampleOpen=$('[data-terminal-example]')?.open, markup='<header>'+B(mark+'<span lang="en">'+projectName+'</span>','go(0)','brand')+'<span class="sep"></span>'+(page?B(ic('back')+'<span>Курс</span>','go(0)','course-back','aria-label="Курс"'):'<span class="sub">Практика Git</span>')+'<div class="push dock">'+B(ic('book')+'<span>Справка</span>','guide()','','aria-label="Справка"')+B(ic(theme),'cycleTheme()','','aria-label="'+esc(formatUi('Тема: {theme}',{theme:localizeValue(options[theme])}))+'" title="'+esc(localizeValue(options[theme]))+'" data-theme-toggle')+B(ic('gear'),'settings()','','aria-label="Настройки"')+B(ic('heart')+'<span>Поддержать</span>','support()','support-button','aria-label="Поддержать автора" data-support-project')+'</div></header>'+(page?work():course())
  if(previous&&page>2&&focus==='#cmd'&&!fold&&!$('.console.closed')){
   // Keep the native input mounted while commands run, including on mobile.
   const next=document.createElement('template')
@@ -140,6 +140,7 @@ function paint(focus){
  if(openedExam&&$('.exam-tools'))$('.exam-tools').open=true
  if(openedTeam&&$('.team-extra'))$('.team-extra').open=true
  if(graphWasOpen&&$('.graph-map')&&previous?.dataset.lesson===String(page))$('.graph-map').open=true
+ if(samePage&&terminalExampleOpen&&$('[data-terminal-example]'))$('[data-terminal-example]').open=true
  if(paperDesk())for(const id of ['files','history','terminal']){const el=$('#desk-panel-'+id);if(el){el.setAttribute('role','tabpanel');el.setAttribute('aria-labelledby','desk-tab-'+id);el.tabIndex=0}}
  bindGraph()
  const nextHead=$('.gitHead')

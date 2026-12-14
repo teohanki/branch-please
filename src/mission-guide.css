@@ -50,3 +50,14 @@
  #root#root .lab.paper-desk .mission-success{margin-top:8px;display:block;font-size:12px}
  #root#root .lab.paper-desk .mission-success strong{font-size:12px;margin-right:5px}
 }
+#root#root .lab .terminal-lesson {padding:8px 11px;margin:6px 0 10px;border-inline-start:2px solid var(--mission-accent);background:var(--book);font-size:14px}
+#root#root .lab .terminal-lesson .desk-toolbar-note{margin:0;color:var(--ink)}
+#root#root .lab .terminal-example summary{display:list-item;cursor:pointer;padding:9px 0 3px;color:var(--mission-accent);font-weight:750}
+#root#root .lab .terminal-example p{margin:4px 0 0;color:var(--muted)}
+#root#root .lab .index-versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin:6px 0 0;padding-top:9px;border-top:1px solid var(--mission-rule);width:100%;grid-column:1/-1}
+#root#root .lab .index-versions-title{grid-column:1/-1;margin:0;font:650 13px/1.45 Manrope;color:var(--ink)}
+#root#root .lab .index-versions>div{display:block;min-width:0;background:var(--book);border:1px solid var(--sheet-line);padding:8px 9px;border-radius:4px}
+#root#root .lab .index-versions>div:last-child{border-inline-start:3px solid var(--mission-accent)}
+#root#root .lab .index-versions h3{margin:0 0 5px;font:800 12px/1.4 Manrope;color:var(--muted)}
+#root#root .lab .index-versions pre{margin:0;padding:0;min-height:0;max-height:150px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:420px){#root#root .lab .index-versions{grid-template-columns:minmax(0,1fr)}}

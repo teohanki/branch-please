@@ -160,7 +160,7 @@ function introPanel(){
   content=fileDeck(files,f=>fileTile(f,'openIntroFile('+JSON.stringify(f)+')',!missing&&q.open===f,'data-intro-file'+(page===25?' aria-description="'+editTimes[f]+'"':''),missing,page===25?editTimes[f]:''),reader,missing)
  }else if(page===26||page===27){
   content='<div class="intro-empty"><strong>'+(q.ready?'Репозиторий готов':'Папка без истории')+'</strong><p>'+(q.ready?'В папке появилась .git. Самих снимков пока нет.':'Пока Git не следит за этой папкой.')+'</p></div>'+
-   (!done?(page===26?act('Включить Git','git init'):'<p>Введи команду из прошлого урока и нажми Enter. Если пропустил урок, загляни в справку «Первый репозиторий».</p>'):'')
+   (!done?(page===26?act('Включить Git','git init'):'<p>Кнопка «Включить Git» создает пустой репозиторий. Теперь попробуй сделать то же в терминале.</p>'):'')
  }else if(page===28){
   const f=view.find(x=>x.file===introGlass),copy=f?.workingText??f?.indexedText??q.glassCopy
   content=commitSignal()+'<div class="intro-empty"><strong>Стакан</strong><p>'+(done?'Открой «Историю» и выбери первый коммит. В нем стакан еще полон воды.':q.first?'Первый снимок готов. Придумай, что будет в стакане теперь.':'Пока стакан полон воды. Сохрани этот вид.')+'</p>'+

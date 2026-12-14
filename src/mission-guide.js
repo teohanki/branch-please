@@ -73,7 +73,44 @@ function guideNow(){
   }
   return [Object.values(q.tips).includes(headOid)?'Первая версия уже в main. Объедини ее со второй: Git покажет, где они пересеклись.':'Выбери любую из двух веток и начни слияние.','files','.merge-actions button']
  }
+ if(page>=41&&page<=44)return indexMissionNow()
  return missionGuide[page]
+}
+function indexMissionNow(){
+ const q=routeIndexLab,name=q.name,f=view.find(entry=>entry.file===name)
+ const prepared=staged()
+ const prepare='[data-action-title="Подготовить правку"]',unstage='[data-action-title="Снять с подготовки"]'
+ const message='#ri-message',editor='#ri-editor'
+ const edit=['Измени текст в редакторе и нажми «Записать в файл». Так ты меняешь файл, но не коммит.','files',editor]
+ if(q.retry)return ['Снимок не соответствует заданию. Можешь открыть его в истории или начать попытку заново.','files','.branch-lab > button.main']
+ if(page===43){
+  const red=prepared.some(entry=>entry.file==='red_candle')
+  const extra=prepared.filter(entry=>entry.file!=='red_candle')
+  if(extra.length){
+   if(extra.some(entry=>entry.file===name))return ['Этот файл не должен попасть в коммит. Сними его с подготовки: рабочая правка останется.','files',unstage]
+   return ['Кроме красной свечи в индексе есть другие. Выбери одну из лишних, чтобы снять ее с подготовки.','files','[data-index-file][title="'+extra[0].file+'"]']
+  }
+  if(!red)return name==='red_candle'?['Подготовь красную свечу. Остальные файлы пока не трогай.','files',prepare]:
+   ['Выбери красную свечу. Только ее версия нужна в коммите.','files','[data-index-file][title="red_candle"]']
+  return ['В индексе только красная свеча. Напиши, что изменилось, и сохрани коммит.','files',message]
+ }
+ if(page===44&&!q.allChanged){
+  if(f&&!f.dirty&&!f.staged)return edit
+  const untouched=view.find(entry=>!entry.dirty&&!entry.staged)
+  return ['Сначала измени все три предмета. Выбери следующий, который еще не редактировал.','files',untouched?'[data-index-file][title="'+untouched.file+'"]':'[data-index-file]']
+ }
+ if(page===44&&prepared.length>1){
+  return prepared.some(entry=>entry.file===name)?
+   ['Для одного коммита оставь в индексе один файл. Сними с подготовки одну из лишних правок.','files',unstage]:
+   ['В индексе несколько правок. Выбери одну из них, чтобы снять ее с подготовки.','files','[data-index-file][title="'+prepared[0].file+'"]']
+ }
+ if(f?.dirty)return [f.staged?'Рабочий файл и индекс теперь отличаются. Подготовь свежую версию, если хочешь сохранить именно ее.':'Рабочий файл готов. Нажми «Подготовить правку», чтобы эта версия попала в коммит.','files',prepare]
+ if(prepared.length)return ['Версия уже в индексе. Введи короткое сообщение и нажми «Сохранить коммит».','files',message]
+ if(page===44){
+  const pending=dirty()[0]
+  return ['Выбери следующий измененный предмет и подготовь только его.','files',pending?'[data-index-file][title="'+pending.file+'"]':'[data-index-file]']
+ }
+ return page===42?edit:missionGuide[page]
 }
 function focusMission(){
  const step=guideNow();if(!step||done)return
@@ -91,7 +128,7 @@ function focusMission(){
 function missionNext(){
  const step=guideNow()
  if(!step||done)return ''
- const label=step[2]==='#intro-line'||step[2]==='#merge-route-file'?'К полю ответа':step[2]==='#cmd'?'Открыть терминал':step[1]==='history'?'Показать историю':page===25?'Показать карточки':step[2]?'Показать, где начать':'К рабочей области'
+ const label=['#intro-line','#merge-route-file','#ri-editor','#ri-message'].includes(step[2])?'К полю ответа':step[2]==='#cmd'?'Открыть терминал':step[1]==='history'?'Показать историю':page===25?'Показать карточки':step[2]?'Показать, где начать':'К рабочей области'
  return '<div class="mission-next"><div class="mission-next-text" role="status" aria-atomic="true"><h3>Следующий шаг</h3><p>'+esc(step[0])+'</p></div>'+
   B(label+' '+ic('next'),'focusMission()','mission-locate','data-mission-locate')+'</div>'
 }

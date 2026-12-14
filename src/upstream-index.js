@@ -181,8 +181,9 @@ function routeIndexPanel(){
   (f.staged&&headOid?indexAction('Снять с подготовки','Меняет индекс, не сам рабочий файл.','git restore --staged '+name,'back'):'')+'</div>':''
  const save=can&&staged().length?'<form class="branch-create" onsubmit="event.preventDefault();riSave(this)"><label for="ri-message">Сообщение коммита</label><input id="ri-message" name="message" maxlength="80" required placeholder="Что изменилось?"><button type="submit" class="main">Сохранить коммит</button></form>':''
  const names=staged().map(f=>f.file)
+ const difference=f?.dirty&&f.staged&&index!=null?'<div class="index-versions"><p class="index-versions-title">Файл и индекс сейчас различаются. Коммит возьмет текст из индекса.</p><div><h3>Сейчас в файле</h3><pre>'+esc(file)+'</pre></div><div><h3>Попадет в коммит</h3><pre>'+esc(index)+'</pre></div></div>':''
  const summary='<section class="index-state"><div><strong>В индексе</strong><small>Что попадет в следующий коммит</small></div><code>'+esc(names.join(', ')||'Нет подготовленных правок')+'</code>'+
-  (index!=null&&f&&(f.dirty||f.staged)?'<details><summary>Посмотреть версию выбранного файла в индексе</summary><pre>'+esc(index)+'</pre></details>':'')+'</section>'
+  (difference||(index!=null&&f&&(f.dirty||f.staged)?'<details><summary>Посмотреть версию выбранного файла в индексе</summary><pre>'+esc(index)+'</pre></details>':''))+'</section>'
  return '<section class="branch-lab">'+branch+'<div class="explorer-grid" role="group" aria-label="Учебные файлы">'+tabs+'</div>'+editor+summary+stageCards+save+
   (q.info&&!done?'<p role="status" class="branch-result">'+esc(q.info)+'</p>':'')+
   (q.retry?B('Начать заново','repeat()','main'):'')+'</section>'

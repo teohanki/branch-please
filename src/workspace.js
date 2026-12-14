@@ -450,13 +450,27 @@ function brief(leadOnly=false){
  ${!task&&!done&&page>=19&&page<66&&page!==24&&page!==25?B(ic('book')+'<span>Разбор задачи</span>',page===19?'openLessonHelp()':page>=63?'routeFreeHelp()':page>=59?'routeTagHelp()':page>=54?'routeStashHelp()':page===53?'routeSearchHelp()':page===52?'routeWorkflowHelp()':page>=49?'routeRepairHelp()':page>=47?'routeRewriteHelp()':page>=45?'routeRemoteHelp()':page>=40?'routeIndexHelp()':page>=38?'routeMergeHelp()':page>=32?'branchRouteHelp()':page>=30?'roomHelp()':page>=24?'introHelp()':page>=22?'restoreHelp()':'extraHelp()','coach-help','data-lesson-help aria-label="Как выполнить"'):''}
  </div></aside>`
 }
+// Keep the next action first in DOM order for existing win focus and keyboard use.
+function lessonFinish(){
+ const advance=main(page===3?'К части файла':page===13?'К карте':page===15?'К первому репозиторию':page===16?'К веткам':page===4?'К слиянию':page===5?'К конфликтам':page===6?'К отмене':page===7?'К переносу':page===8?'К карте':page===9?'К перебазированию':page===10?'К командной работе':page===11?'К запросу на проверку':page===17?'К карте':page===14?'К уточнению коммита':page===18?'К итоговому проекту':page===22?'К старой версии':page===24?'К уроку с копиями':page>=23&&routeNext(page)?'Следующий уровень':'К карте',workshopIds.includes(page)?'go(0)':page>=23?'go('+routeNext(page)+')':page===22?'go(23)':courseOrder[courseOrder.indexOf(page)+1]?'go('+courseOrder[courseOrder.indexOf(page)+1]+')':'go(0)')
+ const retry=B('Повторить урок','replayLesson('+page+')','soft','data-replay-won')
+ const award=routeAwardEligible(s)?B('Получить сертификат',"nameCertificate('route')",'soft certificate-link'):''
+ const next=page>=22&&page<63?routeNext(page):0
+ const destination=next?'<span class="finish-destination">'+esc(formatUi('Дальше · {lesson}',{lesson:localizeValue(upstreamTitle(next))}))+'</span>':''
+ const rating=['','Игровые действия','Смешанное решение','Через терминал'][score()]
+ return '<div class="won lesson-finish">'+
+  '<div class="finish-heading"><strong id="finish-status" role="status">'+ic('ok')+'<span>Задание пройдено</span></strong>'+
+  '<small><span class="finish-stars" role="img" aria-label="'+esc(formatUi('{score} из 3 звёзд',{score:score()}))+'">'+('★'.repeat(score()))+'</span> '+rating+' · '+formatUi('Лучший результат: {score} из 3',{score:s.best[page]})+'</small></div>'+
+  (fieldnotesMarkup()||routeTakeaway())+
+  '<div class="finish-footer">'+destination+'<div class="won-actions">'+advance+award+retry+'</div></div></div>'
+}
 function work(){
  const ordinal=courseOrder.indexOf(page)+1
  const progress=page>=19||page===12||workshopIds.includes(page)?'':'<div class="lesson-progress-strip" role="progressbar" aria-label="'+esc(localizeValue('Прогресс курса'))+'" aria-valuenow="'+courseOrder.filter(n=>s.done[n-1]).length+'" aria-valuemin="0" aria-valuemax="'+courseOrder.length+'">'+
   '<div class="lesson-progress-track"><i style="width:'+Math.round(courseOrder.filter(n=>s.done[n-1]).length/courseOrder.length*100)+'%"></i></div><span>'+esc(formatUi('Урок {current} из {total}',{current:ordinal,total:courseOrder.length}))+'</span></div>'
  if(page<3)return '<main class="space onboarding student-onboarding">'+progress+brief()+'<section class="work"><div class="board">'+(page===1?edit():indexView())+'</div></section></main>'
  return `<main class="space lab learning-player ${mode}${paperDesk()?' paper-desk':''}${page===24||page===25?' first-run':''}" data-lesson="${page}" data-guide-focus="${learningStep()?.focus||''}" data-desk-view="${deskView}">${progress}${paperDesk()?brief(true):''}${brief()}<section class="work">
- ${done?'<div class="won"><div><strong role="status"><span aria-hidden="true">'+('★'.repeat(score()))+' </span><span>Задание пройдено</span>'+'</strong><small>'+['','Игровые действия','Смешанное решение','Через терминал'][score()]+' · '+formatUi('Лучший результат: {score} из 3',{score:s.best[page]})+'</small>'+(fieldnotesMarkup()||routeTakeaway())+'</div><div class="won-actions">'+(routeAwardEligible(s)?B('Получить сертификат',"nameCertificate('route')",'main certificate-link'):'')+B('Повторить урок','replayLesson('+page+')','soft','data-replay-won')+main(page===3?'К части файла':page===13?'К карте':page===15?'К первому репозиторию':page===16?'К веткам':page===4?'К слиянию':page===5?'К конфликтам':page===6?'К отмене':page===7?'К переносу':page===8?'К карте':page===9?'К перебазированию':page===10?'К командной работе':page===11?'К запросу на проверку':page===17?'К карте':page===14?'К уточнению коммита':page===18?'К итоговому проекту':page===22?'К старой версии':page===24?'К уроку с копиями':page>=23&&routeNext(page)?'Следующий уровень':'К карте',workshopIds.includes(page)?'go(0)':page>=23?'go('+routeNext(page)+')':page===22?'go(23)':courseOrder[courseOrder.indexOf(page)+1]?'go('+courseOrder[courseOrder.indexOf(page)+1]+')':'go(0)')+'</div></div>':''}
+ ${done?lessonFinish():''}
  ${problem?'<div role="alert" class="repair"><span><strong>Коммит создан.</strong> '+esc(problem)+'</span>'+B('Разобрать ошибку','explainRepair()','soft')+'</div>':''}
  ${paperDesk()?deskTabs()+deskError()+(page===39&&routeMergeLab.pending&&!done?routeTeachingCue():''):''}<div class="rail"><span class="work-context">${ic('stack')} <strong>Рабочее пространство</strong></span>
  <span class="current-branch"><small>${current?'Ветка':headOid?'Выбранный коммит':'Git'}</small><code>${esc(current||(headOid?short(headOid):'нет репозитория'))}</code></span></div>
