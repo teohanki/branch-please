@@ -1,0 +1,50 @@
+#root .won .fieldnotes {
+  margin-top: 12px;
+  max-width: 64ch;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#root .won .fieldnotes p { margin: 8px 0; font: inherit; color: inherit }
+#root .won .fieldnotes b { display: block; font-weight: 800 }
+#root .won .fieldnotes summary {
+  padding: 11px 0;
+  min-height: 44px;
+  color: var(--pine);
+  cursor: pointer;
+  font-weight: 750;
+}
+#root .won .fieldnotes fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+#root .won .fieldnotes legend { padding: 0; max-width: 100%; font-weight: 650 }
+#root .won .fieldnotes button {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#root .won .fieldnotes button[aria-pressed=true] {
+  border-color: var(--pine);
+  box-shadow: inset 3px 0 var(--pine);
+  font-weight: 750;
+}
+#root .won .fieldnotes :is(button,summary):focus-visible { outline: 2px solid var(--pine); outline-offset: 2px }
+#root#root .won .fieldnotes{border-top:1px solid var(--line);padding-top:7px}
+#root#root .won .fieldnotes details{margin-top:7px}
+#root#root .won .fieldnotes details[open]{border:1px solid var(--line);padding:0 10px 6px;border-radius:4px;background:var(--paper)}
+#root#root .won .fieldnotes [role=status]:empty{display:none}

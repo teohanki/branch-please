@@ -1,0 +1,112 @@
+/* A short brief leaves room for the actual files and history. */
+.course-session #root>header,.course-session .learning-player{
+ width:min(1120px,calc(100% - 40px));margin-inline:auto;padding-inline:0
+}
+.course-session .learning-player{margin-top:8px;gap:12px}
+.course-session .learning-player .brief{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:6px 20px;padding:16px 20px;border-radius:16px
+}
+.course-session .lesson-context{
+ grid-column:1;justify-content:flex-start;gap:12px;margin:0;padding:0;border:0
+}
+.course-session .lesson-head{grid-column:1;gap:6px}
+.course-session .learning-player .brief h1{font-size:clamp(21px,2.1vw,28px);line-height:1.16;letter-spacing:-.035em}
+.course-session .learning-player .lesson-goal{
+ display:block;padding:0 0 0 12px;border:0;border-inline-start:3px solid var(--side);
+ border-radius:0;background:none
+}
+.course-session .learning-player .goal-done{border-color:var(--pine)}
+.course-session .learning-player .brief .lesson-goal p{
+ font-size:clamp(16px,1.4vw,18px);line-height:1.42;letter-spacing:0;font-weight:550;
+ margin:0;max-width:80ch
+}
+.course-session .learning-player .lesson-goal .goal-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+.course-session .learning-player .brief>.coach-help{grid-column:2;grid-row:1/3;margin:0;min-height:44px}
+.course-session .learning-player .files,.course-session .learning-player .graph{border-radius:15px;padding:16px}
+.course-session .learning-player .files>.row>code{
+ display:inline-flex;gap:5px;align-items:center;font:600 13px var(--mono);background:var(--active);
+ padding:5px 8px;border-radius:7px;overflow-wrap:anywhere;white-space:normal;min-width:0
+}
+.course-session .files>.row>code svg{width:15px;height:15px;flex-shrink:0}
+.course-session .files>.row{flex-wrap:wrap;gap:6px}
+.course-session .explorer-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:6px;margin-bottom:3px}
+.course-session .explorer-grid .explorer-file{
+ display:flex;align-items:center;text-align:left;gap:7px;padding:7px 9px;min-height:46px;border-radius:9px
+}
+.course-session .explorer-file code{font-size:13px;min-width:0}
+.course-session .file-glyph,.course-session .file-glyph svg{width:20px;height:24px;flex:none}
+.course-session .explorer-file[aria-pressed=true] .file-paper{fill:var(--pine)}
+.course-session .explorer-file[aria-pressed=true] .file-fold{stroke:var(--surface)}
+.course-session .index-actions .index-action{flex:1 1 195px;min-height:48px;border-radius:9px;padding:10px;line-height:1.35}
+.course-session .index-action>span{min-width:0}
+.course-session .index-action svg{flex-shrink:0}
+.course-session .index-action strong{font-size:15px}
+.course-session .index-action small{font-size:13px;margin:3px 0}
+.course-session .branch-result,.course-session .extra-result,.course-session .files .warn{
+ order:-1;margin:0;font-size:14px;line-height:1.45;overflow-wrap:anywhere
+}
+.course-session .files .warn{display:block;background:var(--paper);padding:10px 12px;border-left:3px solid var(--side);color:var(--ink)}
+.course-session .files:has(.warn) :is(.branch-result,.extra-result){display:none}
+.course-session .gitBar button,.course-session .graph-learn,.course-session .graph .explore button,.course-session .graph summary{min-height:44px}
+.course-session .graph summary{align-content:center}
+.course-session .graph .graph-legend{display:none}
+.course-session .graph .gitBar{margin-block:1px}
+.course-session .console #cmd{font-size:16px;min-width:0}
+.course-session .console pre{white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain}
+.course-session .console .terminal-toggle{min-width:0}
+.course-session .console .terminal-caption code{max-width:14ch;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.course-session .learning-player .won-actions .main{order:-1}
+.course-session .learning-player .won small{white-space:normal}
+.lesson-jumps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.lesson-jumps button{min-height:44px;padding:6px 10px;background:var(--route-bg);border:1px solid var(--line);border-radius:10px;font-size:14px;gap:6px}
+.course-session .learning-player .surface:has(.intro-lab):has(.graph-empty){display:block}
+.course-session .surface:has(.intro-lab) .graph-empty{display:none}
+.course-session .intro-lab .explorer-grid:has(>:only-child){display:none}
+.course-session .intro-lab .intro-entry{margin-block:0}
+.course-session .intro-lab .intro-preview{font-size:15px;line-height:1.45}
+.course-session .intro-lab .intro-entry input{font-size:16px}
+@media(min-width:900px){
+ .course-session .learning-player:has(.intro-lab):has(.graph-empty){max-width:780px}
+ .lesson-jumps{display:none}
+}
+@media(max-width:650px){
+ .course-session #root>header,.course-session .learning-player{width:calc(100% - 22px)}
+ .course-session .learning-player .brief{gap:4px 8px;padding:11px 12px 13px}
+ .course-session .learning-player .brief>.coach-help{grid-row:1;grid-column:2;padding:4px 9px}
+ .course-session .brief .coach-help span{display:none}
+ .course-session .lesson-context{flex-wrap:wrap;gap:4px 10px}
+ .course-session .lesson-head{grid-column:1/-1}
+ .course-session .learning-player .files,.course-session .learning-player .graph{padding:12px}
+ .course-session .console .terminal-caption code{display:none}
+ .course-session .explorer-grid{grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr))}
+ .course-session .explorer-grid .explorer-file{gap:4px;padding:6px}
+ .course-session .file-glyph,.course-session .file-glyph svg{width:16px;height:20px}
+ .course-session .explorer-file code{font-size:12px}
+ .course-session .learning-player .won{grid-template-columns:minmax(0,1fr)}
+ .course-session .learning-player .won-actions button{width:100%}
+ .course-session .learning-player .intro-lab{gap:8px}
+}
+.course-session .lesson-head h1:focus{outline:none}
+.resolution pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.resolution summary{padding-block:12px}
+@media(min-width:960px){
+ .course-session .learning-player .work:has(.gitScene){
+  display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto 1fr;column-gap:12px;align-items:start
+ }
+ .course-session .learning-player .work:has(.gitScene) .surface{display:contents}
+ .work:has(.gitScene) .graph{grid-column:2;grid-row:2/5}
+ .work:has(.gitScene) .files{grid-area:2/1}
+ .work:has(.gitScene) .console{grid-area:3/1;min-width:0}
+ .work:has(.gitScene) .won{grid-column:1/-1}
+}
+.course-session .learning-player .lesson-jumps button{min-height:44px;flex:1;font-size:14px}
+.course-session .learning-player .lesson-jumps svg{display:block;width:17px;height:17px}
+.course-session .dock button[data-support-project]{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink)}
+.course-session .dock button[data-support-project] svg{fill:var(--side);stroke:var(--side)}
+.course-session .dock button[data-support-project]:hover{background:var(--active)}
+.course-session .learning-player .won-actions .certificate-link{order:-2}
+@media(min-width:960px){
+ .course-session .learning-player .won:has(.certificate-link){grid-template-columns:minmax(0,1fr)}
+}

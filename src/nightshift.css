@@ -1,0 +1,81 @@
+/* Night Shift: the look of a small nocturnal instrument, not a tinted dashboard. */
+:root{--signal:#ffaf7f;--signal-blue:#89a9ff}
+:root[data-theme=dark]{--sky:#0c101b;--air:#0c101b;--surface:#121827;--paper:#171f33;--dock:#111624;--edge:#414c67;--line:#36425f;--pine:#a9c1ff;--side:#ffb48e;--violet:#c3b4ff;--hover:#212b44;--active:#283957;--bp-map:#0f1524}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--sky:#0c101b;--air:#0c101b;--surface:#121827;--paper:#171f33;--dock:#111624;--edge:#414c67;--line:#36425f;--pine:#a9c1ff;--side:#ffb48e;--violet:#c3b4ff;--hover:#212b44;--active:#283957;--bp-map:#0f1524}}
+.course-hub #root>header,.course-session #root>header{border-bottom:1px solid var(--edge);border-radius:0;padding-bottom:12px}
+#root>header .brand-mark-box{fill:none;stroke:none}
+#root>header .brand-mark-lines{stroke:#89a6ff}
+#root>header .brand-mark-nodes :last-child{fill:#ffab7b}
+.course-hub .upstream-hero{position:relative;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:456px;gap:14px;border:1px solid #536287;border-radius:22px;box-shadow:0 12px 32px #090f2644;background:#0d1220;padding:clamp(23px,4.6vw,65px);overflow:hidden}
+.course-hub .upstream-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 52%,#111f40 0%,transparent 73%),radial-gradient(circle,#8daaff 0 .7px,transparent 1px) 57% 47%/32px 32px;opacity:.65;mask-image:linear-gradient(100deg,transparent 21%,#000 85%);}
+.course-hub .upstream-hero .hero-copy{position:relative;z-index:1}
+.course-hub .upstream-hero h1{font-size:clamp(50px,7vw,98px);font-weight:850;letter-spacing:-.088em;line-height:.89;color:#f5f7ff;margin:0;}
+.course-hub .upstream-hero h1 span{color:var(--signal);font-style:italic;letter-spacing:-.095em;padding-right:.09em}
+.course-hub .upstream-hero .hero-copy p{font-size:clamp(15px,1.6vw,19px);color:#e0e6f4;line-height:1.55;max-width:31ch;margin-block:21px 23px}
+.course-hub .upstream-start .main{background:var(--signal);border-color:#ffbc97;color:#201921;border-radius:8px;box-shadow:none}
+.course-hub .upstream-start .hero-sandbox{border:1px solid #7588b9;border-radius:8px;color:#e3eaff}
+.course-hub .hero-diagram{position:relative;display:grid;align-content:center;min-height:260px;box-shadow:none;border:0;background:transparent;padding:0}
+.course-hub .hero-diagram .branch-orbit{width:100%;height:auto;max-height:none;min-height:180px;overflow:visible}
+.course-hub .hero-diagram .diagram-label{font:.72rem var(--mono);letter-spacing:.13em;color:#cedcff;position:absolute;top:3%;right:2%;left:auto}
+.night-orbit .rail-flare{filter:drop-shadow(0 0 7px #627fea)}
+.night-orbit .rail-join{filter:drop-shadow(0 0 10px #ff8e55)}
+.night-orbit .orbit-tag{font:650 12px var(--mono);text-anchor:middle}
+.course-hub .night-legend{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #566388;padding-top:13px;gap:8px;color:#e0e8fa}
+.night-legend>span{display:flex;align-items:center;gap:7px;min-width:0;font:650 clamp(10px,1.4vw,14px)/1.2 var(--mono);overflow-wrap:anywhere}
+.night-legend i{width:8px;height:8px;border:2px solid #95affc;border-radius:50%;flex:none}
+.night-legend span:last-child i{border-color:var(--signal)}
+.course-hub .upstream-plan,.workshop-hub{border-radius:14px}
+.workshop-hub{padding:clamp(15px,3vw,31px);border:1px solid var(--edge);background:var(--bp-map);margin-top:20px}
+.workshop-hub p{color:var(--muted);max-width:51ch;margin:0 0 16px}
+.workshop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.workshop-card{display:grid;text-align:left;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;min-height:64px;color:var(--ink);padding:10px 12px}
+.workshop-card:hover{background:var(--hover);border-color:var(--pine)}
+.workshop-card strong,.workshop-card small{display:block;white-space:normal;overflow-wrap:anywhere}
+.workshop-card small{color:var(--muted);margin-top:3px}
+.workshop-number,.workshop-card i{font:650 13px var(--mono);color:var(--pine)}
+.workshop-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.workshop-buttons button{white-space:normal}
+.workshop-status{display:grid;gap:5px;border:1px solid var(--line);padding:11px;margin:9px 0;border-radius:8px;overflow-wrap:anywhere}
+#workshop-rule{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+.course-session .learning-player .brief{border-radius:12px;box-shadow:none}
+.course-session .learning-player .lesson-goal{border-radius:8px;border-inline-start:3px solid var(--side)}
+.course-session .learning-player .files,.course-session .learning-player .graph,.course-session .learning-player .console{border-radius:11px}
+.course-session .learning-player .gitScene{background-color:var(--paper);background-image:radial-gradient(var(--line) 1px, transparent 1px);background-size:17px 17px}
+.course-session .learning-player .console{background:#0d1320}
+.course-session .learning-player .console #cmd:focus{box-shadow:inset 0 -2px var(--signal)}
+.night-coach{margin-top:12px;border:1px solid var(--edge);border-radius:8px;background:var(--route-soft);padding:10px 11px;color:var(--ink)}
+.night-coach-head,.night-coach-head>span:first-child,.night-coach-actions{display:flex;align-items:center;gap:8px}
+.night-coach-head{justify-content:space-between;font-size:13px;font-weight:720}
+.night-coach-head svg{width:17px;height:17px;color:var(--pine)}
+.night-coach-actions{flex-wrap:wrap;margin-top:8px}
+.night-coach .night-hint,.night-coach .night-hide{white-space:normal;min-height:36px;border-radius:7px;border:1px solid var(--pine);color:var(--ink);background:var(--surface);font-size:12px;padding:6px 10px}
+.night-coach .night-hide{border-color:var(--edge)}
+.night-coach-copy>div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.night-coach-copy strong{font:700 11px/1.35 var(--mono);color:var(--pine)}
+.night-coach-copy p{font-size:13px;line-height:1.5;margin:3px 0 0;overflow-wrap:anywhere}
+.night-pips{display:flex;gap:4px}
+.night-pips i{display:block;width:8px;height:8px;border:1px solid var(--pine);border-radius:50%}
+.night-pips i.shown{background:var(--pine)}
+@media(max-width:700px){
+ .course-hub .upstream-hero{grid-template-columns:minmax(0,1fr);padding:20px;gap:14px;min-height:0}
+ .course-hub .upstream-hero h1{font-size:clamp(49px,12.5vw,71px)}
+ .course-hub .upstream-hero .hero-copy p{margin-block:14px 14px}
+ .course-hub .hero-diagram{min-height:0}
+ .course-hub .hero-diagram .branch-orbit{min-height:0;max-height:180px}
+ .course-hub .hero-diagram .diagram-label{display:none}
+ .course-hub .night-legend{margin:0;padding-top:9px}
+ .workshop-grid{grid-template-columns:minmax(0,1fr)}
+ .night-coach .night-hint,.night-coach .night-hide{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .course-hub:not(.lite) .night-orbit .rail-in{stroke-dasharray:1;stroke-dashoffset:0;animation:night-draw 1050ms cubic-bezier(.18,.7,.25,1) both}
+ .course-hub:not(.lite) .night-orbit .rail-in:nth-of-type(even){animation-delay:120ms}
+ .course-hub:not(.lite) .night-orbit .station{transform-box:fill-box;transform-origin:center;animation:night-station 430ms cubic-bezier(.2,.8,.24,1) 570ms both}
+}
+@keyframes night-draw{from{stroke-dashoffset:1;opacity:.34}}
+@keyframes night-station{0%{opacity:.36;transform:scale(.62)}75%{transform:scale(1.13)}}
+body.lite .upstream-hero::before{display:none}
+.night-coach:not(.is-expanded){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.night-coach:not(.is-expanded) .night-coach-copy{display:none}
+.night-coach:not(.is-expanded) .night-coach-actions{margin-top:0}
+@media(min-width:701px){.course-session .learning-player .night-coach.is-expanded{max-width:min(100%,65ch)}}

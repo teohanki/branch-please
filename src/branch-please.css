@@ -1,0 +1,150 @@
+/* Branch, Please! / The decorative layer never carries lesson state. */
+:root{
+ --ink:#241831;--muted:#594964;--pine:#5c3795;--side:#923664;
+ --line:#d8cade;--paper:#f7f1fa;--surface:#fffaff;--glass:#fffaff;
+ --sky:#eee6f3;--air:#f8edf7;--dock:#fffaffb5;
+ --brand:#4c276f;--cta:#60358f;--label:#fff;--edge:#dbcee5;
+ --hover:#f1e7f6;--active:#efe3f5;--route-soft:#f1e4f9;
+ --shadow:0 12px 30px #4f355415;--remove:#f9e5ed;--added:#e7f4ed;--bad:#8b2a57;
+ --bp-focus:#6939a1;--bp-halo:#e5caecc4;--bp-map:#f8f2f8;
+}
+:root[data-theme=dark]{
+ --ink:#f7eefc;--muted:#cbbbd7;--pine:#d5b9ff;--side:#f3accc;
+ --line:#50405e;--paper:#231b2d;--surface:#1d1626;--glass:#21182c;
+ --sky:#130e1a;--air:#21132e;--dock:#2b1d3bb5;
+ --brand:#e1c7ff;--cta:#dfbaff;--label:#261334;--edge:#524263;
+ --hover:#30243c;--active:#382747;--route-soft:#362447;
+ --shadow:0 14px 34px #06040b47;--remove:#492538;--added:#173b33;--bad:#ffb6d2;
+ --bp-focus:#e7c7ff;--bp-halo:#3f235d9e;--bp-map:#17101f;
+}
+@media(prefers-color-scheme:dark){
+ :root[data-theme=auto]{
+  --ink:#f7eefc;--muted:#cbbbd7;--pine:#d5b9ff;--side:#f3accc;
+  --line:#50405e;--paper:#231b2d;--surface:#1d1626;--glass:#21182c;
+  --sky:#130e1a;--air:#21132e;--dock:#2b1d3bb5;
+  --brand:#e1c7ff;--cta:#dfbaff;--label:#261334;--edge:#524263;
+  --hover:#30243c;--active:#382747;--route-soft:#362447;
+  --shadow:0 14px 34px #06040b47;--remove:#492538;--added:#173b33;--bad:#ffb6d2;
+  --bp-focus:#e7c7ff;--bp-halo:#3f235d9e;--bp-map:#17101f;
+ }
+}
+body.course-hub #root::before, body.course-session #root::before{display:none}
+body.course-hub #root{background:radial-gradient(ellipse 52rem 31rem at 82% 0%,var(--bp-halo),transparent 74%),linear-gradient(180deg,var(--air),transparent 41rem)}
+body.course-session #root{background:linear-gradient(180deg,var(--air),transparent 16rem)}
+#root > header .brand{
+ white-space:nowrap;gap:8px;color:var(--ink);font-weight:780;letter-spacing:-.05em;min-height:44px
+}
+#root > header .brand .mark{flex-shrink:0;width:29px;height:29px}
+#root > header .brand-mark-box{fill:#2c1a40;stroke:#8157a5;stroke-width:1}
+#root > header .brand-mark-lines{fill:none;stroke:#dfc5ff;stroke-width:1.55;stroke-linecap:round}
+#root > header .brand-mark-nodes{stroke:none;fill:#eddcff}
+#root > header .brand-mark-nodes :last-child{fill:#ffb6d8}
+.course-hub #root > header,.course-hub .upstream-course{width:min(1120px,calc(100% - 48px))}
+.course-hub .upstream-course{margin-top:16px;gap:26px;padding-bottom:30px}
+.course-hub .upstream-hero{
+ --bp-hero-ink:#fff5fe;--bp-hero-muted:#ead7f1;
+ position:relative;display:grid;grid-template-columns:1fr 1.03fr;align-items:center;
+ gap:clamp(10px,2.4vw,36px);padding:clamp(26px,4.7vw,68px);
+ background:radial-gradient(ellipse 75% 116% at 92% 70%,#673a906e,transparent 71%),
+            radial-gradient(ellipse 55% 66% at 78% 104%,#82365354,transparent 67%),
+            linear-gradient(128deg,#1c1228 10%,#251536 59%,#1d122b);
+ color:var(--bp-hero-ink);border:1px solid #816294;border-radius:clamp(22px,3vw,34px);
+ box-shadow:0 24px 54px #2514352c,inset 0 1px #fff3;overflow:hidden
+}
+.course-hub .hero-copy{position:relative;z-index:1;min-width:0}
+.studio-eyebrow,.diagram-label{font:650 11px/1.3 var(--mono);letter-spacing:.13em;color:#e3c9f5}
+.studio-eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:clamp(12px,2vw,20px)}
+.studio-eyebrow i{width:7px;height:7px;flex:none;border-radius:100%;background:#ffb5d5;box-shadow:0 0 13px #ef9ccf}
+.course-hub .upstream-hero h1{font-size:clamp(36px,5.3vw,72px);line-height:1.02;letter-spacing:-.062em}
+.course-hub .upstream-hero h1 span{color:#e4c4fa}
+.course-hub .upstream-hero p,.course-hub .hero-next{color:var(--bp-hero-muted)}
+.course-hub .upstream-hero p{font-size:clamp(15px,1.52vw,18px);line-height:1.56;margin-block:0 17px}
+.course-hub .upstream-start .main{
+ min-height:48px;color:#271330;background:linear-gradient(110deg,#e1c7ff,#ffc2df);font-weight:760;
+ padding-inline:17px;border-radius:13px;box-shadow:0 7px 23px #dca2f64d
+}
+.course-hub .upstream-start .main:hover{background:#ffdaec;color:#271330}
+.course-hub .upstream-start .main:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.course-hub .hero-diagram{
+ position:relative;inset:auto;min-width:0;width:100%;display:block;opacity:1;z-index:auto;
+ padding:0;margin:0;border:1px solid #d5bee646;border-radius:23px;background:#1a1025ad;
+ box-shadow:0 18px 34px #120d1b50,inset 0 1px #f1d4ff19;overflow:hidden
+}
+.diagram-label{position:absolute;inset:14px auto auto 15px;z-index:1;font-size:10px;pointer-events:none}
+.diagram-label span{color:#ffb8d8}
+.course-hub .hero-diagram .branch-orbit{
+ display:block;position:static;width:100%;height:auto;max-height:none;opacity:1;overflow:visible;stroke:none
+}
+.course-hub .branch-orbit > rect{mask-image:radial-gradient(ellipse,black 15%,transparent 77%)}
+.course-hub .branch-orbit .orbit-tag{
+ fill:#f9e9ff;stroke:none;text-anchor:middle;font:650 13px var(--mono);paint-order:normal
+}
+.course-hub .upstream-plan{background:var(--bp-map);border:1px solid var(--edge);border-radius:26px;box-shadow:var(--shadow)}
+.course-hub .plan-heading{gap:7px 14px;align-items:center}
+.course-hub .plan-heading h2{font-size:clamp(25px,3.8vw,40px);line-height:1.1;letter-spacing:-.055em;font-weight:780}
+.course-hub .plan-heading > span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.course-hub .hero-progress{margin-block:6px 15px}
+.course-hub .hero-progress progress{height:8px;border-radius:99px;background:var(--line)}
+.course-hub .hero-progress progress::-webkit-progress-value{background:var(--pine);border-radius:99px}
+.course-hub .chapter-rail{gap:7px}
+.course-hub .course-chapter{background:var(--surface);border:1px solid var(--line);border-radius:13px}
+.course-hub .course-chapter.active{border-color:var(--pine);box-shadow:0 3px 14px #754b9220}
+.course-hub .course-chapter > summary{border:0;border-radius:12px;padding:12px;min-height:53px}
+.course-hub .course-chapter.active > summary{background:var(--route-soft)}
+.course-hub .course-chapter ol,.course-hub .course-chapter.active ol{padding:7px 10px 10px;gap:4px}
+.course-hub .chapter-state{white-space:nowrap}
+.course-hub .chapter-id{border-radius:10px;background:var(--paper);color:var(--pine)}
+.course-hub .unit-open{border-radius:8px}
+.course-hub .unit-open[aria-current=step]{outline:1px solid var(--line);outline-offset:-1px;box-shadow:inset 3px 0 var(--pine)}
+.course-hub .course-legal{margin-top:12px}
+.course-session .learning-player .brief{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:17px}
+.course-session .lesson-context{color:var(--muted)}
+.course-session .learning-player .lesson-goal{border-inline-start-color:var(--pine)}
+.course-session .learning-player .goal-done{border-inline-start-color:#549576}
+.course-session .learning-player .work{border-color:var(--edge);box-shadow:var(--shadow)}
+.course-session .learning-player .gitScene{border-radius:13px;background:var(--paper);border-color:var(--line)}
+.course-session .gitCanvas{background-size:18px 18px}
+.course-session .gitHead{background:var(--cta);color:var(--label);font-weight:750}
+.course-session .learning-player .console{background:#1b1426;color:#f4ebff;border-color:#554363}
+.course-session .console form,.course-session .console .keys button{background:#312341;color:#f4ebff}
+.course-session .console form button{background:#e2c2ff;color:#2a153a}
+.course-session .console form code,.course-session .bar code{color:#d8b8ff}
+.course-session .console #cmd::placeholder{color:#d4c3df}
+.course-session .resolution,.course-session .conflict-sides > div{background:var(--paper);border:1px solid var(--line);border-radius:11px}
+.course-session .files > .warn{border-inline-start-color:var(--bad)}
+.course-session .learning-player .won{border-radius:13px;border:1px solid var(--line);background:var(--active)}
+.award-picture{border-radius:9px;border:1px solid var(--line)}
+:where(.course-hub,.course-session) :where(button,summary,input,textarea,select,a):focus-visible{outline:2px solid var(--bp-focus);outline-offset:2px}
+body.lite.course-hub #root,body.lite.course-session #root{background:var(--sky)}
+body.lite .upstream-hero{background:#251733;box-shadow:none}
+body.lite .hero-diagram,body.lite .hero-diagram .branch-orbit{box-shadow:none}
+body.lite :is(.upstream-plan,.learning-player .brief,.learning-player .work){box-shadow:none}
+@media(max-width:680px){
+ .course-hub #root > header,.course-hub .upstream-course{width:calc(100% - 26px)}
+ .course-hub .upstream-course{margin-top:10px;gap:17px}
+ .course-hub .upstream-hero{grid-template-columns:1fr;gap:17px;padding:21px}
+ .course-hub .upstream-hero h1{font-size:clamp(34px,8.5vw,51px)}
+ .course-hub .hero-diagram{max-height:179px;border-radius:17px}
+ .course-hub .hero-diagram .branch-orbit{width:100%;height:100%;max-height:175px}
+ .course-hub .diagram-label{font-size:8px;inset:9px auto auto 10px}
+ .course-hub .upstream-plan{border-radius:19px}
+}
+@media(max-width:390px){
+ .course-hub #root > header,.course-session #root > header{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px;align-items:center
+ }
+ .course-session #root > header{grid-template-columns:minmax(0,1fr) 44px max-content}
+ #root > header .brand{font-size:14px;gap:4px;white-space:normal;width:100%;text-align:left;line-height:1.04}
+ #root > header .brand .mark{width:22px;height:22px}
+ #root > header .dock{margin:0;justify-self:end}
+ #root > header .sep,.course-hub #root > header .sub{display:none}
+ .course-session #root > header .brand .mark{display:none}
+ .course-session #root > header .course-back{justify-content:center;min-height:44px;min-width:44px;padding:0}
+ .course-session #root > header .course-back svg{width:17px}
+ .course-session #root > header .course-back span{display:none}
+ .course-hub .upstream-hero{padding:17px}
+ .course-hub .hero-diagram .branch-orbit{max-height:140px}
+ .course-hub .course-chapter > summary{padding:8px;gap:7px}
+ .course-hub .course-chapter ol,.course-hub .course-chapter.active ol{padding-inline:6px}
+}
+@media print{.award-picture:has(#award-paper){border:0;border-radius:0}}

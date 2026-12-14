@@ -1,0 +1,36 @@
+/* A compact editorial index, in the same visual language as Aerogram. */
+#root#root .catalogue-lookup{grid-column:1/-1;min-width:0;border-bottom:1px solid var(--line);padding:4px 0 14px;margin:0}
+#root#root .catalogue-lookup form{display:grid;grid-template-columns: minmax(0,33%) minmax(0,1fr);align-items:center;gap:12px}
+#root#root .catalogue-lookup label{font:800 clamp(15px,1.4vw,19px)/1.2 Manrope,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+#root#root .catalogue-line{min-width:0;display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:7px;
+ border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:3px 8px;min-height:44px}
+.catalogue-line:focus-within{border-color:var(--pine)}
+.catalogue-line>svg{width:18px;color:var(--pine)}
+#root#root #catalogue-query{width:100%;height:40px;padding:2px 0;background:none;color:var(--ink);border:0;font:650 15px/1.3 Manrope,sans-serif;min-width:0}
+#catalogue-query:focus-visible{outline:none}
+#catalogue-query::-webkit-search-cancel-button{appearance:none}
+#root#root .catalogue-clear{margin:0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);min-height:40px;border-radius:4px;padding-inline:8px;font-size:12px;box-shadow:none}
+#root#root .chapter-rail[hidden],#root#root .catalogue-results[hidden],#root#root .catalogue-clear[hidden]{display:none!important}
+.catalogue-count{color:var(--muted);font:650 11px/1.2 var(--mono);display:block;text-align:end;margin-block:5px 0}
+.catalogue-count:empty{display:none}
+.catalogue-list{padding:0;margin:6px 0 0;list-style:none;border-top:1px solid var(--line)}
+#root#root .catalogue-match{min-height:49px;display:grid;gap:12px;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ text-align:left;padding:7px 8px;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;white-space:normal}
+#root#root .catalogue-match:hover{background:var(--hover)}
+.catalogue-match strong,.catalogue-match small{display:block;overflow-wrap:anywhere}
+.catalogue-match strong{font-weight:770;font-size:15px}
+.catalogue-match small{font-size:12px;color:var(--muted)}
+.catalogue-match i{font:700 14px var(--mono);color:var(--pine)}
+.catalogue-empty{font-size:13px;color:var(--muted);margin:7px 0 0}
+@media(min-width:1050px){#root#root .catalogue-line{max-width:620px}}
+@media(max-width:600px){
+ #root#root .catalogue-lookup form{grid-template-columns:minmax(0,1fr);gap:7px}
+ #root#root .catalogue-lookup{padding-bottom:9px}
+ #root#root #catalogue-query{font-size:16px}
+}
+.catalogue-description{display:none}
+.catalogue-count{text-align:left;padding-block:4px 2px}
+@media(min-width:851px){
+ #root#root .catalogue-match{grid-template-columns:minmax(190px,32%) minmax(0,1fr) 24px}
+ .catalogue-description{display:block;color:var(--muted);font:500 13px/1.35 Manrope,sans-serif;overflow-wrap:anywhere}
+}

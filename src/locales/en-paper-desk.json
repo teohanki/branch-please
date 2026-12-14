@@ -1,0 +1,22 @@
+{
+  "Инструменты урока": "Lesson tools",
+  "С чего начать": "Where to start",
+  "Набери команду в нижней строке терминала. Enter запускает её.": "Type a command in the terminal input. Press Enter to run it.",
+  "Вводи команду после знака $. Сам знак набирать не нужно.": "Type after the $ prompt. Don't type the $ itself.",
+  "На этом шаге команды не обязательны: можно работать во вкладке «Файлы».": "Commands are optional here. You can work in the Files tab.",
+  "В «Истории» выбери точку: под графом появятся изменения этого коммита. Осмотр не переключает ветку.": "In History, select a node to see its changes below the graph. Inspecting it does not switch branches.",
+  "Начни в «Файлах». «История» показывает сохранённые версии, а «Терминал» позволяет вводить команды.": "Start in Files. History shows saved versions, while Terminal lets you run commands.",
+  "Добавь строку в form.txt. После записи игра покажет, что бывает, если единственная копия пропадет.": "Add a line to form.txt. After saving, the game will show what happens when the only copy disappears.",
+  "Открой копии анкеты и сравни время правки. Добавь строку в самую свежую.": "Open the form copies and check when each was edited. Add a line to the newest one.",
+  "Строка записалась. Затем игра удалила единственную учебную копию. Твои файлы на компьютере не затронуты.": "Your line was saved. The game then removed the only practice copy. Your own files were not affected.",
+  "Строка записалась. Затем игра удалила учебный form.txt. Другой копии здесь нет.": "Your line was saved. The game then removed the practice file form.txt. There is no other copy here.",
+  "Строка в последней копии. Слово final не гарантирует, что файл самый свежий.": "Your line is in the newest copy. The word final is no guarantee it is the latest file.",
+  "Две копии выглядят одинаково. Сравни время правки в открытых файлах.": "Two copies look the same. Open them and compare their last edit times.",
+  "Коммит сохраняет подготовленную версию проекта в истории. Сделай один коммит до правки, другой после. В терминале сначала подготовь файл командой git add.": "A commit records a prepared version of the project. Make one before the edit and one after. In Terminal, stage the file with git add first.",
+  "Открой «Историю» и выбери первый коммит. В нем стакан еще полон воды.": "Open History and select the first commit. The glass still contains water there.",
+  "Открой копии и сравни время правки. Не угадывай по имени.": "Open the copies and compare their edit times. Do not guess from the names.",
+  "Время правки в примере": "Edit time in this example",
+  "Коммит сохраняет подготовленную версию проекта. Правка файла сама по себе историю не меняет.": "A commit records the version you prepared. Editing a file alone does not change history.",
+  "Сравнить две версии": "Compare the two versions",
+  "В этой папке пока нет репозитория Git.": "There is no Git repository in this folder yet."
+}

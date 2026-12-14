@@ -1,0 +1,72 @@
+/* Signal: a hand-painted junction as the opening scene, then a miniature working demonstration. */
+.course-hub .signal-hero{
+ --signal-art:url(data:image/webp;base64,@@signal_art@@);
+ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+ border-radius:18px;border-color:#51628c;min-height:clamp(470px,48vw,620px);
+ background:#0b1120;padding:clamp(26px,5.6vw,78px);
+}
+.course-hub .signal-hero::before{display:none}
+.signal-art{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#090e1bed 0%,#090f1edb 27%,#0a142644 57%,transparent 84%),linear-gradient(0deg,#070e1ed0,transparent 37%),var(--signal-art);background-position:center;background-size:cover;background-repeat:no-repeat;z-index:-1}
+.course-hub .signal-hero h1{font-size:clamp(54px,8.2vw,119px);letter-spacing:-.088em}
+.course-hub .signal-hero h1 span{color:#ffb27b}
+.course-hub .signal-hero .hero-copy p{color:#eef2ff;text-shadow:0 2px 6px #050915;max-width:30ch}
+.course-hub .signal-hero .hero-diagram{align-self:end;justify-self:end;width:min(78%,330px);margin-top:auto;margin-right:-18px;margin-bottom:-23px;min-height:0;padding:5px 12px 0;border:1px solid #8e9dc482;border-radius:10px;background:#0a1021d9;backdrop-filter:blur(8px)}
+.course-hub .signal-hero .hero-diagram .branch-orbit{min-height:0;max-height:144px}
+.course-hub .signal-hero .hero-diagram .diagram-label{display:none}
+.course-hub .signal-hero .night-legend{gap:4px;padding-top:5px;margin:0 1px 5px}
+.course-hub .signal-hero .night-legend>span{font-size:10px}
+.signal-preview-row{margin-top:12px}
+.signal-preview{border-color:#9bb2f3;color:#e6eeff;background:#17223bcc;box-shadow:none;border-radius:7px;min-height:43px;white-space:normal;text-align:left}
+.signal-preview:hover{background:#26365b;color:#fff}
+.signal-preview span{color:#ffb27b;margin-right:2px}
+.signal-hero .launch-note{margin-top:5px}
+.signal-trailer,.signal-shot{
+ --shot-ink:#eff4ff;--shot-muted:#c6d5f3;--shot-accent:#ffbb83;
+ color:var(--shot-ink);border:1px solid #50638d;background:#101a30;
+ background-image:radial-gradient(circle,#839cd54d 1px,transparent 1px),radial-gradient(ellipse at 68% 48%,#293960 0%,#101a30 62%);
+ background-size:16px 16px,100% 100%;min-width:0;border-radius:11px;
+}
+.signal-shot{display:grid;grid-template-columns:1fr;gap:6px;padding:12px;margin-bottom:8px}
+.signal-caption{display:flex;flex-direction:column;gap:3px}
+.signal-caption strong,.signal-trailer-text strong{font-size:17px;font-weight:780;line-height:1.15}
+.signal-caption span,.signal-trailer-text p{color:var(--shot-muted);font-size:13px;line-height:1.45}
+.signal-route,.signal-trailer-track{display:grid;grid-template-columns:50px minmax(0,1fr) 35px;align-items:center;min-height:53px;padding:0 13px}
+.signal-paper,.signal-trailer-paper{display:grid;gap:3px;align-content:center;justify-items:center;position:relative;width:38px;height:45px;border:1px solid #becee9;background:#fff0d6;border-radius:4px 11px 5px 5px;box-shadow:0 4px 9px #080f24;transform:rotate(-5deg)}
+.signal-paper:after,.signal-trailer-paper:after{content:'';position:absolute;top:0;right:0;width:10px;height:10px;background:#d6aa73;border-radius:0 8px 0 2px}
+.signal-paper i,.signal-trailer-paper i{display:block;width:60%;height:2px;background:#826545}
+.signal-paper i:last-child,.signal-trailer-paper i:last-child{width:46%}
+.signal-wire,.signal-trailer-wire{display:block;width:100%;height:12px;background:linear-gradient(180deg,transparent 1px,#7698ff 1px 3px,transparent 3px 8px,#7698ff 8px 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 9px,#5571a9 9px 10px);box-shadow:0 0 16px #4866a555;opacity:.40}
+.signal-point,.signal-trailer-node{width:33px;height:33px;border-radius:50%;border:1px dashed #91a9e3;display:grid;place-items:center}
+.signal-point i,.signal-trailer-node i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #91a9e3}
+.signal-shot[data-captured=true] .signal-wire,.signal-trailer[data-stage="1"] .signal-trailer-wire{opacity:1}
+.signal-shot[data-captured=true] .signal-point,.signal-trailer[data-stage="1"] .signal-trailer-node{background:#543a34;border:1px solid #ffd1a7;box-shadow:0 0 17px #ffad754b}
+.signal-shot[data-captured=true] .signal-point i,.signal-trailer[data-stage="1"] .signal-trailer-node i{background:#ffbb83;border-color:#ffddb8}
+.signal-labels{display:flex;justify-content:space-between;font:600 11px var(--mono);color:var(--shot-muted)}
+.signal-labels code{color:var(--shot-accent)}
+.signal-trailer{padding:15px;margin-top:8px}
+.signal-trailer-track{min-height:82px}
+.signal-trailer-text{min-height:105px;background:#0b1528;border:1px solid #52628b;padding:12px;border-radius:8px}
+.signal-trailer-text p{margin-block:5px}
+.signal-trailer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.signal-trailer-actions button{min-height:44px}
+@media(min-width:900px){.course-hub .signal-hero .hero-copy{align-self:center}}
+@media(max-width:700px){
+ .course-hub .signal-hero{grid-template-columns:minmax(0,1fr);padding:17px;gap:8px;min-height:0}
+ .signal-art{background-position:66% bottom;background-image:linear-gradient(180deg,#0b1021f5 0%,#0b1021d9 41%,#0b10216b 73%,#080e1a92),var(--signal-art);background-size:auto 100%}
+ .course-hub .signal-hero h1{font-size:clamp(50px,13vw,76px)}
+ .course-hub .signal-hero .hero-copy p{font-size:15px;line-height:1.42;margin-block:12px}
+ .course-hub .signal-hero .hero-diagram{width:133px;margin:2px 0 0;padding:2px 5px}
+ .course-hub .signal-hero .hero-diagram .branch-orbit{max-height:69px}
+ .course-hub .signal-hero .hero-diagram .night-legend{display:none}
+ .signal-preview-row{margin-top:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .course-hub:not(.lite) .signal-art{animation:signal-awake .9s ease-out both}
+}
+@keyframes signal-awake{from{opacity:.58;transform:scale(1.018)}}
+.signal-art::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 87% 24%,#ffb77f44,transparent 12%);mix-blend-mode:screen;opacity:.7}
+@media(prefers-reduced-motion:no-preference){
+ .course-hub:not(.lite) .signal-art::after{animation:signal-lamp 1.65s ease-out both}
+}
+@keyframes signal-lamp{0%{opacity:0}55%{opacity:1}100%{opacity:.7}}
+@media(max-width:700px){.signal-art::after{background:radial-gradient(ellipse at 79% 63%,#ffb77f2a,transparent 17%)}}

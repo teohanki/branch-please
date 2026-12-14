@@ -1,0 +1,23 @@
+.graph{--violet:color-mix(in srgb,var(--ink) 45%,#9666ed)}
+.graph summary{overflow-wrap:anywhere;color:var(--ink)}
+.gitScene{margin-top:12px;max-height:360px;overflow:auto;position:relative;border-radius:12px;border:1px solid var(--line);background:var(--paper);user-select:none;cursor:grab}
+.gitScene:active{cursor:grabbing}
+.gitCanvas{position:relative;background-image:radial-gradient(var(--line) .8px,transparent 1px);background-size:16px 16px}
+.gitCanvas>svg{position:absolute;width:100%;height:100%;pointer-events:none}
+.gitPoint{position:absolute;width:calc(100% / var(--columns));transform:translateX(-50%)}
+.gitNode{position:absolute;left:50%;top:-21px;margin-left:-31px;display:grid;justify-items:center;gap:0;padding:1px;width:62px;color:var(--lane)}
+.gitNode svg{width:40px;height:40px}
+.gitNode code{font:12px/16px var(--mono);color:var(--muted);background:var(--paper)}
+.gitNode[aria-pressed=true] code{font-weight:bold;color:var(--ink)}
+.gitTags{position:absolute;bottom:22px;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px var(--mono)}
+.gitRef,.gitSwitch{max-width:calc(100% - 3px);padding:3px 6px;border-radius:6px;color:var(--lane);background:var(--surface);white-space:nowrap;box-shadow:0 1px 3px #0001}
+.gitRef span{display:block;overflow:hidden;text-overflow:ellipsis}
+.gitHead{background:var(--pine);color:var(--surface);text-align:center;line-height:14px}
+.gitRemote{color:var(--muted);border:1px dashed}
+.gitSwitch{min-height:42px;font:inherit;color:var(--pine);border:1px solid var(--pine);padding:1px}
+.gitSwitch:hover{background:var(--active)}
+.gitBar{display:flex;align-items:center;color:var(--muted);font-size:13px}
+.gitBar span{margin-right:auto}
+.gitBar button{padding:0 6px;font-size:20px;color:var(--pine)}
+.gitBar button:nth-of-type(2){font:13px var(--mono)}
+@media(prefers-reduced-motion:no-preference){.gitCanvas circle[r="18"]{animation:appear .18s ease-out}}

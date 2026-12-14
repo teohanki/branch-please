@@ -1,0 +1,33 @@
+/* Support is visible, optional, and visually secondary to starting the course. */
+#root#root>header .dock button[data-support-project]{
+ display:inline-flex;min-width:44px;min-height:44px;gap:7px;align-items:center;justify-content:center;
+ border:1px solid var(--pine);background:var(--active);color:var(--ink);box-shadow:none;padding-inline:11px;font-weight:800;
+}
+#root#root>header .dock button[data-support-project] svg{width:17px;height:17px;fill:var(--pine);stroke:var(--pine)}
+#root#root>header .dock button[data-support-project]:hover{border-color:var(--pine);background:var(--paint);color:#251b16}
+#root#root>header .dock button[data-support-project]:hover svg{fill:#251b16;stroke:#251b16}
+@media(max-width:650px){#root#root>header .dock button[data-support-project]{padding-inline:6px;min-width:44px}}
+@media(max-width:360px){#root#root>header .dock{gap:2px}}
+.support-ribbon{display:grid;grid-template-columns:45px minmax(0,1fr) auto;align-items:center;gap:12px;
+ margin:22px 0 11px;padding:12px 0;border-block:1px solid var(--line);color:var(--ink)}
+.support-ribbon h2{margin:0 0 3px;font-size:16px;line-height:1.2;font-weight:800}
+.support-ribbon p{margin:0;font-size:13px;color:var(--muted);max-width:53ch}
+.support-ribbon-mark,.support-modal-mark{width:37px;height:37px;display:grid;place-items:center;
+ color:var(--pine);background:var(--active);border-radius:6px;border:1px solid var(--edge)}
+.support-ribbon-mark svg,.support-modal-mark svg{width:18px;height:18px;fill:currentColor;stroke:currentColor}
+#root#root .support-ribbon-button{min-height:44px;padding:6px 12px;color:var(--ink);font-weight:780;border:1px solid var(--pine);background:var(--active);border-radius:4px;box-shadow:none}
+#root#root .support-ribbon-button:hover{background:var(--paint);color:#251b16}
+dialog[data-kind=support] .support-modal-note{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px}
+dialog[data-kind=support] .support-modal-note p{margin:0 0 8px}
+dialog[data-kind=support] .support-modal-note p.support-free{color:var(--muted);font-size:13px;line-height:1.45}
+dialog[data-kind=support] .about-links a{border:1px solid var(--pine);color:var(--ink);background:var(--active);min-height:44px;display:inline-flex;align-items:center}
+dialog[data-kind=support] .about-links a:hover{background:var(--paint);color:#251b16}
+@media(max-width:520px){.support-ribbon{grid-template-columns:37px minmax(0,1fr);gap:8px}.support-ribbon-button{grid-column:2;justify-self:start}}
+.index-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 13px;color:var(--muted)}
+.index-meter>div{border:1px solid var(--line);border-block-start:2px solid var(--line);border-radius:3px;padding:6px;min-width:0;background:var(--paper)}
+.index-meter>div:is([data-phase=ready],[data-phase=work]){border-block-start-color:var(--pine)}
+.index-meter dt{margin:0 0 3px;color:var(--ink);font:800 12px/1.2 Manrope,sans-serif}
+.index-meter dd{margin:0;line-height:1.24;font-size:11px;overflow-wrap:anywhere}
+dialog[data-kind=support] .about-links{margin-block:8px 4px;gap:8px}
+dialog[data-kind=support] .about-links a{border-radius:4px;padding-inline:12px;gap:6px;text-decoration:none}
+dialog[data-kind=support] .about-links a:focus-visible, #root#root [data-support-project]:focus-visible{outline:2px solid var(--pine);outline-offset:3px}

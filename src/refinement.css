@@ -1,0 +1,636 @@
+/* One steady cloud horizon, regardless of lesson-list height. */
+body:not(.lite) #root::before{display:block;position:fixed;inset:auto 0 0;height:clamp(170px,41vh,520px);background-position:center bottom;background-size:cover;pointer-events:none}
+body:not(.lite):not(.learning) .course section::before{content:none}
+body:not(.lite).learning #root::before{filter:blur(13px);opacity:.42}
+body.lite #root::before{display:none}
+.course article{border-color:var(--line)}
+.course .lesson{padding-block:11px;min-height:62px}
+.dock .support-button{border:1px solid var(--tone,var(--pine));color:var(--pine);background:var(--dock);padding:0 12px;min-height:38px;margin-inline:4px 2px}
+.dock .support-button:hover{background:var(--active)}
+.dock .support-button svg{width:17px}
+.dock [data-theme-toggle]{color:var(--ink)}
+dialog{max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0b152873}
+dialog[data-kind="guide"]{width:min(780px,94%);padding:20px 24px}
+dialog[data-kind="guide"]>.row{position:sticky;top:-20px;z-index:2;background:var(--surface);padding:6px 0 10px}
+dialog[data-kind="guide"] h2{font-size:23px}
+dialog[data-kind="guide"] small{display:block;padding:12px 0 2px}
+.guide-intro{padding:9px 13px;background:var(--active);border-radius:11px;margin:6px 0 15px}
+.guide-intro p{margin:0;max-width:65ch}
+.guide-list{display:grid;gap:8px}
+.guide-group{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.guide-group summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 11px;cursor:pointer;font-weight:650;list-style:none}
+.guide-group summary::before{content:"›";font-size:19px;color:var(--pine)}
+.guide-group[open] summary::before{transform:rotate(90deg)}
+.guide-count{margin-inline-start:auto;font:12px var(--mono);color:var(--muted)}
+.command-list{padding:0 11px 9px}
+.command-entry{display:grid;grid-template-columns:minmax(155px,36%) 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.command-entry code{display:block;background:var(--paper);border-radius:6px;padding:5px 7px;font-size:13px;overflow-wrap:anywhere;white-space:normal}
+.command-entry p{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.settings-group{margin-top:13px;padding:12px 0;border-top:1px solid var(--line)}
+.settings-group p,.settings-group label{margin:8px 0}.settings-group select{max-width:100%;margin-inline-start:.5rem}.setting-check{display:flex;align-items:center;gap:.45rem}
+.current-branch,.work-context{display:flex;align-items:center;gap:8px}
+.current-branch code{background:var(--active);border-radius:7px;padding:2px 6px}
+.work-context{color:var(--ink)}.work-context svg{color:var(--pine)}
+.rail{padding:8px 14px;min-height:47px;justify-content:space-between}
+.lab .fileAction{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:36px;padding:5px 9px}
+.lab .fileAction:hover{background:var(--active)}
+.lab .next-file{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+.lab .fileAction.primary-file-action{background:var(--cta);color:var(--label);border-color:transparent;font-weight:700}
+.lab .fileAction.primary-file-action:hover{filter:brightness(.93)}
+.next-move{border-inline-start:3px solid var(--pine);padding-inline-start:11px}
+.lab .save{border-top:1px solid var(--line);padding-top:12px}
+.commit-card{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:10px;margin-top:8px}
+.commit-card-top{display:flex;align-items:start;gap:8px;justify-content:space-between}
+.commit-card-top small,.commit-card-top strong{display:block}.commit-card-top strong{overflow-wrap:anywhere;font-size:15px}
+.commit-card-top>code{border-radius:6px;background:var(--paper);padding:3px 6px;font-size:12px;flex:none}
+.commit-changes{display:grid;gap:7px;margin-top:10px}
+.commit-file{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.commit-file>code{display:block;padding:5px 8px;background:var(--paper);font-size:12px;overflow-wrap:anywhere}
+.commit-diff-row{display:grid;grid-template-columns:minmax(51px,24%) 1fr;align-items:start;gap:7px;padding:4px 8px}
+.commit-diff-row>span{font-size:12px;font-weight:650}
+.commit-diff-row code{overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}
+.commit-diff-row.before{background:var(--remove);color:var(--bad)}
+.commit-diff-row.after{background:var(--added);color:var(--pine)}
+.raw-diff{margin-top:8px}
+.graph .raw-diff summary{cursor:pointer;color:var(--muted);font-size:13px;padding:2px 0;min-height:34px}
+.graph .raw-diff pre{margin:4px 0 0}
+@media(min-width:1000px){.course>section{position:sticky;top:26px;align-self:start}}
+@media(max-width:760px){
+ body:not(.lite).learning #root::before{display:none}
+ .dock .support-button{padding:0;min-width:42px}
+ .dock .support-button span{display:none}
+ .rail{font-size:14px}
+ .current-branch small{display:none}
+ dialog[data-kind="guide"]{padding:14px}
+ dialog[data-kind="guide"]>.row{top:-14px}
+ .command-entry{grid-template-columns:1fr;gap:4px}
+ .command-entry code{width:fit-content;max-width:100%}
+}
+.graph .gitNode{width:min(102px,100%);min-width:44px;margin-left:0;transform:translateX(-50%)}
+.git-node-label{display:block;max-width:100%;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.28;color:var(--ink);background:var(--paper)}
+.graph .gitNode:not([aria-pressed="true"]) .git-node-label{color:var(--muted)}
+@media(max-width:480px){.git-node-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.commit-card-top strong{font-size:14px}}
+.guide-basics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 13px}
+.guide-basics>div{border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--surface)}
+.guide-basics p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.simple-history{display:grid;position:relative;gap:4px;padding-top:10px}
+.simple-commit{display:grid;grid-template-columns:21px minmax(0,1fr) auto;justify-content:initial;min-height:44px;padding:5px 8px;gap:7px;width:100%;border:1px solid transparent;text-align:start}
+.simple-commit span{overflow-wrap:anywhere}
+.simple-commit[aria-pressed="true"]{background:var(--active);border-color:var(--line)}
+.simple-commit i{width:12px;height:12px;border:2px solid var(--pine);border-radius:50%;margin-inline:auto}
+.simple-commit[aria-pressed="true"] i{border-color:var(--cta);background:var(--paper)}
+.simple-commit code{color:var(--muted);font-size:12px}
+.graph .graph-map>summary{cursor:pointer;min-height:37px;display:flex;align-items:center;color:var(--muted);font-size:13px;padding:4px 0}
+.graph .graph-map>summary::before{content:"›";margin-right:6px;color:var(--pine)}
+.graph .graph-map[open]>summary::before{transform:rotate(90deg)}
+.graph .graph-map .gitScene{margin-top:0}
+.lab .next-move{background:var(--cta);color:var(--label);border-inline-start-color:transparent}
+.lab .next-move small{color:inherit;opacity:.78}
+@media(max-width:500px){.guide-basics{grid-template-columns:1fr}.guide-basics>div{padding:5px 8px}}
+.dock .support-button{background:var(--cta);color:var(--label);border-color:transparent;font-weight:650}
+.dock .support-button:hover{background:var(--cta);filter:brightness(.93)}
+.lesson-coach{margin:14px 0;padding:13px;border:1px solid var(--pine);background:var(--active);border-radius:12px}
+.coach-top{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:12px;font-weight:650;color:var(--pine)}
+.coach-segments{display:flex;gap:3px}.coach-segments i{width:12px;height:4px;border-radius:4px;background:var(--line)}
+.coach-segments .done,.coach-segments .current{background:var(--pine)}
+.coach-segments .current{outline:1px solid var(--pine);outline-offset:1px}
+.lesson-coach strong{display:block;margin-top:3px;font-size:16px;line-height:1.28}
+.lesson-coach p{margin:5px 0 0;font-size:13px;line-height:1.42;color:var(--muted)}
+.graph-explainer{margin:3px 0 8px;color:var(--muted);font-size:13px;line-height:1.35}
+.lab[data-guide-focus="branch"] .files .branch,.lab[data-guide-focus="patch-open"] [data-patch-open],
+.lab[data-guide-focus="patch-reset"] [data-patch-reset],.lab[data-guide-focus="recover-log"] [data-recovery-log],
+.lab[data-guide-focus="recover-restore"] [data-recovery-restore],.lab[data-guide-focus="path-add"] [data-path-tool="plan"],
+.lab[data-guide-focus="boot"] [data-boot]{background:var(--cta);color:var(--label);border-color:transparent;font-weight:650}
+.lab[data-guide-focus="graph"] .gitScene{border-color:var(--pine)}
+.patch-choice-label{display:flex;justify-content:space-between;align-items:center;padding:0 0 7px;gap:6px}
+.patch-question>p{margin-top:7px;font-weight:650}
+.patch-question .patch-diff{padding:0}
+.patch-question .partial-buttons>button:not([data-patch-choice="q"]){flex:1}
+.patch-question [data-patch-choice="y"],.patch-question [data-patch-choice="n"]{color:var(--pine);border-color:var(--pine)}
+@media(max-width:760px){
+ .lab .surface .graph,.lab .surface .files{display:block}
+ .lab .surface .graph{border-top:1px solid var(--line)}
+ .lab .lesson-jumps{display:flex;padding-inline:12px;gap:8px}
+ .lab .lesson-jumps button{min-height:44px;background:var(--paper)}
+ .lab .surface h2{scroll-margin:20px}
+}
+.diff-compact-label{margin:0;padding:5px 8px;color:var(--ink);font-size:13px;font-weight:600;background:var(--active)}
+.diff-preview-lines{margin:0;padding:5px 8px 5px 29px;color:var(--muted);background:var(--surface)}
+.diff-preview-lines code{font-size:13px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.graph .diff-extra{margin:0;border-top:1px solid var(--line)}
+.graph .diff-extra summary{padding:5px 8px;cursor:pointer;min-height:36px;font-size:13px;color:var(--pine)}
+/* Guided study layout: a readable task first, the actual Git graph alongside it. */
+.learning-player,.student-onboarding{display:flex;flex-direction:column;margin:0 auto 34px;align-items:stretch}
+.lesson-progress-strip{display:flex;align-items:center;gap:12px;margin:2px 0 4px;color:var(--muted);font-size:13px;font-weight:650}
+.lesson-progress-track{height:8px;flex:1;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lesson-progress-track i{height:100%;display:block;border-radius:8px;background:var(--pine)}
+.learning-player aside,.student-onboarding aside{background:none;border:0}
+.learning-player aside::before,.student-onboarding aside::before{display:none!important}
+.learning-player .work,.student-onboarding .work{border:0;box-shadow:none;background:transparent;overflow:visible}
+.learning-player .rail{display:none}
+.learning-player .won,.learning-player .repair{margin-bottom:10px;border:1px solid var(--line);border-radius:11px}
+.learning-player .files,.learning-player .graph{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px 19px}
+.learning-player .graph h2{font-size:17px}
+.learning-player .console,.student-onboarding .console{margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.student-onboarding .board{max-width:780px;margin:0 auto;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.learning-player[data-lesson="13"] .files>.row{display:none}
+.challenge-card{padding:1px 0 9px;border:0;border-radius:0;margin:0}
+.challenge-card h2{font-size:clamp(21px,2.4vw,27px);line-height:1.23;margin:0 0 10px}
+.challenge-card .patch-choice-label{padding:4px 0 8px;color:var(--muted)}
+.challenge-card .commit-diff-row{margin:0;padding:9px 10px}
+.challenge-card .commit-diff-row.before{border-radius:8px 8px 0 0}
+.challenge-card .commit-diff-row.after{border-radius:0 0 8px 8px}
+.challenge-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.challenge-answer{min-height:56px;border:2px solid var(--line);border-radius:13px;padding:8px 10px;background:var(--paper);font-size:16px;text-align:center;justify-content:center;box-shadow:0 2px 0 var(--line)}
+.challenge-answer:hover,.challenge-answer:focus-visible{border-color:var(--pine);background:var(--active);color:var(--ink)}
+.challenge-cancel{min-height:34px;margin-top:6px;padding:2px 0;color:var(--muted);font-size:13px}
+.challenge-feedback{margin:8px 0;padding:10px 12px;border-radius:9px;line-height:1.38;color:var(--ink)}
+.challenge-feedback p{margin:3px 0 0;font-size:14px}
+.challenge-feedback.positive{background:var(--added);border:1px solid var(--pine)}
+.challenge-feedback.corrective{background:var(--remove);border:1px solid var(--bad)}
+.partial-diff-open{display:grid;gap:7px}
+@media(max-width:760px){
+ .learning-player .surface{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .learning-player .files,.learning-player .graph{padding:13px}
+ .learning-player .lesson-jumps{padding:0 0 7px;gap:4px}
+ .learning-player .lesson-jumps button{min-height:35px;font-size:12px}
+ .challenge-actions{gap:7px}
+ .challenge-answer{font-size:14px;min-height:52px;padding:6px}
+}
+.challenge-trail{display:flex;list-style:none;padding:0;margin:0 0 17px;align-items:start;gap:8px}
+.challenge-trail li{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:5px;color:var(--muted);font-size:13px;font-weight:650;flex:1}
+.challenge-trail li:after{content:"";grid-column:1 / -1;border-radius:4px;height:4px;background:var(--paper)}
+.challenge-trail i{font-style:normal;width:23px;height:23px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.challenge-trail .done,.challenge-trail .current{color:var(--pine)}
+.challenge-trail .done i{border-color:var(--pine)}.challenge-trail .done:after{background:var(--pine)}
+.challenge-trail .current i,.challenge-trail .current:after{background:var(--cta);color:var(--label);border-color:transparent}
+.graph-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 7px}
+.graph-legend span{display:inline-flex;align-items:center;gap:4px}
+.graph-legend i{width:9px;height:9px;border:1px solid var(--pine);border-radius:50%}
+.graph-legend .here{border:2px solid var(--cta);background:var(--pine)}
+.graph .commit-inspector>summary{cursor:pointer;padding:7px 0 2px;font-size:13px;border-top:0}
+
+/* Lesson hierarchy: quiet objective, one next action, optional explanation. */
+.learning-player,.student-onboarding{width:min(990px,94%);gap:10px}
+.learning-player .brief,.student-onboarding .brief{display:block;padding:4px 0 0;max-width:none}
+.learning-player .brief h1,.student-onboarding .brief h1{font-size:clamp(23px,3vw,31px);margin:0 0 5px}
+.learning-player .brief>p,.student-onboarding .brief>p{max-width:70ch;margin:0;font-size:15px;line-height:1.5}
+.learning-player .lesson-coach,.student-onboarding .lesson-coach{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+ margin:12px 0 0;padding:13px 15px;border:1px solid var(--pine);border-radius:16px;background:var(--active)
+}
+.coach-copy{min-width:0}
+.coach-top{width:max-content;max-width:100%;gap:8px;justify-content:start}
+.lesson-coach strong{font-size:clamp(17px,2.2vw,21px)}
+.learning-player .lesson-coach p,.student-onboarding .lesson-coach p{margin:4px 0 0;font-size:14px}
+.coach-help{min-height:44px;display:inline-flex;align-items:center;gap:7px;justify-content:center;
+ color:var(--pine);background:var(--surface);border:1px solid var(--line);border-radius:12px;
+ padding:7px 12px;font-weight:650;font-size:14px;text-align:center}
+.coach-help:hover,.coach-help:focus-visible{border-color:var(--pine);background:var(--paper)}
+.lesson-progress-track{height:11px;background:var(--surface)}
+.lesson-progress-strip{margin-bottom:0}
+.learning-player .surface{grid-template-columns:minmax(0,1.42fr) minmax(270px,1fr);align-items:start;gap:12px}
+.learning-player .files,.learning-player .graph{border-radius:16px}
+.learning-player:not(.cli) .files .branch,.learning-player:not(.cli) .fileAction.primary-file-action{
+ color:var(--label);background:var(--cta);border-color:var(--cta);font-weight:750
+}
+.learning-player:not(.cli) .files .branch:focus-visible,.learning-player:not(.cli) .fileAction.primary-file-action:focus-visible{
+ outline:2px solid var(--pine);outline-offset:3px
+}
+.learning-player .files .branch:hover,.learning-player .fileAction.primary-file-action:hover{filter:brightness(.94)}
+.learning-player[data-guide-focus="stage"] .conflict-form .main,.learning-player[data-guide-focus="commit"] .conflict-form .main{color:var(--ink);background:var(--paper);border-color:var(--line)}
+.learning-player .files .row,.learning-player .graph .row{min-width:0}
+.learning-player .files .row code{overflow-wrap:anywhere;white-space:normal}
+#dialog[data-kind="lesson-help"],dialog[data-kind="lesson-help"]{width:min(530px,calc(100% - 24px))}
+.lesson-help-body{font-size:16px;line-height:1.5}
+.lesson-help-body h3{margin:16px 0 3px;font-size:15px;color:var(--pine)}
+.lesson-help-body p{margin:0 0 7px;overflow-wrap:anywhere}
+.lesson-help-body .help-step-name{font-weight:750;font-size:18px}
+.lesson-help-body details{margin:15px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px}
+.lesson-help-body li+li{margin-top:7px}
+.lesson-help-body summary{cursor:pointer;min-height:25px}
+.lesson-help-body [data-close-lesson-help]{width:100%;margin-top:15px;min-height:44px}
+
+@media(max-width:760px){
+ .learning-player,.student-onboarding{width:93%}
+ .learning-player .surface{grid-template-columns:minmax(0,1fr);gap:10px}
+ .learning-player .lesson-coach,.student-onboarding .lesson-coach{margin-top:10px;gap:7px;padding:10px 11px}
+ .coach-help{padding-inline:7px;font-size:13px}
+}
+@media(max-width:370px){
+ .learning-player .lesson-coach,.student-onboarding .lesson-coach{grid-template-columns:minmax(0,1fr)}
+ .coach-help{justify-self:start}
+}
+/* The route stays open for browsing, but only the recommended lesson explains itself. */
+.roadmap .trail .lesson:not(.now):not(.done) small{display:none}
+.roadmap .trail .lesson .num{font-variant-numeric:tabular-nums;font-weight:800}
+.roadmap .trail .lesson .num svg{width:16px;height:16px}
+.learning-player .conflict-form .main{width:100%;justify-content:center}
+.course-row{display:flex;align-items:stretch;gap:7px;min-width:0}
+.course-row>.lesson{flex:1;min-width:0;width:auto}
+.course-row .replay-course{flex:0 0 auto;align-self:center;max-width:38%;min-height:44px;white-space:normal;
+ text-align:center;justify-content:center;padding:5px 9px;border:1px solid var(--edge);
+ background:var(--surface);color:var(--pine);font-size:13px;border-radius:10px}
+.course-row .replay-course:hover,.course-row .replay-course:focus-visible{border-color:var(--pine);background:var(--active)}
+.won .won-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.welcome-entry{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.welcome-entry button{min-height:44px;font-size:14px}
+.welcome-entry .welcome-launch{gap:7px;padding:5px 10px;color:var(--pine);border:1px solid var(--line);background:var(--surface)}
+.welcome-entry .welcome-launch:hover{border-color:var(--pine)}
+.welcome-entry .welcome-skip{color:var(--muted)}
+dialog[data-kind="welcome"]{width:min(490px,calc(100% - 24px));margin:auto;box-sizing:border-box}
+.welcome-story{margin:8px 0 16px}
+.welcome-story .welcome-count{color:var(--pine);margin:7px 0;font-size:13px;font-weight:700}
+.welcome-story .welcome-icon{display:inline-grid;place-items:center;background:var(--active);color:var(--pine);width:44px;height:44px;border-radius:12px}
+.welcome-story h3{margin:8px 0 4px;line-height:1.26;font-size:22px;outline:none}
+.welcome-story p{margin:5px 0;line-height:1.5}
+.welcome-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.welcome-actions button{margin:0;min-height:44px}
+@media(max-width:430px){
+ .learning header{gap:3px;padding-inline:5px;flex-wrap:nowrap}
+ .learning header .sep{display:none}
+ .learning header .brand{gap:3px;font-size:14px}
+ .learning header .brand svg{width:20px}
+ .learning header>.course-back{gap:3px;padding-inline:3px;font-size:13px;white-space:nowrap;min-width:max-content}
+ .learning header>.course-back svg{width:13px}
+ .learning header .dock{gap:0;max-width:none;flex-shrink:0}
+ .learning header .dock button{min-width:36px;margin-inline:0;padding:0 6px}
+ .course-row .replay-course{max-width:34%;padding-inline:6px;font-size:12px;line-height:1.2}
+}
+
+/* Requested focal hierarchy: read the goal, act once, then inspect the result. */
+.lesson-goal{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:12px;
+ margin-top:9px;padding:12px 15px;border-radius:13px;border-inline-start:4px solid var(--cta);background:var(--surface)}
+.lesson-goal>span{display:inline-flex;align-items:center;color:var(--label);background:var(--cta);border-radius:8px;
+ padding:3px 8px;font-size:13px;font-weight:800;min-height:25px}
+.learning-player .brief .lesson-goal p,.student-onboarding .brief .lesson-goal p{margin:0;max-width:70ch;font-size:16px;line-height:1.42;font-weight:650}
+.lesson-goal.goal-done{border-inline-start-color:var(--pine)}
+.learning-player .lesson-coach,.student-onboarding .lesson-coach{margin-top:8px}
+.challenge-card .challenge-rule{font-size:15px;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.challenge-card .challenge-answer{border-color:var(--line);color:var(--ink);font-weight:750}
+.challenge-card .challenge-answer:hover,.challenge-card .challenge-answer:focus-visible{border-color:var(--pine);background:var(--active)}
+.partial-diff[aria-labelledby]{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.partial-diff>h3{margin:0 0 7px;font-size:15px}
+.partial-diff-open{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.partial-diff-open section h3{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.partial-diff-open pre{margin:0;padding:7px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.graph-hash{display:grid;justify-items:end;gap:2px;flex-shrink:0}
+.graph-hash>span,.graph-hash-help{color:var(--muted);font-size:12px}
+.graph-hash code{padding:3px 6px;border-radius:6px;background:var(--paper);font-size:12px}
+.graph-hash-help{line-height:1.42;margin:3px 0 8px}
+.graph .gitNode>code{opacity:.79}
+.terminal-caption{display:inline-flex;align-items:center;gap:7px;min-width:0;pointer-events:none}
+.clickable-bar{min-height:43px;cursor:pointer;gap:4px}
+.clickable-bar .terminal-toggle{order:-1;flex:1;min-width:0;justify-content:space-between;
+ min-height:42px;padding-inline:8px;margin:0;border-radius:8px}
+.clickable-bar .grip{flex:0 0 42px;min-width:0}
+.console.closed .clickable-bar .grip{display:none}
+.clickable-bar button[onclick="guide()"]{flex-shrink:0}
+.clickable-bar .terminal-toggle:focus-visible{outline-offset:1px}
+@media(max-width:500px){
+ .lesson-goal{grid-template-columns:minmax(0,1fr);gap:5px;padding:8px 10px}
+ .lesson-goal>span{justify-self:start}
+ .learning-player .brief .lesson-goal p,.student-onboarding .brief .lesson-goal p{font-size:15px}
+ .partial-diff-open{grid-template-columns:minmax(0,1fr)}
+ .clickable-bar .grip{flex-basis:28px}
+}
+.patch-pending-tip{margin:0 0 7px;font-size:13px;color:var(--muted)}
+.mission-copy{display:grid;gap:4px;min-width:0}
+.learning-player .brief .mission-copy p:first-child,.student-onboarding .brief .mission-copy p:first-child{
+ font-size:14px;font-weight:450;color:var(--muted)
+}
+.learning-player .brief .mission-copy p:last-child strong,.student-onboarding .brief .mission-copy p:last-child strong{color:var(--pine)}
+.graph .graph-learn{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;min-height:37px;
+ padding:4px 7px;border-radius:8px;color:var(--pine);background:var(--active);font-size:13px}
+.graph .graph-learn svg{width:15px;height:15px}
+.graph .explore{gap:6px;flex-wrap:wrap}
+.graph .explore button{min-height:40px}
+.graph .gitScene{min-height:135px}
+.challenge-card .challenge-answer>span{display:grid;gap:4px;min-width:0}
+.challenge-card .challenge-answer small{font-size:12px;font-weight:500;line-height:1.26;color:var(--muted)}
+.partial-diff-open>section{min-width:0;border:1px solid var(--line);border-radius:11px;padding:8px}
+.patch-overview-list{list-style:none;padding:0;margin:0}
+.patch-overview-list li{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:7px;
+ font-size:13px;padding:4px 0}
+.patch-overview-list li+li{border-top:1px solid var(--line)}
+.patch-overview-list li>span{color:var(--pine);font-size:11px;font-weight:700}
+.patch-overview-list code{white-space:normal;overflow-wrap:anywhere}
+.patch-empty{font-size:13px;color:var(--muted);margin:5px 0}
+/* Space around the graph lets even a single commit move with a drag. */
+.graph .gitScene{height:var(--graph-height,180px);overflow:auto;scrollbar-width:thin;background:var(--paper)}
+.graph .gitPlane{box-sizing:border-box;width:calc(100% + 200px);min-height:100%;padding:64px 100px;position:relative;
+ background:radial-gradient(var(--line) 1px,transparent 1.3px) 0 0/18px 18px}
+.graph .gitCanvas{background:none;position:static}
+.graph .gitPlane>.gitCanvas{position:relative}
+.gitNode{transition:filter .15s ease}
+.gitNode:hover{filter:drop-shadow(0 0 5px var(--lane))}
+.gitNode svg{filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--lane) 35%,transparent))}
+.gitTags .gitTag{border:1px solid var(--cta);color:var(--ink);background:var(--active)}
+.gitNode:focus-visible{outline-offset:3px}
+.extra-course{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:13px}
+.extra-course h2{margin:0 0 7px;font-size:17px}
+.extra-course p{font-size:13px;color:var(--muted);margin:0 0 5px}
+.extra-lab{display:grid;gap:8px}
+.extra-lab h3,.extra-lab p{margin:0}
+.extra-lab .extra-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.extra-lab .extra-actions button{min-height:44px}
+.extra-lab .extra-result{padding:9px 10px;background:var(--active);border-radius:8px;color:var(--ink);font-weight:650}
+.extra-course .lesson{display:flex;align-items:center;min-height:44px;padding:8px 10px;color:var(--ink);border:1px solid var(--line);border-radius:8px;text-align:left}
+.extra-course .course-row+.course-row{margin-top:5px}
+.extra-course .lesson:hover{background:var(--active);border-color:var(--pine)}
+.learning-player[data-lesson="20"] .brief>.coach-help,.learning-player[data-lesson="21"] .brief>.coach-help{margin-top:8px}
+.restore-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}
+.restore-story>div{display:grid;gap:4px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.restore-story>div:first-child{border-color:var(--pine)}
+.restore-story strong{font-size:15px;line-height:1.28}
+.restore-story small,.restore-credit{color:var(--muted);font-size:12px}
+.restore-credit a{color:var(--pine);text-underline-offset:2px}
+.restore-lab .save{margin-top:0}
+.learning-player[data-lesson="22"] .brief>.coach-help,.learning-player[data-lesson="23"] .brief>.coach-help{margin-top:8px}
+@media(max-width:370px){.restore-story{grid-template-columns:minmax(0,1fr)}}
+.extra-course h3{margin:14px 0 7px;font-size:14px;color:var(--pine)}
+.extra-course .extra-icon{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;
+ background:var(--active);color:var(--pine)}
+.extra-course .extra-icon svg{width:15px;height:15px}
+.extra-course .lesson span:last-child{min-width:0;overflow-wrap:anywhere}
+
+/* A clear route through the source game's chapters; migrated and planned stay distinct. */
+.upstream-course{width:min(920px,94%);margin:24px auto 50px;display:grid;gap:15px}
+.upstream-hero,.upstream-module,.upstream-plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,27px)}
+.upstream-hero{display:flex;justify-content:space-between;align-items:end;gap:14px}
+.upstream-hero h1{font-size:clamp(30px,5vw,47px);line-height:1.04;margin:7px 0}
+.upstream-hero p{margin:5px 0;max-width:49ch}.upstream-hero .eyebrow{color:var(--pine)}
+.upstream-start{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.upstream-module>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;padding:0}
+.upstream-module h2,.upstream-plan h2{margin:0;font-size:21px}
+.upstream-course ol{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.upstream-unit{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:7px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.unit-number{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;color:var(--pine);background:var(--active);font-size:14px;font-weight:800}
+.unit-number svg{width:15px;height:15px}
+.unit-open{display:grid;justify-items:start;text-align:left;width:100%;padding:8px;min-height:44px;background:transparent}
+.unit-open[aria-current="step"]{background:var(--active);border-radius:9px}
+.unit-open small{font-weight:500;line-height:1.2;color:var(--muted)}
+.upstream-pending,.upstream-plan summary{display:flex;justify-content:space-between;align-items:center;gap:9px;
+ padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.upstream-plan summary{cursor:pointer;color:var(--pine)}
+.upstream-plan small{font-size:12px;color:var(--muted)}
+.intro-preview,.intro-empty{background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:10px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.intro-files{display:flex;flex-wrap:wrap;gap:5px}.intro-files button[aria-pressed="true"]{border:1px solid var(--pine);background:var(--active)}
+.intro-entry{display:grid;gap:5px;margin:3px 0}
+.intro-entry input{min-height:44px;width:100%;min-width:0}
+.intro-entry button{justify-self:start}
+@media(max-width:600px){.upstream-hero{display:block}.upstream-start{justify-content:flex-start;margin-top:10px}.upstream-unit{grid-template-columns:29px minmax(0,1fr)}.upstream-unit .replay-course{grid-column:2;justify-self:start}}
+.upstream-hero{position:relative;flex-wrap:wrap}
+.upstream-hero .welcome-entry{flex-basis:100%;margin-top:0}
+.room-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(111px,1fr));gap:7px}
+.room-files>.soft{display:grid;justify-items:start;gap:6px;min-height:62px;padding:8px;min-width:0}
+.room-files>.soft[aria-pressed=true]{border:1px solid var(--pine);background:var(--active)}
+.room-files code{overflow-wrap:anywhere;white-space:normal}
+.room-entry{padding:9px;border-radius:11px;background:var(--paper)}
+
+/* Course hub and lesson lab. Hue is an accent, never the only status cue. */
+.course-hub,.course-session{
+ --route-bg:var(--surface);--route-soft:color-mix(in srgb,var(--surface) 88%,var(--pine) 12%);
+ --route-coral:#ffb48c;--route-blue:#80deed;--route-ink:#f7f2eb;--route-alt:#b7c8dc
+}
+.course-hub .upstream-course{width:min(1080px,calc(100% - 48px));gap:26px;margin:26px auto 60px}
+.course-hub .upstream-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:14px 0;padding:clamp(24px,5vw,55px);border:1px solid #576780;border-radius:26px;
+ background:radial-gradient(ellipse at 86% 30%,#253b56 0%,transparent 53%),linear-gradient(140deg,#17263a,#0d1829 79%);color:var(--route-ink)}
+.course-hub .hero-copy{position:relative;z-index:1;min-width:0}
+.course-hub .upstream-hero h1{font-size:clamp(42px,6.8vw,82px);letter-spacing:-.075em;line-height:.98;font-weight:840;margin:0 0 17px}
+.course-hub .upstream-hero p{color:var(--route-alt);font-size:clamp(14px,1.6vw,18px);max-width:39ch;line-height:1.52;margin:0}
+.course-hub .upstream-start{justify-content:start;margin:21px 0 0}
+.course-hub .upstream-start .main{background:var(--route-coral);color:#171b28;min-height:48px;padding:0 20px;gap:20px;border:1px solid #ffd1b6;border-radius:12px;box-shadow:0 5px 25px #ffab7b2c;font-weight:790}
+.course-hub .upstream-start .main:hover{background:#ffcaac}
+.course-hub .hero-next{display:block;color:var(--route-alt);margin-top:8px;font-size:12px}
+.course-hero-graph{display:block;width:100%;height:auto;color:#b1cef3;overflow:visible}
+.course-hero-graph .gh-main{color:var(--route-coral)}.course-hero-graph .gh-feature{color:var(--route-blue)}
+.course-hero-graph path,.course-hero-graph rect:not(:first-of-type){fill:none}
+.course-hero-graph g path{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.course-hero-graph g rect,.course-hero-graph g rect:first-of-type{fill:#162638;stroke:currentColor;stroke-width:1.5}
+.course-hero-graph g circle{fill:currentColor;stroke:#fff4ec;stroke-width:1.5}
+.course-hero-graph g text{fill:currentColor;font:600 14px var(--mono);text-anchor:middle}
+.hero-progress{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;padding-top:14px;margin-top:8px;border-top:1px solid #45566b;color:var(--route-alt);font-size:13px}
+.hero-progress strong{color:var(--route-ink);font:700 13px var(--mono)}
+.hero-progress progress{grid-column:1/-1;width:100%;height:7px;border:0;border-radius:99px;background:#35445d;overflow:hidden;accent-color:var(--route-coral)}
+.hero-progress progress::-webkit-progress-bar{background:#35445d}
+.hero-progress progress::-webkit-progress-value{background:var(--route-coral)}
+.course-hub .upstream-plan{padding:clamp(17px,3.8vw,34px);border-radius:24px}
+.plan-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.plan-heading h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}
+.plan-heading>span,.chapter-state{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:650}
+.chapter-rail{display:grid;gap:8px}
+.course-hub .course-chapter{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.course-hub .course-chapter.active{border-color:var(--pine);box-shadow:inset 3px 0 var(--pine)}
+.course-hub .course-chapter>summary,.course-hub .chapter-locked{display:grid;grid-template-columns:35px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 13px;min-height:54px;border:0;color:var(--ink);list-style:none}
+.course-hub .course-chapter>summary::-webkit-details-marker{display:none}
+.course-hub .course-chapter>summary:hover,.course-hub .course-chapter[open]>summary{background:var(--route-soft)}
+.chapter-id{display:grid;place-items:center;height:34px;width:34px;border-radius:50%;border:1px solid var(--line);color:var(--pine);background:var(--surface);font:750 13px var(--mono)}
+.course-chapter.active .chapter-id{border-color:var(--pine);background:var(--active)}
+.chapter-id svg{width:15px;height:15px}
+.chapter-copy,.unit-copy{display:grid;gap:3px;min-width:0}
+.chapter-copy strong,.unit-copy strong{overflow-wrap:anywhere;line-height:1.25}
+.course-hub .chapter-copy small,.course-hub .unit-copy small{color:var(--muted);font-size:13px;font-weight:500;line-height:1.35}
+.course-hub .course-chapter ol{padding:6px 11px 9px;gap:3px}
+.course-hub .upstream-unit{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:0;border:0;gap:4px;align-items:center}
+.course-hub .unit-open{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:center;justify-content:stretch;justify-items:stretch;gap:9px;width:100%;padding:8px;min-height:52px;border:1px solid transparent;text-align:left;border-radius:9px}
+.course-hub .unit-open:hover,.course-hub .unit-open[aria-current=step]{background:var(--route-soft);border-color:var(--pine)}
+.course-hub .unit-number{width:25px;height:25px;border-radius:50%;font-size:12px}
+.unit-arrow{color:var(--pine)}
+.course-hub .replay-course{grid-column:2;min-height:44px;font-size:12px;white-space:nowrap}
+.course-hub .course-legal{margin-top:15px;color:var(--muted);justify-content:flex-end}
+.course-session .learning-player{width:min(1080px,calc(100% - 48px));gap:14px;margin-top:22px}
+.course-session .learning-player .brief{background:var(--route-bg);border:1px solid var(--line);border-radius:23px;padding:clamp(16px,3vw,32px);box-shadow:0 14px 34px #0a162120}
+.lesson-context{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--pine);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;font:700 12px var(--mono)}
+.lesson-context span:last-child{color:var(--muted)}
+.course-session .lesson-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,1fr);align-items:start;gap:20px}
+.course-session .learning-player .brief h1{font-size:clamp(31px,5vw,59px);letter-spacing:-.065em;line-height:1.02;margin:3px 0}
+.course-session .lesson-goal{display:block;margin:0;min-width:0;padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--pine);background:var(--route-soft);border-radius:12px}
+.course-session .lesson-goal>span{display:inline-block;margin-bottom:5px}
+.course-session .learning-player .surface{gap:12px;align-items:stretch}
+.course-session .learning-player .files,.course-session .learning-player .graph{border-radius:18px;box-shadow:0 8px 26px #0a16211c;min-width:0}
+.course-session .learning-player .console{border-radius:16px;overflow:hidden}
+.course-session .learning-player .restore-credit{display:none}
+.course-session .learning-player .file-row button:focus-visible,.course-hub .unit-open:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+@media(max-width:650px){
+ .course-hub .upstream-course,.course-session .learning-player{width:calc(100% - 24px);margin-top:12px;gap:13px}
+ .course-hub .upstream-hero{grid-template-columns:1fr;gap:7px;padding:21px 17px;border-radius:19px}
+ .course-hub .upstream-hero h1{font-size:clamp(37px,9vw,54px);max-width:14ch;margin-bottom:10px}
+ .course-hub .upstream-start{margin-top:13px}
+ .course-hero-graph{position:absolute;width:60%;max-width:265px;right:-16%;bottom:32px;opacity:.34;pointer-events:none;z-index:-1}
+ .hero-progress{margin-top:8px;padding-top:9px}
+ .course-hub .upstream-plan{border-radius:18px;padding:13px}
+ .course-hub .course-chapter>summary,.course-hub .chapter-locked{grid-template-columns:28px minmax(0,1fr) auto;padding:8px;gap:7px}
+ .chapter-id{width:27px;height:27px}
+ .course-hub .unit-open{grid-template-columns:24px minmax(0,1fr) 13px;gap:7px;padding:6px}
+ .course-hub .course-chapter ol{padding:4px}
+ .course-hub .upstream-unit{grid-template-columns:minmax(0,1fr)}
+ .course-hub .replay-course{grid-column:1;justify-self:start;margin-left:35px}
+ .course-session .lesson-head{grid-template-columns:minmax(0,1fr);gap:10px}
+ .course-session .learning-player .brief,.course-session .learning-player .files,.course-session .learning-player .graph{border-radius:16px}
+}
+.course-hero-graph>path{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.course-hero-graph>rect{stroke:none}
+.course-hero-graph g text{stroke:none;paint-order:normal}
+.course-hero-graph g circle[filter]{stroke:none;opacity:.82}
+.course-hero-graph g circle:not([filter]){filter:drop-shadow(0 0 5px currentColor)}
+.course-hub .dock .support-button,.course-session .dock .support-button{background:transparent;color:var(--ink);box-shadow:none;border-color:transparent}
+.course-hub .dock .support-button:hover,.course-session .dock .support-button:hover{background:var(--active)}
+@media(min-width:651px){.course-hub .upstream-hero{padding-block:clamp(22px,3vw,40px)}}
+
+/* Release candidate: a shorter hero, one clear action, and visible work areas. */
+.course-hub .upstream-hero{grid-template-columns:1.04fr .96fr;padding-block:clamp(23px,3vw,34px);background:
+ radial-gradient(ellipse at 87% 19%,#52467a80,transparent 58%),
+ radial-gradient(ellipse at 72% 112%,#de765156,transparent 49%),
+ linear-gradient(135deg,#17263b 12%,#171c39 70%,#1d2446)}
+.course-hub .upstream-hero h1{font-size:clamp(38px,5.6vw,67px);line-height:1;letter-spacing:-.06em;margin-bottom:12px}
+.course-hub .upstream-hero h1 span{color:var(--route-coral)}
+.course-hub .upstream-hero .hero-copy p{max-width:37ch}
+.hero-diagram{position:relative;min-width:0;margin-inline-start:clamp(10px,4vw,48px);padding:11px 15px 3px;border:1px solid #aeb8db63;border-radius:20px;background:#1a2039b8;box-shadow:0 12px 27px #04091655}
+.hero-diagram small{position:absolute;top:11px;left:15px;z-index:1;color:#c0c5de;font:650 10px var(--mono);letter-spacing:.13em}
+.hero-diagram .course-hero-graph{max-height:215px}
+.course-hub .hero-progress{margin-top:5px;padding-top:10px}
+.course-hub .chapter-copy small{max-width:65ch}
+.course-hub .course-chapter.active .chapter-id{background:var(--cta);color:var(--label);border-color:transparent}
+.course-hub .unit-open[aria-current=step]{box-shadow:inset 3px 0 var(--pine);background:var(--route-soft)}
+.chapter-chevron{display:inline-block;font-size:17px;margin-inline-start:5px;color:var(--pine)}
+.course-chapter[open] .chapter-chevron{transform:rotate(90deg)}
+.learning-player .files,.learning-player .graph,.learning-player .console{scroll-margin:12px}
+.course-session .learning-player .brief{padding-block:clamp(12px,2.4vw,22px)}
+.course-session .learning-player .brief h1{font-size:clamp(28px,4.05vw,47px)}
+.course-session .learning-player .surface{align-items:start}
+.course-session .learning-player .won{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.course-session .learning-player .won-actions{display:flex;flex-wrap:wrap;gap:7px}
+.course-session .extra-lab .extra-result,.branch-result{padding:9px 11px;background:var(--active);border-radius:9px;font-size:14px}
+.course-session .intro-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-block:10px}
+.course-session .intro-entry label{grid-column:1/-1;font-size:14px;font-weight:650}
+.course-session .room-entry{grid-template-columns:1fr}
+.course-session .intro-preview{border-radius:11px;padding:13px;background:var(--paper)}
+.branch-lab,.branch-actions{display:grid;gap:9px}
+.branch-editor,.branch-create{display:grid;gap:6px;min-width:0;margin:0}
+.branch-editor label,.branch-create label{font-size:13px;font-weight:730}
+.branch-editor textarea,.branch-create input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:14px/1.5 var(--mono);color:var(--ink)}
+.branch-editor textarea{resize:vertical;min-height:85px}
+.branch-create input{min-height:44px}
+.branch-edit-buttons{display:flex;flex-wrap:wrap;gap:4px}
+.branch-cancel{color:var(--muted)}
+.branch-target{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 10px;border:1px solid var(--line);background:var(--paper);border-radius:11px}
+.branch-target span{grid-column:1;color:var(--muted);font-size:12px}
+.branch-target strong{grid-column:1;overflow-wrap:anywhere;font-size:14px}
+.branch-target button{grid-row:1/3;grid-column:2}
+.branch-refs{display:grid;gap:4px}
+.branch-refs small{font-weight:700;color:var(--muted)}
+.branch-refs>div{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:5px 8px;border:1px solid var(--line);border-radius:9px}
+.branch-refs code{margin-inline-end:auto;overflow-wrap:anywhere}
+.branch-result{margin:0}
+@media(min-width:1050px){
+ .course-hub .chapter-rail{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .course-hub .course-chapter.active{grid-column:1/-1}
+ .course-hub .course-chapter.active ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .course-hub .course-chapter:not(.active) ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .course-hub .upstream-hero{grid-template-columns:1fr}
+ .hero-diagram{border:0;background:none;box-shadow:none;padding:0;position:absolute;inset:auto -12% 39px auto;width:55%;z-index:-1;margin:0;opacity:.4}
+ .hero-diagram small{display:none}
+ .hero-diagram .course-hero-graph{position:static;width:100%;max-width:none;opacity:1}
+ .course-session .intro-entry{grid-template-columns:minmax(0,1fr)}
+ .course-session .learning-player .won{grid-template-columns:minmax(0,1fr)}
+ .course-session .learning-player .won-actions{justify-content:flex-start}
+ .branch-target{grid-template-columns:minmax(0,1fr)}
+ .branch-target button{grid-row:auto;grid-column:1;justify-self:start}
+}
+
+.course-session .learning-player[data-lesson="36"] .gitScene,.course-session .learning-player[data-lesson="37"] .gitScene{max-height:430px}
+
+/* Task-first lesson and a file explorer, not a row of command-like buttons. */
+.course-hub .dock button[data-support-project],.course-session .dock button[data-support-project]{
+ min-height:44px;background:linear-gradient(125deg,#ffd3aa,#ffad8b);color:#242135;
+ border:1px solid #ffc8a7;border-radius:12px;padding-inline:14px;box-shadow:0 2px 14px #f3985840;font-weight:790
+}
+.course-hub .dock button[data-support-project]:hover,.course-session .dock button[data-support-project]:hover{background:#ffdfc5;box-shadow:0 3px 17px #f3985873}
+.dock button[data-support-project] svg{fill:#953f4e;stroke:#953f4e}
+.course-session .learning-player .brief{padding:clamp(13px,2.4vw,25px)}
+.course-session .lesson-head{grid-template-columns:minmax(0,1fr);gap:10px}
+.course-session .learning-player .brief h1{font-size:clamp(25px,3.8vw,40px);margin:0;letter-spacing:-.043em;font-weight:800}
+.course-session .lesson-goal{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:7px;position:relative;padding:14px clamp(13px,2.4vw,24px);
+ border:1px solid color-mix(in srgb,#bb7042 55%,var(--line));
+ border-inline-start:5px solid #e38b56;border-radius:13px;
+ background:linear-gradient(113deg,color-mix(in srgb,#eb8756 16%,var(--surface)),var(--surface) 91%)
+}
+.course-session .lesson-goal .goal-label{
+ display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:0;
+ background:#ffbe8e;color:#292235;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:800;letter-spacing:.03em
+}
+.goal-label svg{width:14px;height:14px}
+.course-session .learning-player .brief .lesson-goal p{font-size:clamp(20px,2.4vw,27px);line-height:1.28;font-weight:760;color:var(--ink);letter-spacing:-.018em;max-width:65ch}
+.course-session .learning-player .brief .lesson-goal .mission-copy p:has(+p){font-size:clamp(15px,1.8vw,19px);font-weight:550;color:var(--muted)}
+.course-session .lesson-goal.goal-done{border-inline-start-color:var(--pine);background:var(--route-soft)}
+.course-session .lesson-goal.goal-done .goal-label{background:var(--active);color:var(--pine)}
+.course-session .learning-player .coach-help{margin-top:8px;min-height:44px}
+.course-session .learning-player .files>.row{margin-bottom:10px}
+.explorer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,44%),1fr));gap:7px;max-width:100%;margin-bottom:10px}
+.explorer-grid .explorer-file{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px;
+ align-content:start;min-width:0;min-height:90px;padding:9px 5px 7px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-align:center
+}
+.explorer-grid .explorer-file:hover{border-color:var(--pine);background:var(--active)}
+.explorer-grid .explorer-file[aria-pressed=true]{border-color:var(--pine);background:var(--active);box-shadow:inset 0 0 0 1px var(--pine)}
+.explorer-file code{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:12px}
+.file-glyph{display:grid;place-items:center;width:34px;height:38px;color:var(--pine)}
+.file-glyph svg{width:32px;height:35px}
+.file-glyph .file-paper{fill:var(--surface);stroke:currentColor;stroke-width:2.4}
+.file-glyph .file-fold{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.explorer-preview{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper)}
+.explorer-preview-head{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--route-soft);border-bottom:1px solid var(--line);color:var(--pine);font-size:12px}
+.explorer-preview-head svg{width:15px;height:15px;flex-shrink:0}
+.explorer-preview-head code{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.explorer-preview-head span{margin-left:auto;font-size:11px;flex-shrink:0}
+.course-session .learning-player .explorer-preview .intro-preview{border:0;border-radius:0;min-height:64px;padding:11px 12px}
+.course-session .learning-player .graph-empty{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;padding:13px;align-items:center}
+.graph-empty h2{margin:0;grid-column:2}.graph-empty p{margin:0;grid-column:2;color:var(--muted);font-size:14px}
+.graph-empty-mark{grid-column:1;grid-row:1/3;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;width:33px;height:33px;color:var(--pine)}
+.graph-empty-mark svg{width:17px;height:17px}
+@media(min-width:1000px){.course-session .learning-player:not(:has(.gitScene)) .surface{grid-template-columns:minmax(0,1.75fr) minmax(220px,.9fr)}}
+@media(max-width:650px){
+ .course-hub .dock button[data-support-project],.course-session .dock button[data-support-project]{padding-inline:0;min-width:42px}
+ .course-session .lesson-goal{padding:10px 11px;gap:5px}
+ .course-session .learning-player .brief .lesson-goal p{font-size:clamp(18px,5.95vw,26px)}
+ .explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .explorer-grid .explorer-file{min-height:76px;padding:6px 4px;gap:4px}
+ .file-glyph,.file-glyph svg{height:30px}
+}
+.merge-actions{display:flex;flex-wrap:wrap;gap:7px}.merge-actions:empty{display:none}
+.merge-actions button{min-height:44px}
+.course-session .console .terminal-toggle,.course-session .console button[onclick="guide()"]{min-height:44px}
+.index-branch-list,.index-actions{display:flex;flex-wrap:wrap;gap:7px}
+.index-branch-list button[aria-pressed=true]{background:var(--active);box-shadow:inset 0 0 0 1px var(--pine)}
+.index-state,.index-action{border:1px solid var(--line);border-radius:11px;background:var(--paper);min-width:0}
+.index-state{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:7px;padding:8px 11px;align-items:center}
+.index-state small,.index-action small{display:block;color:var(--muted);font-size:12px}
+.index-state>code,.index-action code{overflow-wrap:anywhere;white-space:normal;color:var(--pine)}
+.index-state details{grid-column:1/-1;color:var(--muted);font-size:13px}
+.index-state summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.index-state details pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.index-action{display:flex;justify-content:start;align-items:start;gap:8px;padding:8px 10px;text-align:left;width:fit-content}
+.index-action code{display:block;font:12px/1.4 var(--mono);margin-top:3px}
+.index-action svg{width:17px;height:17px;color:var(--pine)}
+.index-action:hover{border-color:var(--pine);background:var(--active)}
+@media(max-width:500px){.index-state{grid-template-columns:minmax(0,1fr)}}
+
+/* Motion tracks a state change; it never replays over the whole lesson on input. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.lite) :is(.explorer-file,.upstream-start .main,.chapter-chevron,.index-action,.main){transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+ body:not(.lite) :is(.explorer-file,.upstream-start .main,.index-action):active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+body.lite,body.lite *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.rewrite-order{border:1px solid var(--pine);background:var(--paper);border-radius:11px;padding:10px}
+.rewrite-order h3{margin:0 0 7px;font-size:16px}
+.rewrite-order ol{display:grid;gap:4px;padding-inline-start:24px}
+.rewrite-order li{border:1px solid var(--line);border-radius:8px;padding:3px 4px;line-height:1.35}
+.rewrite-order li button{display:inline-flex;min-height:44px;min-width:44px;margin-inline-start:3px}

@@ -1,0 +1,111 @@
+/* Keep the sky behind the introduction, with a solid surface for the course. */
+.course-hub #root > header,
+.course-hub .upstream-course {
+  width: min(1024px, 92%);
+  padding-inline: 0;
+  margin-inline: auto;
+}
+.course-hub #root > header .brand { padding-inline: 0 }
+.course-hub .dock button[data-support-project] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+.course-hub .dock button[data-support-project] svg { fill: var(--side); stroke: var(--side) }
+.course-hub .dock button[data-support-project]:hover { background: var(--active); box-shadow: none }
+.course-hub .upstream-course { margin-top: 12px; gap: 32px }
+.course-hub .upstream-hero {
+  background: none;
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.course-hub .upstream-hero h1 { letter-spacing: -.047em; line-height: 1.04 }
+.course-hub .upstream-hero h1 span { color: var(--brand) }
+.course-hub .upstream-hero p,
+.course-hub .hero-next { color: var(--ink); text-wrap: pretty }
+.course-hub .hero-next { font-size: 14px }
+.course-hub .upstream-start .main {
+  background: var(--cta);
+  color: var(--label);
+  border: 0;
+  font-size: 16px;
+  box-shadow: 0 3px 8px #081e2a1c;
+}
+.course-hub .upstream-start .main:hover { background: var(--cta) }
+.course-hub .hero-diagram {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  margin: 0;
+}
+.course-hub .course-hero-graph {
+  max-height: 280px;
+  color: var(--pine);
+  --route-blue: var(--pine);
+  --route-coral: var(--side);
+}
+.course-hub .course-hero-graph g rect { fill: var(--paper) }
+.course-hub .upstream-plan { padding: clamp(14px, 3vw, 30px); border-radius: 18px }
+.course-hub .plan-heading { margin: 0 }
+.course-hub .plan-heading > span,
+.course-hub .chapter-state { font-size: 14px }
+.course-hub .hero-progress {
+  color: var(--muted);
+  border: 0;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.course-hub .hero-progress strong { color: var(--ink); font-size: 14px }
+.course-hub .hero-progress progress { background: var(--line); accent-color: var(--pine) }
+.course-hub .hero-progress progress::-webkit-progress-bar { background: transparent }
+.course-hub .hero-progress progress::-webkit-progress-value { background: var(--pine) }
+.course-hub .chapter-rail { grid-template-columns: minmax(0,1fr); gap: 0 }
+.course-hub .course-chapter {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+.course-hub .course-chapter.active { border-color: var(--line); box-shadow: none }
+.course-hub .course-chapter > summary { padding: 14px 4px; border-radius: 8px; gap: 14px }
+.course-hub .course-chapter[open] > summary { background: none }
+.course-hub .course-chapter > summary:hover { background: var(--hover) }
+.course-hub .course-chapter > summary:focus-visible { outline: 2px solid var(--pine) }
+.course-hub .chapter-chevron { font-size: 22px; margin-inline-start: 10px }
+.course-hub .chapter-copy strong { font-size: 17px }
+.course-hub .course-chapter ol,
+.course-hub .course-chapter.active ol {
+  grid-template-columns: minmax(0,1fr);
+  padding: 0 0 14px 42px;
+}
+.course-hub .unit-open { min-height: 46px; font-weight: 500; padding: 7px 10px }
+.course-hub .unit-open strong { font-weight: 550 }
+.course-hub .unit-open[aria-current=step] strong { font-weight: 750 }
+.course-hub .unit-number { background: none; color: var(--muted); font: 14px var(--mono) }
+.course-hub .replay-course { min-height: 44px }
+@media (max-width:650px) {
+  .course-hub .hero-diagram, .course-hub .chapter-copy small { display: none }
+  .course-hub .upstream-course { gap: 20px }
+  .course-hub .upstream-start .main { width: 100%; justify-content: space-between }
+  .course-hub .course-chapter > summary { padding: 14px 0; gap: 7px }
+  .course-hub .chapter-copy strong { font-size: 15px; hyphens: auto }
+  .course-hub .chapter-state { font-size: 12px }
+  .course-hub .chapter-chevron { margin-inline-start: 3px }
+  .course-hub .course-chapter ol, .course-hub .course-chapter.active ol { padding-left: 0 }
+  .course-hub .unit-open { padding-inline: 5px 9px; grid-template-columns: 22px minmax(0,1fr) 20px }
+}
+.course-hub .course-hero-graph > rect {
+  mask-image: radial-gradient(ellipse, black 30%, transparent 74%);
+}
+body.course-hub:not(.lite) #root::before {
+  position: absolute;
+  inset: 284px 0 auto;
+  height: clamp(360px, 48vw, 720px);
+  mask-image: linear-gradient(transparent, black 38%, black 62%, transparent);
+}

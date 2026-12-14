@@ -1,0 +1,10 @@
+dialog:has(.about){width:min(510px,94%);max-height:90dvh;overflow-wrap:anywhere}
+.about label,.about-links{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.about label{justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.about select{max-width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--edge);border-radius:8px;color:var(--ink);background:var(--surface);font:inherit;font-size:1rem}
+.about h3,.about .credits{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.about h3+p{margin:8px 0 12px}
+.about-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--pine);font-weight:600;text-underline-offset:4px;padding-inline:4px}
+.about-links a:hover{background:var(--hover)}
+.about :is(select,a):focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.about small{display:block;color:var(--muted);line-height:1.5}

@@ -1,0 +1,145 @@
+/* Atelier · scoped to Studio's lesson desk, loaded after fieldnotes.css */
+#root#root .lab {
+  --desk-inset: clamp(12px, 1.45vw, 22px);
+  --desk-key: color-mix(in srgb, var(--paint) 72%, #352117);
+  --desk-rule: color-mix(in srgb, var(--edge) 76%, var(--ink));
+}
+#root#root .lab .lesson-context { font: 650 13px/1.4 var(--mono); gap: 12px }
+#root#root .lab .lesson-context span + span { color: var(--muted) }
+#root#root .lab .lesson-goal p { text-wrap: pretty; line-height: 1.48 }
+#root#root .lab :is(.files,.graph) > .row h2 { font-size: 18px; letter-spacing: -.035em }
+#root#root .lab :is(.files,.graph,.console) { border-radius: 5px; border-color: var(--edge) }
+#root#root .lab :is(.merge-actions,.explore,.won-actions) button:not(.main):hover {
+  background: var(--hover); border-color: var(--desk-rule);
+}
+#root#root .lab :is(.intro-entry,.won-actions) button.main,
+#root#root .lab .console form button {
+  box-shadow: inset 0 -2px var(--desk-key), inset 0 1px #ffffff40;
+  font-weight: 800;
+}
+#root#root .lab :is(.intro-entry,.won-actions,.console form) button:active { box-shadow: none }
+
+/* Guided worksheet. A single page sits on the desk beside its file. */
+#root#root .lab.first-run .paper-shelf {
+  background: var(--paper); border: 0; padding: 10px;
+}
+#root#root .lab.first-run .paper-shelf-heading { font-size: 12px; font-weight: 650; margin-bottom: 8px }
+#root#root .lab.first-run .explorer-file[aria-pressed=true] {
+  background: var(--surface); border-color: var(--pine);
+  box-shadow: inset 0 -3px var(--paint);
+}
+#root#root .lab.first-run .explorer-file code { font-size: 13px; padding-bottom: 3px }
+#root#root .lab.first-run .explorer-preview {
+  background: light-dark(#fffefb,#303134); border-color: var(--edge);
+  border-radius: 2px; box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 var(--edge);
+}
+#root#root .first-run .explorer-preview-head { background: none; padding-block: 9px }
+#root#root .first-run .intro-preview { font-size: 14px; line-height: 1.55; padding: 14px }
+#root#root .first-run .intro-preview::first-line { font-weight: 700 }
+#root#root .first-run .intro-entry { margin-top: 16px; gap: 8px }
+#root#root .lab .intro-entry input { background: var(--surface); border-color: var(--desk-rule) }
+#root#root .first-run .intro-entry small { font-size: 12px; color: var(--muted) }
+@media(min-width:1100px) {
+  #root#root .lab.first-run:has(.arrival-track) { grid-template-columns: 27% minmax(0,1fr); gap: 3% }
+  #root#root .lab.first-run .arrival-track { gap: 0 }
+  #root#root .lab.first-run .arrival-track li {
+    padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px; gap: 12px;
+  }
+  #root#root .lab.first-run .arrival-track li b { font-size: 14px }
+  #root#root .lab.first-run .paper-workspace { gap: 18px; grid-template-columns: 26% minmax(0,1fr) }
+  #root#root .lab[data-lesson="24"] .explorer-grid { display: flex; justify-content: center; padding-block: 12px }
+  #root#root .lab[data-lesson="24"] .explorer-file { width: 132px; padding: 12px }
+  #root#root .lab[data-lesson="24"] .explorer-file :is(.file-glyph,svg) { width: 88px; height: 100px }
+}
+
+/* One grid under the live graph. The selected revision carries through to the inspector. */
+#root#root .lab .gitScene { background: var(--sky); border-color: var(--edge) }
+#root#root .lab .gitPlane {
+  background: radial-gradient(var(--edge) .75px, transparent .95px) 0 0 / 20px 20px;
+}
+#root#root .lab .gitNode code {
+  background: var(--sky); font-size: 12px; color: var(--muted); padding-inline: 2px;
+}
+#root#root .lab .gitNode[aria-pressed=true] code { color: var(--pine); background: var(--active) }
+#root#root .lab .gitNode .git-node-label { color: var(--ink); background: var(--sky); font-size: 12px }
+#root#root .lab .gitNode[aria-pressed=true] svg circle:first-child { fill: var(--active); stroke-width: 2 }
+#root#root .lab .gitPoint .gitRef:not(.gitHead) { background: var(--surface); outline: 1px solid var(--edge) }
+#root#root .lab .commit-card {
+  padding: 11px 14px; border: 0; border-left: 3px solid var(--paint);
+  background: var(--paper); border-radius: 0;
+}
+#root#root .lab .commit-card-top strong { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere }
+#root#root .lab .graph-explainer { color: var(--muted); font-size: 13px; line-height: 1.45 }
+#root#root .lab .gitBar button:hover { background: var(--hover) }
+
+/* Preserve user resizing and unrestricted CLI mode. */
+#root#root .lab.play .console { background: light-dark(#ecebe5,#161719) }
+#root#root .lab.play .console .bar { background: none; border-color: var(--edge) }
+#root#root .lab.play .console #output {
+  padding-block: 10px; font: 14px/1.5 var(--mono);
+}
+#root#root .lab .terminal-first-note { margin: 10px 0 0; font-size: 13px }
+#root#root .lab .console form { background: var(--surface); border-color: var(--desk-rule) }
+#root#root .lab .console form code { color: var(--pine); font-weight: 700 }
+#root#root .lab .console form:focus-within { outline: 2px solid var(--pine); outline-offset: 1px }
+#root#root .lab .console #cmd:focus { outline: none; box-shadow: none }
+#root#root .lab .console #cmd { font: 16px/1.4 var(--mono) }
+
+/* Result and optional transfer question */
+#root#root .lab .won:has(.fieldnotes) {
+  container-type: inline-size; display: grid; grid-template-columns: minmax(0,1fr);
+  background: var(--surface); color: var(--ink); border: 1px solid var(--edge);
+  border-top: 3px solid var(--paint); border-radius: 3px; padding: var(--desk-inset); gap: 14px;
+}
+#root#root .lab .won strong[role=status] { font-size: clamp(20px,2vw,28px); line-height: 1.25; letter-spacing: -.04em }
+#root#root .lab .won strong[role=status] span:first-child { color: var(--pine); letter-spacing: 0 }
+#root#root .lab .won small { margin-top: 5px; font-size: 13px; color: var(--muted) }
+#root#root .lab .won .fieldnotes {
+  max-width: none; font-size: 15px; line-height: 1.5; padding-top: 14px; margin-top: 14px;
+  display: grid; gap: 13px; grid-template-columns: minmax(0,1fr);
+}
+#root#root .lab .fieldnotes p { margin: 0; max-width: 64ch }
+#root#root .lab .fieldnotes b { margin-bottom: 3px; font-size: 14px }
+#root#root .lab .fieldnotes details { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 }
+#root#root .lab .fieldnotes details[open] { padding: 0 12px 12px; background: var(--paper) }
+#root#root .lab .fieldnotes [role=status] { margin-top: 10px; font-size: 14px }
+#root#root .lab .fieldnotes button { min-height: 44px; font-size: 14px }
+#root#root .lab .fieldnotes button[aria-pressed=true] { background: var(--active); color: var(--ink) }
+#root#root .lab .won .won-actions { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 12px }
+@container (min-width: 680px) {
+  #root#root .lab .won .fieldnotes {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4%; align-content: start;
+  }
+  #root#root .lab .fieldnotes:has(details) > p { grid-column: 1 }
+  #root#root .lab .fieldnotes:has(details) > p + p { align-self: start }
+  #root#root .lab .fieldnotes details { grid-area: 1 / 2 / 3 / 3; border: 0; align-self: start; padding-inline: 16px }
+  #root#root .lab .fieldnotes:has(details) { grid-template-rows: auto 1fr }
+  #root#root .lab .won .won-actions button.main { order: 1 }
+}
+@media(max-width:600px) {
+  #root#root .lab .intro-entry input { font-size: 16px }
+  #root#root .lab.first-run .paper-shelf { padding: 6px }
+  #root#root .lab[data-lesson="24"] .paper-shelf-heading { margin-bottom: 4px }
+  #root#root .lab[data-lesson="24"] .explorer-file {
+    width: 100%; display: flex; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 3px 9px;
+  }
+  #root#root .lab[data-lesson="24"] .explorer-grid { display: block }
+  #root#root .lab.first-run .intro-preview { padding: 10px; font-size: 13px }
+  #root#root .lab .won .fieldnotes { font-size: 14px }
+  #root#root .lab .won .won-actions button { width: 100%; justify-content: center }
+  #root#root .lab .gitNode code { font-size: 11px }
+  #root#root .lab .console #output { font-size: 13px }
+}
+#root#root .lab .graph .explore { margin-top: 10px; gap: 8px }
+#root#root .lab .graph .explore button { flex: 1 1 auto; justify-content: center }
+@media(max-width:480px) {
+  #root#root .lab .graph { padding-inline: 8px }
+  #root#root .lab .graph > .row h2 { font-size: 16px; gap: 5px }
+  #root#root .lab .gitPoint .gitRef { font-size: 11px; padding-inline: 4px }
+  #root#root .lab .graph .explore button { flex-basis: 100% }
+  #root#root .lab .fieldnotes summary { font-size: 13px; text-wrap: balance }
+}
+/* Balance the two panes before Studio switches to its full desktop grid. */
+@media(min-width:761px) and (max-width:959px) {
+  #root#root .lab .surface:has(.gitScene) { grid-template-columns: minmax(305px, 45%) minmax(0, 1fr) }
+}

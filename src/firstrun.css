@@ -1,0 +1,106 @@
+/* Familiar file window, gradually introduced tools, enlarged responsive terminal. */
+.course-hub .launch-note{display:inline-flex;align-items:center;gap:7px;color:#cbd8ef;margin-top:12px;font-size:12px}
+.launch-note svg{width:15px;height:15px;color:#a9c1ff}
+.course-hub .hero-next+.launch-note{margin-inline-start:0}
+.course-session .learning-player.first-run{max-width:1120px}
+.course-session .first-run .brief{background:var(--surface);border-inline-start:3px solid var(--pine);position:relative}
+.course-session .first-run .brief>.lesson-head{max-width:86ch}
+.course-session .first-run .brief .lesson-goal{border-inline-start-width:0;padding-inline-start:0}
+.course-session .first-run .brief .lesson-goal p{font-weight:550}
+.arrival-track{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;grid-column:1/-1}
+.arrival-track li{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px;border-radius:8px;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.25}
+.arrival-track li b{font-weight:670}
+.arrival-track li span{font:700 11px/1 var(--mono);flex:none;display:grid;place-items:center;min-width:23px;min-height:23px;border:1px solid var(--edge);border-radius:5px;color:var(--ink)}
+.arrival-track li[aria-current=step]{background:var(--active);border-color:var(--pine);color:var(--ink)}
+.arrival-track li[aria-current=step] span{background:var(--cta);color:var(--label);border-color:transparent}
+.arrival-track li.is-past span{color:var(--pine);border-color:var(--pine)}
+.course-session .learning-player .files>.row{margin-bottom:8px}
+.course-session .learning-player .files>.row h2 svg,.paper-shelf-heading svg,.folder-address svg{width:20px;height:20px;flex:none;color:var(--pine)}
+.folder-address{display:flex;align-items:center;gap:8px;min-height:34px;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:5px 8px;margin-bottom:9px;color:var(--muted);font-size:12px;min-width:0}
+.folder-address>span:first-child{display:flex;align-items:center;gap:5px;flex:none}
+.folder-address i{font-style:normal;color:var(--pine)}
+.folder-address code{color:var(--ink);display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:0}
+.folder-address .folder-branch,.folder-address .folder-local{margin-inline-start:auto;flex:none;color:var(--pine);font:650 11px var(--mono)}
+.paper-workspace{display:grid;grid-template-columns:minmax(152px,31%) minmax(0,1fr);gap:10px;min-width:0}
+.paper-shelf,.paper-reader{min-width:0}
+.paper-shelf{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:9px}
+.paper-shelf-heading{display:flex;gap:4px;justify-content:space-between;align-items:center;margin-bottom:8px;font:650 11px/1.3 var(--mono);color:var(--muted)}
+.paper-shelf-heading>span{display:flex;align-items:center;gap:5px}
+.paper-shelf-heading strong{min-width:18px;height:18px;display:grid;place-items:center;background:var(--active);color:var(--ink);border-radius:4px}
+.paper-shelf-heading svg{width:15px;height:15px}
+.course-session .intro-lab .paper-shelf .explorer-grid,.course-session .intro-lab .paper-shelf .explorer-grid:has(>:only-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:5px;justify-content:start}
+.course-session .intro-lab .paper-shelf .explorer-grid:has(>:only-child){grid-template-columns:minmax(96px,128px)}
+.course-session .paper-shelf .explorer-file{background:transparent;min-height:96px;border-color:transparent;padding:7px 4px;gap:6px;box-shadow:none}
+.course-session .paper-shelf .explorer-file:hover{border-color:var(--pine);background:var(--hover)}
+.course-session .paper-shelf .explorer-file[aria-pressed=true]{background:var(--active);border-color:var(--pine)}
+.course-session .paper-shelf .explorer-file:disabled{opacity:1;color:var(--muted);border:1px dashed var(--line);cursor:default;background:var(--surface)}
+.course-session .paper-shelf .explorer-file:disabled .file-glyph{filter:grayscale(.7);opacity:.69}
+.course-session .paper-shelf .explorer-file:disabled code{text-decoration:line-through}
+.course-session .paper-shelf .explorer-file .file-glyph,.course-session .paper-shelf .explorer-file .file-glyph svg{width:54px;height:61px}
+.course-session .file-glyph{position:relative;display:grid;place-items:center}
+.file-extension{position:absolute;bottom:2px;right:2px;background:#385284;border:1px solid #e6ecfa;border-radius:4px;padding:1px 3px;color:#fff;font:750 8px/1.25 var(--mono)}
+.course-session .explorer-file .file-paper,.course-session .explorer-file[aria-pressed=true] .file-paper{fill:#fff0d5;stroke:#ad9c84}
+.course-session .explorer-file .file-flap{fill:#ddbf90}
+.course-session .explorer-file .file-fold,.course-session .explorer-file[aria-pressed=true] .file-fold{stroke:#806644}
+.paper-reader .explorer-preview{border-radius:8px}
+.paper-reader .explorer-preview-head{min-height:36px;border-inline-start:3px solid var(--pine)}
+.course-session .first-run .paper-reader .intro-preview{padding:10px 12px;min-height:94px;line-height:1.5}
+.course-session .first-run .paper-reader .intro-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin-top:9px}
+.paper-reader .intro-entry label,.paper-reader .intro-entry small{grid-column:1/-1}
+.paper-reader .intro-entry label{color:var(--ink);font-weight:650;font-size:13px}
+.paper-reader .intro-entry small{color:var(--muted);line-height:1.3;font-size:11px}
+.paper-reader .intro-entry input{min-width:0;width:100%}
+.paper-reader .intro-entry button{justify-self:end;min-height:44px}
+.file-after{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;border:1px dashed var(--line);border-radius:8px;padding:14px;background:var(--paper)}
+.file-after-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--active);color:var(--pine)}
+.file-after h3{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.file-after p{color:var(--muted);margin:0 0 6px;font-size:13px;line-height:1.42}
+.file-after p:last-child{margin:0}
+.course-session .first-run .won .won-actions .main{font-weight:760}
+.course-session .console #output{
+ height:var(--terminal-manual,clamp(150px,27vh,360px));min-height:104px;max-height:max(110px,68vh);
+ height:var(--terminal-manual,clamp(150px,27dvh,360px));max-height:max(110px,68dvh);
+ padding-block:8px 11px;resize:none;scrollbar-color:#6b7ea7 #151e30;border-block:1px solid #283450
+}
+.terminal-first-note{font-size:12px;line-height:1.35;color:#cbd6ed;margin:1px 0 6px}
+@media(min-height:900px){.course-session .first-run .console #output{height:var(--terminal-manual,clamp(190px,32dvh,440px))}}
+@media(max-width:700px){
+ .course-session .console #output{height:var(--terminal-manual,clamp(134px,23dvh,245px))}
+ .paper-workspace{display:block}
+ .paper-shelf{margin-bottom:8px;padding:6px}
+ .course-session .intro-lab .paper-shelf .explorer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .course-session .intro-lab .paper-shelf .explorer-grid:has(>:only-child){grid-template-columns:95px}
+ .course-session .paper-shelf .explorer-file{min-height:68px;gap:3px;padding:3px}
+ .course-session .paper-shelf .explorer-file .file-glyph,.course-session .paper-shelf .explorer-file .file-glyph svg{width:39px;height:44px}
+ .paper-shelf-heading{margin-bottom:2px}
+ .course-session .paper-shelf .explorer-file code{font-size:10px}
+ .arrival-track li{display:grid;padding:6px;gap:4px;line-height:1.2;font-size:11px;align-content:start}
+ .arrival-track li span{justify-self:start;min-width:20px;min-height:20px}
+}
+@media(max-width:420px){
+ .course-session .first-run .paper-reader .intro-entry{grid-template-columns:minmax(0,1fr)}
+ .paper-reader .intro-entry button{width:100%;justify-content:center}
+ .folder-address .folder-local{display:none}
+}
+@media(max-height:500px){.course-session .console #output{height:var(--terminal-manual,clamp(106px,27dvh,150px))}}
+@media(prefers-reduced-motion:no-preference){
+ .course-session:not(.lite) .paper-demo-done .file-after{animation:arrival-reveal .29s ease-out both}
+}
+@keyframes arrival-reveal{from{opacity:.6;transform:translateY(4px)}}
+.course-session .first-run .brief .lesson-context{gap:7px;margin-bottom:4px}
+.course-session .first-run .brief h1{font-size:clamp(24px,4vw,47px);letter-spacing:-.05em}
+@media(min-width:701px){
+ .course-session .first-run .files{position:relative;padding:0 12px 12px;overflow:hidden}
+ .course-session .first-run .files>.row{margin:0 -12px 8px;padding:8px 13px;background:var(--paper);border-bottom:1px solid var(--line);border-radius:0}
+}
+.course-session .learning-player.first-run:has(.intro-lab):has(.graph-empty){max-width:1120px}
+.course-session .first-run .night-coach{margin-top:8px}
+.course-session .first-run .night-coach:not(.is-expanded){background:transparent;border-color:transparent;padding:0 2px}
+.course-session .first-run .night-coach:not(.is-expanded) .night-coach-head{font-size:12px}
+.course-session .first-run .night-coach:not(.is-expanded) .night-pips{margin-left:auto}
+.course-session .first-run .night-coach:not(.is-expanded) .night-hint{min-height:44px}
+@media(min-width:701px){.course-session .first-run .console #output{height:var(--terminal-manual,clamp(160px,23dvh,385px))}}
+@media(max-width:700px){
+ .course-session .first-run .paper-reader .intro-preview{min-height:66px;padding:7px 10px;line-height:1.32}
+ .course-session .first-run .paper-reader .intro-entry{margin-top:5px}
+}
