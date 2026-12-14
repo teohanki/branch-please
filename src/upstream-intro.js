@@ -163,8 +163,8 @@ function introPanel(){
    (!done?(page===26?act('Включить Git','git init'):'<p>Кнопка «Включить Git» создает пустой репозиторий. Теперь попробуй сделать то же в терминале.</p>'):'')
  }else if(page===28){
   const f=view.find(x=>x.file===introGlass),copy=f?.workingText??f?.indexedText??q.glassCopy
-  content=commitSignal()+'<div class="intro-empty"><strong>Стакан</strong><p>'+(done?'Открой «Историю» и выбери первый коммит. В нем стакан еще полон воды.':q.first?'Первый снимок готов. Придумай, что будет в стакане теперь.':'Пока стакан полон воды. Сохрани этот вид.')+'</p>'+
-   '<code>'+(copy?esc(copy.trim()):'')+'</code></div>'+
+  content=commitSignal()+(q.first&&!done?studioGlass(copy):'<div class="intro-empty"><strong>Стакан</strong><p>'+(done?'Открой «Историю» и выбери первый коммит. В нем стакан еще полон воды.':q.first?'Первый снимок готов. Придумай, что будет в стакане теперь.':'Пока стакан полон воды. Сохрани этот вид.')+'</p>'+
+   '<code>'+(copy?esc(copy.trim()):'')+'</code></div>')+
    (!done&&q.first?writeLine(introGlass,'Новое содержимое стакана'):'')+
    (!done&&(!q.first||f?.dirty||f?.staged)?act('Сделать снимок','intro-save'):'')+
    (!q.first?'<p class="commit-term">Коммит сохраняет подготовленную версию проекта. Правка файла сама по себе историю не меняет.</p>':'')+

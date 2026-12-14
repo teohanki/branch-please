@@ -96,10 +96,20 @@ function jumpLessonPanel(which){
 // A checkpoint describes the observable result without giving away the command sequence.
 function currentMergeStep(){
  const q=routeMergeLab
- return q.draft!==null?0:q.pending?.staged?2:q.pending?.edited?1:0
+ return q.draft!==null?0:q.pending?.staged?2:q.pending?.edited&&!marker.test(q.copy)?1:0
 }
 function syncMergeTrack(){
  const active=currentMergeStep()
+ // Update only the guide when an edit invalidates an earlier stage. Keep the textarea mounted.
+ const guide=$('.mission-next')
+ if(page===39&&guide&&guide.dataset.draft!==String(routeMergeLab.draft!==null)){
+  const next=localizeMarkup(missionNext())
+  const template=document.createElement('template')
+  template.innerHTML=next
+  if(guide.textContent!==template.content.textContent)guide.replaceWith(template.content)
+  const live=$('.mission-next')
+  if(live)live.dataset.draft=String(routeMergeLab.draft!==null)
+ }
  document.querySelectorAll('.merge-track li').forEach((item,i)=>{
   if(i===active)item.setAttribute('aria-current','step')
   else item.removeAttribute('aria-current')

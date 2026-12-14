@@ -150,7 +150,7 @@ function routeMergePanel(){
  const actionsHtml=can&&q.retry?B('Начать заново','repeat()','main'):can&&!q.pending?(page===38?['baguette','coffee']:['pancakes','muesli']).map(n=>button('Слить '+n,'git merge '+n)).join(''):''
  const editor=can&&q.pending?'<form class="branch-editor" onsubmit="event.preventDefault();send(\'merge-edit:\'+this.elements.body.value)"><label for="merge-route-file">Исправь файл '+q.file+'</label><textarea id="merge-route-file" name="body" maxlength="1600" rows="8" oninput="routeMergeLab.draft=this.value===routeMergeLab.copy?null:this.value;if(page===39)syncMergeTrack()">'+esc(q.draft??q.copy)+'</textarea><button type="submit" class="main">Записать в файл</button></form>':filePreview(q.file,q.copy)
  const pending=can&&q.pending?'<div class="merge-actions">'+(q.pending.staged?button('Завершить слияние','git merge --continue','main'):button('Подготовить правку','git add '+q.file))+button('Отменить слияние','git merge --abort')+'</div>':''
- return '<section class="branch-lab">'+resolutionBackup(q)+editor+'<div class="merge-actions">'+actionsHtml+'</div>'+pending+
+ return '<section class="branch-lab">'+resolutionBackup(q)+studioConflict(q)+editor+'<div class="merge-actions">'+actionsHtml+'</div>'+pending+
   (q.info&&!done?'<p role="status" class="branch-result">'+esc(q.info)+'</p>':'')+'</section>'
 }
 function routeMergeHelp(){

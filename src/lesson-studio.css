@@ -1,0 +1,117 @@
+/* A two-page lesson. Leave the course, home and finish layout untouched. */
+.course-session #root#root .paper-desk:not(:has(.lesson-finish)) {
+ --studio-blue:light-dark(#153f9a,#accaff);
+ --studio-tint:light-dark(#ebf0fa,#202c3b);
+ --studio-edge:light-dark(#bcc9dc,#485c73);
+ --studio-paper:light-dark(#fffcf5,#25282d);
+ --studio-pad:clamp(14px,2vw,28px);
+ --sheet:var(--studio-paper);
+ --book:light-dark(#f0eee7,#1e2024);
+ --sheet-line:light-dark(#d6d3c9,#41464c);
+ padding-top:clamp(18px,3vw,42px);
+}
+@media(min-width:881px){
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)){
+   grid-template-columns:minmax(265px,31%) minmax(0,1fr);
+   grid-template-rows:max-content 1fr;gap:16px clamp(26px,3.5vw,56px)
+ }
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-heading{
+   display:flex;flex-direction:column;align-items:stretch;grid-area:1/1;
+   border:none;padding:0
+ }
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-heading::after{
+   order:-1;display:block;min-height:0;aspect-ratio:2.75;margin-bottom:18px;
+   background-position:50% 72%
+ }
+ .course-session #root#root .lab.paper-desk .desk-heading .lesson-context{align-self:stretch;margin-bottom:9px}
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .lesson-head h1{
+   font-size:clamp(31px,3vw,45px);line-height:1.06;overflow-wrap:anywhere;text-wrap:balance
+ }
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) aside{grid-area:2/1}
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .work{grid-area:1/2/3/3}
+ .course-session #root#root .lab.paper-desk .mission-card .lesson-goal p{font-size:clamp(16px,1.26vw,18px);line-height:1.48;font-weight:600}
+ .course-session #root#root .lab.paper-desk .mission-next{margin-top:19px;padding:17px 18px 6px}
+ .course-session #root#root .lab.paper-desk .mission-next p{font-size:16px;line-height:1.48}
+ .course-session #root#root .lab.paper-desk .mission-success{margin-top:6px}
+ .course-session #root#root .lab.paper-desk .desk-tab{min-height:56px;padding-inline:20px}
+ .course-session #root#root .lab.paper-desk.first-run .paper-reader .intro-preview{font-size:15px;line-height:1.7;padding:20px;min-height:138px}
+ .course-session #root#root .lab.paper-desk.first-run .intro-entry{margin-top:22px}
+ .course-session #root#root .lab.paper-desk.first-run #intro-line{min-height:50px}
+ .course-session #root#root .lab.paper-desk .branch-editor textarea{font-size:15px;line-height:1.52}
+}
+.course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .mission-card h2,
+.course-session #root#root .lab.paper-desk .arrival-track{
+ position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0
+}
+.course-session #root#root .lab.paper-desk .mission-next{
+ background:var(--studio-tint);border:0;border-inline-start:3px solid var(--studio-blue)
+}
+.course-session #root#root .lab.paper-desk .mission-next :is(h3,.mission-locate){color:var(--studio-blue)}
+.course-session #root#root .lab.paper-desk .mission-locate{font-weight:800;min-height:44px}
+.course-session #root#root .lab.paper-desk .mission-success summary{color:var(--muted);font-size:14px}
+.course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .work{
+ background:var(--studio-paper);border:1px solid var(--sheet-line);border-radius:5px;
+ box-shadow:0 4px 0 var(--book),0 5px 0 var(--sheet-line)
+}
+.course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-tabs{
+ padding-inline:var(--studio-pad);gap:4px;background:var(--studio-paper)
+}
+.course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-tab[aria-selected=true]{
+ color:var(--studio-blue);border-bottom-color:currentColor
+}
+.course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) :is(#intro-line,.branch-editor textarea,#ri-message,#rr-message){
+ background:light-dark(#fff,#191c20);color:var(--ink);border:1px solid var(--studio-edge);
+ border-inline-start:3px solid var(--mission-accent);border-radius:3px
+}
+.course-session #root#root .lab.paper-desk :is(input,textarea,button,summary):focus-visible{
+ outline:2px solid var(--blue-ink);outline-offset:2px
+}
+.course-session #root#root .lab.paper-desk .desk-tab:focus-visible{outline-offset:-4px}
+.course-session #root#root .lab.paper-desk .studio-state{
+ display:flex;flex-wrap:wrap;gap:6px 22px;padding:11px var(--studio-pad);margin:0;
+ background:var(--book);font-size:13px;line-height:1.5;color:var(--muted)
+}
+.studio-state div{display:flex;gap:7px;align-items:baseline;min-width:0;flex-wrap:wrap}
+.studio-state dd{margin:0;font:700 13px/1.45 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.studio-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));margin-block:14px 20px;gap:1px;background:var(--sheet-line);border:1px solid var(--sheet-line)}
+.studio-compare div{background:var(--book);padding:14px;min-width:0}
+.studio-compare div+div{background:var(--studio-tint)}
+.studio-compare strong,.studio-compare code{display:block;font-size:14px;overflow-wrap:anywhere}
+.studio-compare code{margin-top:7px}
+.studio-legend{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:13px;line-height:1.5;margin:12px 0}
+.studio-legend code{color:var(--studio-blue);font:700 13px/1.5 var(--mono);margin-right:4px}
+.course-session #root#root .lab.paper-desk .work>.error-next{
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--mission-wash);
+ padding:12px 14px;border-left:3px solid var(--mission-accent)
+}
+.course-session #root#root .lab.paper-desk .error-next small{flex:1 1 300px;min-width:0;font-size:14px;color:var(--mission-accent)}
+.error-next .warn span{display:block;color:var(--ink);margin-top:3px}
+@media(max-width:880px){
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)){padding-top:12px;gap:9px;--studio-pad:12px}
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-heading{padding:0;border:0}
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .lesson-head h1{font-size:clamp(25px,6.5vw,34px)}
+ .course-session #root#root .lab.paper-desk .mission-next{padding:9px 12px 0;margin-top:10px}
+ .course-session #root#root .lab.paper-desk .mission-next h3{font-size:13px;margin-bottom:2px}
+ .course-session #root#root .lab.paper-desk .mission-next p{font-size:14px;line-height:1.4}
+ .course-session #root#root .lab.paper-desk .mission-card{margin:0}
+ .course-session #root#root .lab.paper-desk .mission-success summary{font-size:13px}
+ .course-session #root#root .lab.paper-desk:not(:has(.lesson-finish)) .desk-tabs{padding-inline:3px;gap:0}
+ .course-session #root#root .lab.paper-desk .desk-tab{flex:1;min-height:45px}
+ .course-session #root#root .lab.paper-desk.first-run .paper-shelf-heading,
+ .course-session #root#root .lab.paper-desk.first-run .explorer-preview-head,
+ .course-session #root#root .lab.paper-desk.first-run .folder-address :is(i,code){display:none}
+ .course-session #root#root .lab.paper-desk.first-run .paper-shelf{padding:0;background:none}
+ .course-session #root#root .lab.paper-desk.first-run .folder-address{margin-bottom:7px;padding:0}
+ .course-session #root#root .lab.paper-desk.first-run .intro-preview{padding:9px 10px;line-height:1.4}
+ .course-session #root#root .lab.paper-desk .studio-state{padding-block:7px;gap:3px 14px}
+ .course-session #root#root .lab.paper-desk .brief{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+ .course-session #root#root .lab.paper-desk .brief>*{min-width:0;flex:1 1 100%}
+ .course-session #root#root .lab.paper-desk .brief>:is(.night-coach:not(.is-expanded),.coach-help){flex:0 1 auto;margin:0;padding-block:0}
+}
+/* The active step already explains the prompt. Keep the command example opt-in. */
+.course-session #root#root .lab.paper-desk[data-lesson="27"] .terminal-lesson .desk-toolbar-note{display:none}
+@media(max-width:880px){
+ .course-session #root#root .lab.paper-desk[data-lesson="27"] .terminal-lesson{padding-block:0;margin-bottom:8px}
+ .course-session #root#root .lab.paper-desk[data-lesson="27"] .terminal-example summary{min-height:44px;padding-block:11px}
+ .course-session #root#root .lab.paper-desk[data-lesson="27"] .console{padding-top:0}
+}

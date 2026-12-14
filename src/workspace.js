@@ -16,7 +16,7 @@ function normalizeProgress(data){
   if(typeof copy==='string'&&copy.length<=2000)out.resolutions[id]=copy
  }
  if(routeAllowed(data.routeAt))out.routeAt=data.routeAt
- out.at=data.at
+ out.at=data.at // Ignore retired lite flag on both load and backup import.
  out.done=data.done.concat(Array(lessons.length-data.done.length).fill(false))
  out.legacyConflictJournal=out.done[38]===true&&Array.isArray(data.attempts?.[39])&&data.attempts[39].length>0&&(data.conflictRules!==2||data.legacyConflictJournal===true)
  if(awardEligible(out)&&validFinish(data.finish))out.finish=data.finish
@@ -472,7 +472,7 @@ function work(){
  return `<main class="space lab learning-player ${mode}${paperDesk()?' paper-desk':''}${page===24||page===25?' first-run':''}" data-lesson="${page}" data-guide-focus="${learningStep()?.focus||''}" data-desk-view="${deskView}">${progress}${paperDesk()?brief(true):''}${brief()}<section class="work">
  ${done?lessonFinish():''}
  ${problem?'<div role="alert" class="repair"><span><strong>Коммит создан.</strong> '+esc(problem)+'</span>'+B('Разобрать ошибку','explainRepair()','soft')+'</div>':''}
- ${paperDesk()?deskTabs()+deskError()+(page===39&&routeMergeLab.pending&&!done?routeTeachingCue():''):''}<div class="rail"><span class="work-context">${ic('stack')} <strong>Рабочее пространство</strong></span>
+ ${paperDesk()?deskTabs()+studioStatus()+deskError()+(page===39&&routeMergeLab.pending&&!done?routeTeachingCue():''):''}<div class="rail"><span class="work-context">${ic('stack')} <strong>Рабочее пространство</strong></span>
  <span class="current-branch"><small>${current?'Ветка':headOid?'Выбранный коммит':'Git'}</small><code>${esc(current||(headOid?short(headOid):'нет репозитория'))}</code></span></div>
  ${page===24||page===25?'':'<nav class="lesson-jumps" aria-label="К рабочей области">'+(nodes.length?B(ic('hist')+'Граф','jumpToGraph()'):'')+B(ic('term')+'Терминал','focusTerminal()','jump-to-terminal')+'</nav>'}
  <div class="surface">${toolsView()}${diagram()}</div>

@@ -38,7 +38,7 @@ function deskTabs(){
 }
 function deskError(){
  if(!note)return ''
- return '<div class="error-next"><small role="alert" class="warn">'+esc(note)+'</small>'+
+ return '<div class="error-next"><small role="alert" class="warn">'+esc(note)+studioRecovery()+'</small>'+
  (!done&&coachState()?B('Подсказка к ошибке','showErrorHint()','soft','data-error-hint'):'')+'</div>'
 }
 const paperFlight='<svg class="desk-flight" viewBox="0 0 310 114" aria-hidden="true"><path class="flight-trail" d="M3 107c45-46 88-26 128-20 34 5 54-19 39-30-14-10-28 3-21 17 10 20 52 17 89-11"/><path class="flight-wing" d="m222 38 86-35-43 65-19-20-10 11 2-17z"/><path class="flight-fold" d="m238 42 70-39-62 45m0 0-10 11"/></svg>'
