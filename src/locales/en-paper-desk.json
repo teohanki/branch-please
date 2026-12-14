@@ -135,5 +135,9 @@
   "Две учебные копии": "Two practice copies",
   "В твоем файле": "In your file",
   "У друга в истории": "In your friend’s history",
-  "Число строк в каждой копии. Сохранить коммит и отправить его другу — разные действия.": "Number of lines in each copy. Making a commit and sending it to your friend are separate actions."
+  "Число строк в каждой копии. Сохранить коммит и отправить его другу — разные действия.": "Number of lines in each copy. Making a commit and sending it to your friend are separate actions.",
+  "Текущая версия (HEAD)": "Current version (HEAD)",
+  "Версия на просмотре": "Version you are viewing",
+  "Просмотр другой точки не меняет файлы и не переключает ветку.": "Inspecting a different commit does not change your files or switch branches.",
+  "К текущей версии": "Go to current version"
 }

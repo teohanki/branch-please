@@ -66,3 +66,13 @@
 #root#root .lab .remote-counts>div>span{font:700 12px/1.35 Manrope;color:var(--muted)}
 #root#root .lab .remote-counts>div>strong{font:800 21px/1 var(--mono);color:var(--mission-accent)}
 #root#root .lab .remote-counts>small{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.42}
+/* Separate the checkout from the commit being inspected. */
+#root#root .lab .history-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 11px}
+#root#root .lab .history-context>div{min-width:0;padding:7px 9px;border:1px solid var(--sheet-line);border-radius:3px;background:var(--book);font-size:12px;line-height:1.35}
+#root#root .lab .history-context>div:first-child{border-inline-start:3px solid var(--mission-accent)}
+#root#root .lab .history-context>div>span{display:block;color:var(--muted);font-weight:650;margin-bottom:3px}
+#root#root .lab .history-context>div>strong{display:inline;color:var(--ink);font-weight:800;overflow-wrap:anywhere}
+#root#root .lab .history-context code{margin-inline-start:6px;color:var(--pine);overflow-wrap:anywhere}
+#root#root .lab .history-context p{margin:0;align-self:center;color:var(--muted);font-size:13px;line-height:1.4}
+#root#root .lab .history-current{min-height:44px;background:var(--mission-wash);color:var(--mission-accent);border:1px solid var(--mission-rule);border-radius:3px;font-size:13px;font-weight:800;justify-self:start}
+@media(max-width:390px){#root#root .lab .history-context p{grid-column:1/-1}}

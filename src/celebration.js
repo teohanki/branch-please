@@ -1,5 +1,5 @@
-/* A short paper burst next to the result, not a blocking overlay. */
-const finishPalette=['#ff8156','#e6af56','#7395ca','#7a92a9','#c9a883']
+/* Two light paper volleys over the result card. Nothing intercepts input. */
+const finishPalette=['#f96f46','#edaa35','#375ccc','#638bdc','#218b82','#ee9ca4','#f3d37e']
 function celebrateFinish(card){
  if(!card||!uiMotion()||typeof card.animate!=='function')return
  const heading=card.querySelector('.finish-heading')
@@ -7,28 +7,39 @@ function celebrateFinish(card){
  const layer=document.createElement('span')
  layer.className='finish-confetti'
  layer.setAttribute('aria-hidden','true')
- const anchor=heading.querySelector('#finish-status svg')?.getBoundingClientRect()
- const frame=heading.getBoundingClientRect()
- layer.style.setProperty('--burst-y',Math.max(14,(anchor?.top??frame.top)-frame.top+(anchor?.height??28)/2)+'px')
+ const width=heading.getBoundingClientRect().width
+ if(width<60)return
+ const narrow=innerWidth<=480
+ const pieces=narrow?64:104
+ const ceiling=narrow?90:135
+ const bottom=narrow?146:200
+ const animations=[]
+ let seed=0x5c21aa98^page
+ const unit=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}
+ layer.style.setProperty('--splash-up',ceiling+'px')
+ layer.style.setProperty('--splash-down',bottom+'px')
  heading.append(layer)
- const pieces=innerWidth<=480?15:23,animations=[]
- const range=Math.min(315,Math.max(115,frame.width*.55))
  for(let i=0;i<pieces;i++){
-  const shape=document.createElement('i'),turn=i%2?1:-1
-  const spread=(i*41%103)/102
-  const travel=31+spread*range
-  const lift=20+(i*19%48)
-  const size=4+(i*5%7)+i%4
-  shape.style.cssText='--piece:'+finishPalette[i%finishPalette.length]+';--size:'+size+'px'
-  if(i%4===0)shape.className='round'
-  else if(i%4===1)shape.className='ticket'
-  else if(i%4===2)shape.className='thread'
+  const shape=document.createElement('i'),left=i%2===0
+  const side=left?1:-1
+  const origin=width*(left?.13:.87)+unit()*14-7
+  const x=side*width*(.08+unit()*.72),y=ceiling*(.40+unit()*.52)
+  const fallout=bottom*(.46+unit()*.44),wobble=unit()*34-17
+  const size=5+unit()*(narrow?5:8),tilt=(unit()-.5)*95
+  const spin=(unit()<.52?-1:1)*(150+unit()*350)
+  const prism=i%6
+  shape.className=prism===0?'round':prism===1?'ticket':prism===2?'thread':prism===3?'curl':''
+  shape.style.cssText='--piece:'+finishPalette[i%finishPalette.length]+';--size:'+size+'px;--paper-origin:'+origin+'px'
   layer.append(shape)
+  const f=(xx,yy,t,s=.9,flip=0)=>'translate3d('+Math.round(xx)+'px,'+Math.round(yy)+'px,0) rotate('+Math.round(t)+'deg) rotateY('+flip+'deg) scale('+s+')'
   const a=shape.animate([
-   {transform:'translate(0,0) rotate(0deg) scale(.5)',opacity:0},
-   {transform:'translate('+Math.round(travel*.55)+'px,'+(-lift)+'px) rotate('+turn*(56+i*8)+'deg) scale(1)',opacity:.91,offset:.46},
-   {transform:'translate('+Math.round(travel)+'px,'+(32+i%6*7)+'px) rotate('+turn*(146+i*11)+'deg) scale(.82)',opacity:0}
-  ],{duration:620+(i*37%180),delay:i%5*11,easing:'cubic-bezier(.18,.48,.26,1)'})
+   {transform:f(0,0,tilt,.45),opacity:0,offset:0},
+   {transform:f(x*.16,-y*.64,tilt+spin*.15,.9,34),opacity:.92,offset:.12},
+   {transform:f(x*.44,-y,tilt+spin*.38,1,118),opacity:.98,offset:.32},
+   {transform:f(x*.72+wobble*.5,-y*.31,tilt+spin*.64,.91,213),opacity:.90,offset:.58},
+   {transform:f(x*.91-wobble,fallout*.41,tilt+spin*.88,.8,278),opacity:.72,offset:.79},
+   {transform:f(x+wobble,fallout,tilt+spin,.72,371),opacity:0,offset:1}
+  ],{duration:1060+unit()*500,delay:(i<Math.ceil(pieces*.62)?0:145)+unit()*168,easing:'linear'})
   a.id='versions-ui';animations.push(a.finished)
  }
  Promise.allSettled(animations).then(()=>layer.remove())

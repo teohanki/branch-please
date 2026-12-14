@@ -110,10 +110,14 @@ function diagram(){
  }
  const zoom=(label,sign,op)=>B(sign,'zoomGraph('+op+')','','title="'+label+'" aria-label="'+sign+' '+label+'"')
  const compare=B(comparing?'Сравнить с предыдущей':'Сравнить с текущей','if(!busy){comparing=!comparing;choose(selected)}','compare')
- const chosen=points.get(selected)?.n
+ const chosen=points.get(selected)?.n,working=points.get(head)?.n
+ const context=paperDesk()&&working?'<div class="history-context"><div><span>Текущая версия (HEAD)</span><strong>'+esc(displayMessage(working))+'</strong>'+
+  (current?'<code>'+esc(current)+'</code>':'')+'</div><div><span>Версия на просмотре</span><strong>'+esc(chosen?displayMessage(chosen):displayMessage(working))+'</strong></div>'+
+  (selected!==head?'<p>Просмотр другой точки не меняет файлы и не переключает ветку.</p>'+B('К текущей версии','focusCurrentSnapshot()','history-current','data-history-current'):'')+'</div>':''
  return `<section class="graph" id="desk-panel-history">
  <div class="row"><h2 tabindex="-1">${ic('hist')} Граф коммитов</h2>${B(ic('help')+'<span>Как читать</span>',"showWelcome(2,'graph')",'graph-learn','data-graph-guide')}</div><p class="graph-explainer">Выбери точку, чтобы увидеть изменения. HEAD отмечает текущую версию.</p>
  ${page===4&&mode==='play'&&!done&&!refs.has('draft')?'<div class="onGraph">'+branchControl()+'</div>':''}
+ ${context}
  <div class="gitScene" role="region" aria-label="Граф коммитов" tabindex="0" style="--graph-height:${Math.min(page>=32?430:350,Math.max(176,height+(page>=32?42:12)))}px">
   <div class="gitPlane"><div class="gitCanvas" style="min-width:${columns*68}px;height:${height}px;--columns:${columns}">
    <svg viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${buttons}
@@ -128,6 +132,14 @@ function diagram(){
  <details class="raw-diff"><summary>Показать исходный вывод Git</summary><pre>${esc(preview)}</pre></details></details></div>
  <div class="explore">${compare}${B(ic('file')+' Файлы этой версии','openSnapshot()')}
  ${page===4&&done&&mode==='play'&&current&&refs.get('invite')!==headOid?B(ic('hist')+' Слить invite',"send('git merge invite')") :''}</div></section>`
+}
+async function focusCurrentSnapshot(){
+ if(busy||!headOid||!nodes.some(n=>n.oid===headOid))return
+ const target=headOid
+ comparing=false
+ await choose(target)
+ const node=$('#g'+short(target))
+ if(node){node.focus({preventScroll:true});node.scrollIntoView({block:'nearest',inline:'nearest'})}
 }
 function zoomGraph(step){
  const camera=graphCamera
