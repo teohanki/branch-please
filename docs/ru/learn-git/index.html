@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажер Git в браузере для начинающих | Branch, Please!</title>
+<meta name="description" content="Бесплатный тренажер Git для начинающих: коммиты, ветки и конфликты слияния в учебном репозитории. Без установки и регистрации.">
+<link rel="canonical" href="https://teohanki.github.io/branch-please/ru/learn-git/">
+<link rel="alternate" hreflang="en" href="https://teohanki.github.io/branch-please/learn-git/">
+<link rel="alternate" hreflang="ru" href="https://teohanki.github.io/branch-please/ru/learn-git/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тренажер Git в браузере для начинающих | Branch, Please!">
+<meta property="og:description" content="Бесплатный тренажер Git для начинающих: коммиты, ветки и конфликты слияния в учебном репозитории. Без установки и регистрации.">
+<meta property="og:url" content="https://teohanki.github.io/branch-please/ru/learn-git/">
+<meta property="og:image" content="https://teohanki.github.io/branch-please/cover-en.png">
+<style>*{box-sizing:border-box}html{font:100%/1.55 system-ui,sans-serif;color:#14243a;background:#f6f2e7}body{margin:0}header,main,footer{max-width:51rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.4rem)}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;padding-block:1.1rem;border-bottom:1px solid #c5c6c0}header a:first-child{font-weight:750;color:#14243a}main{padding-block:clamp(1.7rem,5vw,4rem) 2rem}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:0 0 1rem;text-wrap:balance}h2{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.16;margin-top:2rem}h3{margin:0 0 .25rem;font-size:1.06rem}p,li{max-width:67ch;overflow-wrap:anywhere}p{margin:.5rem 0 1rem}.lead{font-size:1.15rem}.play{display:inline-block;background:#174493;color:#fff;padding:.67em 1em;text-decoration:none;font-weight:700;border-radius:.2em}a{color:#174493;text-underline-offset:.18em}a:focus-visible{outline:2px solid #174493;outline-offset:3px}ol{padding-left:1.5rem}li+li{margin-top:.7rem}.example{border-left:.25rem solid #315dac;background:#e7edf7;padding:.1rem clamp(.8rem,4vw,1.4rem);margin-top:1rem}.example h2{margin-top:1rem}code{background:#e5e3da;border-radius:.15em;padding:.1em .2em;color:#14243a}footer{border-top:1px solid #c5c6c0;padding-block:1rem 2rem}@media(prefers-color-scheme:dark){html{background:#181f2a;color:#edf1f8}header,footer{border-color:#556073}header a:first-child{color:#edf1f8}a{color:#a7c7ff}a:focus-visible{outline-color:#a7c7ff}.play{color:#152540;background:#a7c7ff}.example{background:#25354b;border-color:#a7c7ff}code{color:#eef2fa;background:#374357}}</style>
+</head>
+<body>
+<header><a href="https://teohanki.github.io/branch-please/">Branch, Please!</a><a href="https://teohanki.github.io/branch-please/learn-git/" lang="en" hreflang="en">Read in English</a></header>
+<main>
+<h1>Практика Git в браузере</h1>
+<p class="lead">Добавь строку в файл, сохрани первую версию и посмотри, что именно запомнил Git. В бесплатной игре Branch, Please! есть 41 зачетное задание, три песочницы и дополнительные практики. Можно начать с кнопок, а затем перейти к командам.</p>
+<p><a class="play" href="https://teohanki.github.io/branch-please/">Открыть тренажер</a></p>
+<section><h2>С чего начать</h2><ol>
+<li><h3>Измени файл</h3><p>В первом уроке добавь короткую строку в учебную анкету. Сохранить файл и сохранить версию в истории Git не одно и то же.</p></li>
+<li><h3>Выбери, что попадет в коммит</h3><p>В задании про индекс подготовь файл к коммиту, а потом измени его еще раз. Попробуй угадать, какую из двух версий запишет Git.</p></li>
+<li><h3>Разбери конфликт слияния</h3><p>Сравни две версии в редакторе и оставь то, что просит задание. Запиши результат, подготовь файл к коммиту и заверши слияние.</p></li>
+</ol></section>
+<section class="example"><h2>Что происходит после git add?</h2><p>Допустим, в <code>notes.txt</code> встреча назначена на <code>18:00</code>. Ты меняешь время на <code>19:00</code>, вводишь <code>git add notes.txt</code>, а затем в том же файле ставишь <code>20:00</code>.</p><p>Если теперь выполнить обычный <code>git commit</code>, в коммит попадет <strong>19:00</strong>, а в рабочем файле останется <strong>20:00</strong>. Индекс хранит ту версию, которую ты подготовил. <code>git diff</code> покажет неподготовленную правку, а <code>git diff --staged</code> покажет, что попадет в следующий коммит.</p></section>
+<section><h2>Что нужно, чтобы играть?</h2><p>Хватит браузера. Git устанавливать не нужно, регистрироваться тоже. В игре отдельный учебный репозиторий: личные файлы она не меняет. Прогресс хранится в браузере. На русском доступны все уроки и подсказки.</p></section>
+</main>
+<footer><a href="https://github.com/teohanki/branch-please">Исходный код и сообщения об ошибках</a></footer>
+</body>
+</html>

@@ -18,6 +18,8 @@ A browser game for learning Git. Pick your language to read about the project:
 
 **Play:** open the [game](https://teohanki.github.io/branch-please/). No account or Git installation is needed. Progress stays in your browser and can be exported from Settings. The game has several interface languages, but only Russian currently covers every lesson and hint.
 
+New to Git? Read the [beginner practice guide](https://teohanki.github.io/branch-please/learn-git/) before opening the game.
+
 **Support the project:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). All lessons are available without a donation.
 
 Found a bug or a confusing instruction? [Open an issue](https://github.com/teohanki/branch-please/issues). Include the lesson, the action you took, and your browser.
@@ -107,6 +109,8 @@ Achou um erro ou uma instrução pouco clara? Abra uma [issue](https://github.co
 **Разберись в Git на практике.** Начни с одного файла. Затем сделай коммит, поработай с ветками, разреши конфликт и верни потерянную правку. Можно работать кнопками или вводить команды самому. В курсе 41 зачетное задание, 3 песочницы, 5 дополнительных практик и итоговый проект.
 
 **Как играть:** [открой игру в браузере](https://teohanki.github.io/branch-please/). Регистрация и установка Git не нужны. Прогресс хранится в браузере, копию можно выгрузить из настроек. На русском доступны все уроки и подсказки.
+
+Если только начинаешь, открой [памятку по первой практике Git](https://teohanki.github.io/branch-please/ru/learn-git/).
 
 **Поддержать проект:** [Boosty](https://boosty.to/teohanki/donate) · [lava.top](https://app.lava.top/teohanki). Все уроки доступны и без доната.
 

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Git in your browser | Branch, Please!</title>
+<meta name="description" content="Free hands-on Git practice for beginners. Try commits, branches and merge conflicts in a browser game. No account or Git installation needed.">
+<link rel="canonical" href="https://teohanki.github.io/branch-please/learn-git/">
+<link rel="alternate" hreflang="en" href="https://teohanki.github.io/branch-please/learn-git/">
+<link rel="alternate" hreflang="ru" href="https://teohanki.github.io/branch-please/ru/learn-git/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn Git in your browser | Branch, Please!">
+<meta property="og:description" content="Free hands-on Git practice for beginners. Try commits, branches and merge conflicts in a browser game. No account or Git installation needed.">
+<meta property="og:url" content="https://teohanki.github.io/branch-please/learn-git/">
+<meta property="og:image" content="https://teohanki.github.io/branch-please/cover-en.png">
+<style>*{box-sizing:border-box}html{font:100%/1.55 system-ui,sans-serif;color:#14243a;background:#f6f2e7}body{margin:0}header,main,footer{max-width:51rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.4rem)}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;padding-block:1.1rem;border-bottom:1px solid #c5c6c0}header a:first-child{font-weight:750;color:#14243a}main{padding-block:clamp(1.7rem,5vw,4rem) 2rem}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:0 0 1rem;text-wrap:balance}h2{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.16;margin-top:2rem}h3{margin:0 0 .25rem;font-size:1.06rem}p,li{max-width:67ch;overflow-wrap:anywhere}p{margin:.5rem 0 1rem}.lead{font-size:1.15rem}.play{display:inline-block;background:#174493;color:#fff;padding:.67em 1em;text-decoration:none;font-weight:700;border-radius:.2em}a{color:#174493;text-underline-offset:.18em}a:focus-visible{outline:2px solid #174493;outline-offset:3px}ol{padding-left:1.5rem}li+li{margin-top:.7rem}.example{border-left:.25rem solid #315dac;background:#e7edf7;padding:.1rem clamp(.8rem,4vw,1.4rem);margin-top:1rem}.example h2{margin-top:1rem}code{background:#e5e3da;border-radius:.15em;padding:.1em .2em;color:#14243a}footer{border-top:1px solid #c5c6c0;padding-block:1rem 2rem}@media(prefers-color-scheme:dark){html{background:#181f2a;color:#edf1f8}header,footer{border-color:#556073}header a:first-child{color:#edf1f8}a{color:#a7c7ff}a:focus-visible{outline-color:#a7c7ff}.play{color:#152540;background:#a7c7ff}.example{background:#25354b;border-color:#a7c7ff}code{color:#eef2fa;background:#374357}}</style>
+</head>
+<body>
+<header><a href="https://teohanki.github.io/branch-please/">Branch, Please!</a><a href="https://teohanki.github.io/branch-please/ru/learn-git/" lang="ru" hreflang="ru">Читать по-русски</a></header>
+<main>
+<h1>Learn Git in your browser</h1>
+<p class="lead">Edit a file, save its first version and see what Git remembers. Branch, Please! is a free browser game with 41 assessed lessons, three sandboxes and extra workshops. You can start with buttons and try Git commands as you go.</p>
+<p><a class="play" href="https://teohanki.github.io/branch-please/">Play Branch, Please!</a></p>
+<section><h2>Your first practice session</h2><ol>
+<li><h3>Edit a file</h3><p>In the first lesson, add one short line to the sample form. Keeping a file is not the same thing as keeping its history.</p></li>
+<li><h3>Choose what will go into the next commit</h3><p>Later, stage a file, then change it again. Predict which version the next commit will contain before you check the result.</p></li>
+<li><h3>Try a merge conflict</h3><p>Compare both versions in the conflict editor. Keep the parts the task calls for, then save and stage the resolved file before finishing the merge.</p></li>
+</ol></section>
+<section class="example"><h2>What happens after git add?</h2><p>Imagine <code>notes.txt</code> says <code>Meet at 18:00</code>. You change it to <code>19:00</code>, run <code>git add notes.txt</code>, then edit the file again to say <code>20:00</code>.</p><p>If you now run a plain <code>git commit</code>, the new commit contains <strong>19:00</strong>, while your working file still says <strong>20:00</strong>. The index holds the version you staged. Use <code>git diff</code> to see unstaged edits and <code>git diff --staged</code> to see what the next commit would record.</p></section>
+<section><h2>What do I need to start?</h2><p>A browser is enough. There is no account to create and no Git installation to set up. The game uses a practice repository, so it does not touch your own files. Progress stays in your browser. The English interface is available, but not every lesson or hint has an English translation yet.</p></section>
+</main>
+<footer><a href="https://github.com/teohanki/branch-please">Source and issue tracker</a></footer>
+</body>
+</html>
