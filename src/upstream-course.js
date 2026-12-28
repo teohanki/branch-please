@@ -82,6 +82,10 @@ async function returnToCourse(){
  button.focus({preventScroll:true})
  button.scrollIntoView({block:'center',behavior:'instant'})
 }
+function demoAuthorCredit(){
+ const label=uiLanguage==='ru'?'Демоверсия: Андрей Воробьев':'Demo edition: Andrey Vorobyev'
+ return '<small class="demo-author-credit" lang="'+(uiLanguage==='ru'?'ru':'en')+'">'+esc(label)+'</small>'
+}
 function upstreamCourse(){
  const ids=upstreamOrder.flatMap((_,i)=>routeLessonsFor(i))
  const graduated=routeAwardEligible(s),resume=ids.includes(s.routeAt)&&s.attempts[s.routeAt]?.length&&!s.done[s.routeAt-1],next=resume?s.routeAt:ids.find(n=>!s.done[n-1]), active=routeGroupFor(next), count=ids.filter(n=>s.done[n-1]).length
@@ -103,7 +107,7 @@ function upstreamCourse(){
   '<div class="cover-links">'+B('Песочница','go(63)','hero-sandbox','title="Практика без оценки"')+'</div>'+
   '<div class="signal-preview-row">'+B('<span aria-hidden="true">▸</span> Посмотреть, как работает Git','signalTrailer()','signal-preview','data-signal-demo')+'</div>'+
   (graduated?'<small class="hero-next">Все обязательные задания пройдены. Проверь себя на проекте ниже.</small>':next&&(count||resume)?'<small class="hero-next">'+esc(formatUi('Дальше · {lesson}',{lesson:localizeValue(upstreamTitle(next))}))+'</small>':'')+
-  '<small class="launch-note">'+ic('ok')+'<span>Без установки и регистрации</span></small></div><div class="hero-diagram" aria-hidden="true"><div class="diagram-label">GIT / BRANCH MAP</div>'+courseHeroGraph+'<div class="night-legend"><span><i></i>Ветка</span><span><i></i>Коммит</span><span><i></i>Слияние</span></div></div></section>'+
+  '<small class="launch-note">'+ic('ok')+'<span>Без установки и регистрации</span></small>'+demoAuthorCredit()+'</div><div class="hero-diagram" aria-hidden="true"><div class="diagram-label">GIT / BRANCH MAP</div>'+courseHeroGraph+'<div class="night-legend"><span><i></i>Ветка</span><span><i></i>Коммит</span><span><i></i>Слияние</span></div></div></section>'+
   '<section class="upstream-plan" id="course-plan"><div class="plan-heading"><h2 id="course-plan-title" tabindex="-1">Карта курса</h2><span>'+esc(formatUi('{count} глав',{count:upstreamOrder.length}))+'</span></div>'+
   '<div class="hero-progress"><span>Зачётные уроки</span><strong>'+passed+' / '+assessed.length+'</strong><progress aria-label="Зачётные уроки" value="'+passed+'" max="'+assessed.length+'"></progress></div>'+
   catalogueMarkup()+

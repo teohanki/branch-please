@@ -100,3 +100,7 @@
 @media(max-width:879px){
  .airmail-footer span:last-child{font-size:clamp(7px,2.1vw,10px);white-space:nowrap;line-height:1}
 }
+
+#root#root .demo-author-credit{display:block;color:var(--muted);font:600 12px/1.5 Manrope,sans-serif;letter-spacing:0;margin-top:12px}
+#root#root .lesson-demo-credit{width:calc(100% - var(--gutter)*2);margin:0 auto 18px;justify-content:flex-end}
+#root#root .lesson-demo-credit .demo-author-credit{margin:0}
