@@ -97,3 +97,6 @@
  .airmail-footer{position:absolute;right:10px;bottom:10px;width:min(49%,280px);height:22px;gap:3px}
  .airmail-footer span:first-child{display:none}
 }
+@media(max-width:879px){
+ .airmail-footer span:last-child{font-size:clamp(7px,2.1vw,10px);white-space:nowrap;line-height:1}
+}
